@@ -1,0 +1,100 @@
+(function () {
+  var KEY = "theme";
+  var root = document.documentElement;
+
+  function storedTheme() {
+    try {
+      var value = localStorage.getItem(KEY);
+      return value === "light" || value === "dark" ? value : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function systemTheme() {
+    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    root.style.colorScheme = theme;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f8fa" : "#0d1117");
+  }
+
+  var toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem(KEY, next);
+      } catch (err) {}
+      applyTheme(next);
+    });
+  }
+
+  var scheme = window.matchMedia("(prefers-color-scheme: light)");
+  if (scheme.addEventListener) {
+    scheme.addEventListener("change", function () {
+      if (!storedTheme()) applyTheme(systemTheme());
+    });
+  }
+
+  var nodes = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var observer = null;
+
+  function prefersReduce() {
+    return reduce.matches || !("IntersectionObserver" in window);
+  }
+
+  function armMotion() {
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+    if (prefersReduce()) {
+      root.classList.remove("motion");
+      nodes.forEach(function (el) {
+        el.classList.remove("pending");
+        el.classList.add("is-in");
+      });
+      return;
+    }
+
+    var viewH = window.innerHeight || root.clientHeight || 800;
+    nodes.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      var inView = rect.bottom > 0 && rect.top < viewH - 24;
+      if (inView) {
+        el.classList.add("is-in");
+        el.classList.remove("pending");
+      } else if (!el.classList.contains("is-in")) {
+        el.classList.add("pending");
+      }
+    });
+    root.classList.add("motion");
+
+    observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -5% 0px", threshold: 0.12 }
+    );
+    nodes.forEach(function (el) {
+      if (el.classList.contains("pending") && !el.classList.contains("is-in")) observer.observe(el);
+    });
+  }
+
+  document.addEventListener("focusin", function (event) {
+    var el = event.target.closest && event.target.closest(".reveal");
+    if (el) el.classList.add("is-in");
+  });
+
+  if (reduce.addEventListener) reduce.addEventListener("change", armMotion);
+  armMotion();
+})();
