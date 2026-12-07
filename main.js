@@ -97,4 +97,13 @@
 
   if (reduce.addEventListener) reduce.addEventListener("change", armMotion);
   armMotion();
+
+  document.querySelectorAll(".walkthrough").forEach(function (details) {
+    var template = details.querySelector("template");
+    var preview = details.querySelector(".walkthrough-preview");
+    details.addEventListener("toggle", function () {
+      preview.replaceChildren();
+      if (details.open) preview.appendChild(template.content.cloneNode(true));
+    });
+  });
 })();
