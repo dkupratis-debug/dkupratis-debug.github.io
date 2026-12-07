@@ -9,7 +9,6 @@
   --bd: #30363d;
   --focus: #ffffff;
   --chip: #1c2430;
-  --viz: #1b2744;
   --callout: #162033;
   --hero-a: #1b2540;
   --hero-b: #0d1117;
@@ -25,7 +24,6 @@
   --bd: #d0d7de;
   --focus: #0f3f8f;
   --chip: #f3f6fb;
-  --viz: #e7eefc;
   --callout: #eef3ff;
   --hero-a: #e6edfb;
   --hero-b: #f6f8fa;
@@ -42,7 +40,6 @@
     --bd: #d0d7de;
     --focus: #0f3f8f;
     --chip: #f3f6fb;
-    --viz: #e7eefc;
     --callout: #eef3ff;
     --hero-a: #e6edfb;
     --hero-b: #f6f8fa;
@@ -131,6 +128,16 @@ h1 {
   background: transparent;
 }
 .btn:hover { background: var(--ac); color: var(--on-accent); }
+.btn-primary,
+.links .demo-link {
+  background: var(--ac);
+  color: var(--on-accent);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn-primary:hover,
+.links .demo-link:hover { text-decoration: underline; }
 .theme-toggle {
   flex: 0 0 auto;
   width: 48px;
@@ -147,14 +154,15 @@ h1 {
 [data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
 h2 { margin: 2.5rem 0 1rem; font-size: 1.6rem; }
-h3 { font-size: 1.15rem; }
-.lede { color: var(--mut); margin: -0.25rem 0 1rem; max-width: 68ch; }
-#about p { max-width: 68ch; }
+h3, h4 { font-size: 1.15rem; }
+#projects { scroll-margin-top: 1rem; }
+section[aria-labelledby="about"] p { max-width: 68ch; }
+.project-subheading { margin: 1.75rem 0 0.75rem; }
 
 .grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
 .card {
   background: var(--card);
@@ -172,29 +180,23 @@ h3 { font-size: 1.15rem; }
   border-bottom: 1px solid var(--bd);
   background: #eef2f6;
 }
-.card-visual {
-  aspect-ratio: 7 / 4;
-  display: flex;
-  align-items: flex-end;
-  padding: 1rem 1.1rem;
-  background: linear-gradient(165deg, var(--viz), var(--card) 78%);
-  border-bottom: 1px solid var(--bd);
-}
 .card-body {
   padding: 1rem 1.15rem 0.85rem;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
-.card h3 { margin: 0 0 0.35rem; }
+.card h3, .card h4 { margin: 0 0 0.35rem; }
 .card p { margin: 0.45rem 0; }
+.card .project-stack { color: var(--mut); font-size: 0.95rem; }
+.card .tags { margin: 0.4rem 0 0.25rem; }
 .links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 0.85rem;
-  margin: auto 0 0;
   padding-top: 0.35rem;
 }
+.card .links { margin: auto 0 0; padding-top: 0.65rem; }
 .links a {
   display: inline-flex;
   align-items: center;
@@ -263,20 +265,67 @@ footer a {
 .missing { padding-top: 3.5rem; padding-bottom: 3rem; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hero {
+    background-size: 150% 150%;
+    animation: hero-gradient 1s ease-out both;
+  }
+  .hero .title-row,
+  .hero .title,
+  .hero .meta,
+  .hero .cta {
+    animation: hero-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 0ms) backwards;
+  }
+  .hero .title { --intro-delay: 65ms; }
+  .hero .meta { --intro-delay: 120ms; }
+  .hero .cta { --intro-delay: 175ms; }
+
+  @keyframes hero-gradient {
+    from { background-position: 90% 100%; }
+    to { background-position: 15% 25%; }
+  }
+  @keyframes hero-enter {
+    from { transform: translateY(10px); }
+    to { transform: none; }
+  }
+
   .btn,
   .theme-toggle,
-  .card {
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  .links .demo-link {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, translate 0.18s ease;
   }
-  html.motion .reveal.pending:not(.is-in) {
+  .btn:active,
+  .theme-toggle:active,
+  .links .demo-link:active { translate: 0 1px; }
+
+  .grid > .reveal:nth-child(even) { --reveal-delay: 65ms; }
+  .card,
+  html.motion .reveal.pending.is-in {
+    transition:
+      opacity 420ms ease var(--reveal-delay, 0ms),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      translate 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+  html.motion .reveal.pending:not(.is-in):not(:focus-within) {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
   }
   html.motion .reveal.pending.is-in {
     opacity: 1;
     transform: none;
-    transition: opacity 0.28s ease, transform 0.28s ease;
   }
+  html.motion .reveal.pending:focus-within { transition: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .card:hover {
+    translate: 0 -3px;
+    border-color: var(--ac);
+    box-shadow: 0 0.55rem 1.4rem color-mix(in srgb, var(--ac) 18%, transparent);
+  }
+  .btn:hover:not(:active),
+  .theme-toggle:hover:not(:active),
+  .links .demo-link:hover:not(:active) { translate: 0 -2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
