@@ -1,0 +1,16 @@
+{
+  "files_checked": 1,
+  "findings": [
+    {
+      "path": "ticket.md",
+      "line": 3,
+      "rule": "non-example-email"
+    },
+    {
+      "path": "ticket.md",
+      "line": 5,
+      "rule": "plaintext-credential-field"
+    }
+  ],
+  "coverage_issues": []
+}

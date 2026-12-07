@@ -102,6 +102,8 @@
     var template = details.querySelector("template");
     var preview = details.querySelector(".walkthrough-preview");
     details.addEventListener("toggle", function () {
+      var player = preview.querySelector("video");
+      if (player) player.pause();
       preview.replaceChildren();
       if (details.open) preview.appendChild(template.content.cloneNode(true));
     });
