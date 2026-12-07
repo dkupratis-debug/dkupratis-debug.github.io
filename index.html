@@ -106,6 +106,7 @@
 <nav aria-label="Portfolio" class="cta">
 <a class="btn btn-primary" href="#projects">View projects</a>
 <a class="btn" href="#case-studies">Case studies</a>
+<a class="btn" href="#security-projects">Defensive security</a>
 <a class="btn" href="https://github.com/dkupratis-debug">GitHub</a>
 <a class="btn" href="https://www.linkedin.com/in/davidkupratis">LinkedIn</a>
 </nav>
@@ -167,7 +168,7 @@
 </div>
 <h3 class="project-subheading" id="case-studies" tabindex="-1">Case studies</h3>
 <div class="grid">
-<article class="card case-study" id="case-ticket-triage" tabindex="-1" aria-labelledby="case-ticket-triage-heading">
+<article class="card case-study reveal" id="case-ticket-triage" tabindex="-1" aria-labelledby="case-ticket-triage-heading">
 <div class="card-body">
 <h4 id="case-ticket-triage-heading">Ticket Triage Service</h4>
 <dl>
@@ -185,7 +186,7 @@
 </p>
 </div>
 </article>
-<article class="card case-study" id="case-status-monitor" tabindex="-1" aria-labelledby="case-status-monitor-heading">
+<article class="card case-study reveal" id="case-status-monitor" tabindex="-1" aria-labelledby="case-status-monitor-heading">
 <div class="card-body">
 <h4 id="case-status-monitor-heading">Status Monitor</h4>
 <dl>
@@ -204,27 +205,47 @@
 </article>
 </div>
 <section aria-labelledby="security-projects">
-<h3 class="project-subheading" id="security-projects">Defensive security projects</h3>
+<h3 class="project-subheading" id="security-projects" tabindex="-1">Defensive security projects</h3>
+<p>Inspect what each tool finds and how someone could act on it. The reports use fictional data.</p>
 <div class="grid security-grid">
-<article class="card security-project" id="public-release-check" tabindex="-1" aria-labelledby="release-check-heading">
+<article class="card security-project reveal" id="public-release-check" tabindex="-1" aria-labelledby="release-check-heading">
 <div class="card-body">
 <h4 id="release-check-heading">Public Release Check</h4>
-<p>Reviews support samples for plaintext credentials and other disclosures. The report identifies the file, line, and rule while keeping matched text private.</p>
-<p class="links"><a href="/assets/examples/public-release-check.json">Sample report<span class="sr"> for Public Release Check</span></a></p>
+<p>Check a support sample for common disclosures before sharing it publicly.</p>
+<details class="evidence">
+<summary>See what was flagged<span class="sr"> by Public Release Check</span></summary>
+<p>In <code>ticket.md</code>, line 3 matches the non-example email rule and line 5 matches the plaintext credential rule. The report records both locations without repeating the matches.</p>
+<p>Review both lines before release and run the check again after redaction.</p>
+</details>
+<p class="links"><a href="/assets/examples/public-release-check.json">View report JSON<span class="sr"> for Public Release Check</span></a></p>
 </div>
 </article>
-<article class="card security-project" id="restore-drill" tabindex="-1" aria-labelledby="restore-drill-heading">
+<article class="card security-project reveal" id="restore-drill" tabindex="-1" aria-labelledby="restore-drill-heading">
 <div class="card-body">
 <h4 id="restore-drill-heading">Restore Drill</h4>
-<p>Compares a restored folder with a SHA-256 manifest. The fictional drill flags a changed configuration, a missing file, and an unexpected addition.</p>
-<p class="links"><a href="/assets/examples/restore-drill.json">Sample report<span class="sr"> for Restore Drill</span></a></p>
+<p>Compare a restored folder with a SHA-256 manifest before using the restored copy.</p>
+<details class="evidence">
+<summary>See what changed<span class="sr"> in Restore Drill</span></summary>
+<ul>
+<li>Changed <code>config/service.conf</code></li>
+<li>Missing <code>config/retention.conf</code></li>
+<li>Unexpected <code>notes/extra.txt</code></li>
+</ul>
+<p>Reconcile the discrepancies with the backup manifest before accepting the restore.</p>
+</details>
+<p class="links"><a href="/assets/examples/restore-drill.json">View report JSON<span class="sr"> for Restore Drill</span></a></p>
 </div>
 </article>
-<article class="card security-project" id="access-review-diff" tabindex="-1" aria-labelledby="access-review-heading">
+<article class="card security-project reveal" id="access-review-diff" tabindex="-1" aria-labelledby="access-review-heading">
 <div class="card-body">
 <h4 id="access-review-heading">Access Review Diff</h4>
-<p>Compares approved and current access grants. The fictional review highlights an unexpected owner grant ahead of other permission changes.</p>
-<p class="links"><a href="/assets/examples/access-review-diff.json">Sample report<span class="sr"> for Access Review Diff</span></a></p>
+<p>Compare approved access with current grants and surface unexpected privileges first.</p>
+<details class="evidence">
+<summary>See which access needs review<span class="sr"> in Access Review Diff</span></summary>
+<p><code>builder-01</code> appears as an owner in <code>staging/payments</code>. The approved grant is maintainer. The report also lists one unapproved viewer grant and two missing approved grants.</p>
+<p>Ask the access owner to verify the owner grant first and document the decision.</p>
+</details>
+<p class="links"><a href="/assets/examples/access-review-diff.json">View report JSON<span class="sr"> for Access Review Diff</span></a></p>
 </div>
 </article>
 </div>
