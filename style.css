@@ -221,15 +221,28 @@ section[aria-labelledby="about"] p { max-width: 68ch; }
 .walkthrough-stop,
 .walkthrough[open] .walkthrough-start { display: none; }
 .walkthrough[open] .walkthrough-stop { display: inline; }
-.walkthrough-preview img {
+.walkthrough-preview video {
+  display: block;
+  width: 100%;
+  height: auto;
   border: 1px solid var(--bd);
   border-radius: 0.5rem;
+  background: #000;
 }
 .walkthrough > a {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
 }
+
+.case-study { scroll-margin-top: 1rem; }
+.case-study:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.case-study dl { margin: 0.35rem 0 0; }
+.case-study dt { font-weight: 650; }
+.case-study dd { margin: 0.1rem 0 0.65rem; }
 
 .tags {
   display: flex;
