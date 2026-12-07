@@ -165,6 +165,7 @@ section[aria-labelledby="about"] p { max-width: 68ch; }
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
+.security-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .card {
   background: var(--card);
   border: 1px solid var(--bd);
@@ -235,8 +236,8 @@ section[aria-labelledby="about"] p { max-width: 68ch; }
   min-height: 48px;
 }
 
-.case-study { scroll-margin-top: 1rem; }
-.case-study:focus-visible {
+.case-study, .security-project { scroll-margin-top: 1rem; }
+.case-study:focus-visible, .security-project:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
