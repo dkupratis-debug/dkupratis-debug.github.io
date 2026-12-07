@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Update the policy hashes when editing an inline block. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-TqF0Yct0IK3S3E5IEqNjle6CmKkfjEtXuowO9dBSCn0=' 'sha256-hY5g41OKASjcMv/YmvISfGgCPtcaVJJFdvukxl+WqO0='; style-src 'self' 'sha256-prRiT72CLbmrfUFhZUGPGqIdZ5zM7jNswNs2qI+UHpk='; img-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Kupratis | Software Engineering Portfolio</title>
-<meta name="description" content="Portfolio of David Kupratis. Explore live Python and TypeScript projects, engineering case studies, and work in support, QA, and automation.">
+<meta name="description" content="Portfolio of David Kupratis. Explore live Python and TypeScript projects, engineering case studies, and defensive security tools.">
 <meta name="author" content="David Kupratis">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://dkupratis-debug.github.io/">
@@ -30,7 +33,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="David Kupratis">
 <meta property="og:title" content="David Kupratis | Software Engineering Portfolio">
-<meta property="og:description" content="Live Python and TypeScript demos and case studies in support engineering, QA, and automation.">
+<meta property="og:description" content="Live Python and TypeScript demos, engineering case studies, and defensive security tools.">
 <meta property="og:url" content="https://dkupratis-debug.github.io/">
 <meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -40,7 +43,7 @@
 <meta property="profile:last_name" content="Kupratis">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="David Kupratis | Software Engineering Portfolio">
-<meta name="twitter:description" content="Live Python and TypeScript demos and case studies in support engineering, QA, and automation.">
+<meta name="twitter:description" content="Live Python and TypeScript demos, engineering case studies, and defensive security tools.">
 <meta name="twitter:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
 <meta name="twitter:image:alt" content="David Kupratis. Software Engineer · Support, QA &amp; Automation.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -175,7 +178,11 @@
 <dt>How it was tested</dt>
 <dd>An API regression test edits a ticket, reruns triage, and checks that the override survives.</dd>
 </dl>
-<p class="links"><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Read the API test</a></p>
+<p class="links">
+<a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/">Try Ticket Triage</a>
+<a href="https://github.com/dkupratis-debug/ticket-triage-service#try-it-live">Demo sign-in</a>
+<a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Read the API test</a>
+</p>
 </div>
 </article>
 <article class="card case-study" id="case-status-monitor" tabindex="-1" aria-labelledby="case-status-monitor-heading">
@@ -189,18 +196,56 @@
 <dt>How it was tested</dt>
 <dd>Frontend tests cover a recorded timestamp, empty history, and a failed history request.</dd>
 </dl>
-<p class="links"><a href="https://github.com/dkupratis-debug/status-monitor/blob/76792c7d44b6caa6bab58c38ac5a668b53cf9e81/web/src/App.test.tsx#L107-L197">Read the frontend tests</a></p>
+<p class="links">
+<a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View Status Monitor</a>
+<a href="https://github.com/dkupratis-debug/status-monitor/blob/76792c7d44b6caa6bab58c38ac5a668b53cf9e81/web/src/App.test.tsx#L107-L197">Read the frontend tests</a>
+</p>
 </div>
 </article>
 </div>
-<section class="callout" aria-labelledby="public-release-check">
-<h3 id="public-release-check">Public Release Check</h3>
-<p>A local Python tool for reviewing sample support tickets, logs, and configuration before publication.</p>
-<p>The fictional demo flags a non-example email and a plaintext credential field. Its report points to the file and line so you can fix the issue while keeping the matched values private.</p>
-<p class="links"><a href="/assets/examples/public-release-check.json">View the redacted sample report</a></p>
+<section aria-labelledby="security-projects">
+<h3 class="project-subheading" id="security-projects">Defensive security projects</h3>
+<div class="grid security-grid">
+<article class="card security-project" id="public-release-check" tabindex="-1" aria-labelledby="release-check-heading">
+<div class="card-body">
+<h4 id="release-check-heading">Public Release Check</h4>
+<p>Reviews support samples for plaintext credentials and other disclosures. The report identifies the file, line, and rule while keeping matched text private.</p>
+<p class="links"><a href="/assets/examples/public-release-check.json">Sample report<span class="sr"> for Public Release Check</span></a></p>
+</div>
+</article>
+<article class="card security-project" id="restore-drill" tabindex="-1" aria-labelledby="restore-drill-heading">
+<div class="card-body">
+<h4 id="restore-drill-heading">Restore Drill</h4>
+<p>Compares a restored folder with a SHA-256 manifest. The fictional drill flags a changed configuration, a missing file, and an unexpected addition.</p>
+<p class="links"><a href="/assets/examples/restore-drill.json">Sample report<span class="sr"> for Restore Drill</span></a></p>
+</div>
+</article>
+<article class="card security-project" id="access-review-diff" tabindex="-1" aria-labelledby="access-review-heading">
+<div class="card-body">
+<h4 id="access-review-heading">Access Review Diff</h4>
+<p>Compares approved and current access grants. The fictional review highlights an unexpected owner grant ahead of other permission changes.</p>
+<p class="links"><a href="/assets/examples/access-review-diff.json">Sample report<span class="sr"> for Access Review Diff</span></a></p>
+</div>
+</article>
+</div>
 </section>
 <h3 class="project-subheading">More projects</h3>
 <div class="grid">
+<article class="card reveal">
+<div class="card-body">
+<h4>Playwright QA Demo</h4>
+<p>Browser tests for sign-in, inventory, cart, and checkout on a practice store. The verified Chromium CI run passed all 12 tests.</p>
+<ul class="tags" aria-label="Technologies">
+<li>Playwright</li>
+<li>pytest</li>
+<li>GitHub Actions</li>
+</ul>
+<p class="links">
+<a href="https://github.com/dkupratis-debug/playwright-qa-demo/actions/runs/46774249004">Passing CI run</a>
+<a href="https://github.com/dkupratis-debug/playwright-qa-demo">Code<span class="sr"> for Playwright QA Demo</span></a>
+</p>
+</div>
+</article>
 <article class="card reveal">
 <div class="card-body">
 <h4>Support QA Toolkit</h4>
@@ -249,6 +294,16 @@
 <p class="links"><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced">Code<span class="sr"> for FlaskAppEnhanced</span></a></p>
 </div>
 </article>
+<article class="card reveal" aria-labelledby="building">
+<div class="card-body">
+<h4 id="building">Log Spike Action</h4>
+<p>In progress. A GitHub Action to flag error spikes in CI logs.</p>
+<ul class="tags" aria-label="Technologies">
+<li>GitHub Actions</li>
+</ul>
+<p class="links"><a href="https://github.com/dkupratis-debug/log-spike-action">Code<span class="sr"> for Log Spike Action</span></a></p>
+</div>
+</article>
 </div></section>
 <section aria-labelledby="about"><h2 id="about">About</h2>
 <p>I'm a support engineer with about 22 years in IT. I build Python and TypeScript tools that turn tickets and logs into reproducible bug reports, tests, and fixes. I'm looking for software engineering roles and am also open to support engineering, QA, and automation work.</p>
@@ -276,6 +331,7 @@
 <h3>Testing &amp; QA</h3>
 <ul class="tags">
 <li>pytest</li>
+<li>Playwright</li>
 </ul>
 </div>
 <div class="skill reveal">
@@ -298,11 +354,6 @@
 </ul>
 </div>
 </div></section>
-<section class="callout reveal" aria-labelledby="building">
-<h2 id="building">Currently building</h2>
-<p>I'm building a GitHub Action to flag error spikes in CI logs.</p>
-<p class="links"><a href="https://github.com/dkupratis-debug/log-spike-action">log-spike-action on GitHub</a></p>
-</section>
 <section aria-labelledby="exp"><h2 id="exp">Experience</h2>
 <ul class="exp">
 <li class="reveal"><strong>Customer support, SoundTraxx</strong> <span class="when">Current</span><br>DCC sound decoder support. Built reply templates, how-to docs, a QA/test setup and scripts.</li>
@@ -313,7 +364,11 @@
 <li class="reveal"><strong>Instructor, Cybrary</strong><br>Taught ethical hacking and cybersecurity.</li>
 </ul></section>
 <section aria-labelledby="contact"><h2 id="contact">Links</h2>
-<p class="links"><a href="https://github.com/dkupratis-debug">GitHub: dkupratis-debug</a><a href="https://www.linkedin.com/in/davidkupratis">LinkedIn: davidkupratis</a></p></section>
+<p class="links">
+<a href="https://github.com/dkupratis-debug">GitHub: dkupratis-debug</a>
+<a href="https://www.linkedin.com/in/davidkupratis">LinkedIn: davidkupratis</a>
+<a href="https://dave-github-portfolio.deed.page/">Earlier portfolio build log</a>
+</p></section>
 </main>
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>.</p></footer>
 <script src="/main.js"></script>
