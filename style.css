@@ -156,7 +156,7 @@ h1 {
 
 h2 { margin: 2.5rem 0 1rem; font-size: 1.6rem; }
 h3, h4 { font-size: 1.15rem; }
-#projects { scroll-margin-top: 1rem; }
+#projects, #case-studies { scroll-margin-top: 1rem; }
 section[aria-labelledby="about"] p { max-width: 68ch; }
 .project-subheading { margin: 1.75rem 0 0.75rem; }
 
