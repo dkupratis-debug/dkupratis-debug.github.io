@@ -9,7 +9,6 @@
   --bd: #30363d;
   --focus: #ffffff;
   --chip: #1c2430;
-  --viz: #1b2744;
   --callout: #162033;
   --hero-a: #1b2540;
   --hero-b: #0d1117;
@@ -25,7 +24,6 @@
   --bd: #d0d7de;
   --focus: #0f3f8f;
   --chip: #f3f6fb;
-  --viz: #e7eefc;
   --callout: #eef3ff;
   --hero-a: #e6edfb;
   --hero-b: #f6f8fa;
@@ -42,7 +40,6 @@
     --bd: #d0d7de;
     --focus: #0f3f8f;
     --chip: #f3f6fb;
-    --viz: #e7eefc;
     --callout: #eef3ff;
     --hero-a: #e6edfb;
     --hero-b: #f6f8fa;
@@ -131,6 +128,16 @@ h1 {
   background: transparent;
 }
 .btn:hover { background: var(--ac); color: var(--on-accent); }
+.btn-primary,
+.links .demo-link {
+  background: var(--ac);
+  color: var(--on-accent);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn-primary:hover,
+.links .demo-link:hover { text-decoration: underline; }
 .theme-toggle {
   flex: 0 0 auto;
   width: 48px;
@@ -147,14 +154,15 @@ h1 {
 [data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
 h2 { margin: 2.5rem 0 1rem; font-size: 1.6rem; }
-h3 { font-size: 1.15rem; }
-.lede { color: var(--mut); margin: -0.25rem 0 1rem; max-width: 68ch; }
-#about p { max-width: 68ch; }
+h3, h4 { font-size: 1.15rem; }
+#projects { scroll-margin-top: 1rem; }
+section[aria-labelledby="about"] p { max-width: 68ch; }
+.project-subheading { margin: 1.75rem 0 0.75rem; }
 
 .grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
 .card {
   background: var(--card);
@@ -172,29 +180,23 @@ h3 { font-size: 1.15rem; }
   border-bottom: 1px solid var(--bd);
   background: #eef2f6;
 }
-.card-visual {
-  aspect-ratio: 7 / 4;
-  display: flex;
-  align-items: flex-end;
-  padding: 1rem 1.1rem;
-  background: linear-gradient(165deg, var(--viz), var(--card) 78%);
-  border-bottom: 1px solid var(--bd);
-}
 .card-body {
   padding: 1rem 1.15rem 0.85rem;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
-.card h3 { margin: 0 0 0.35rem; }
+.card h3, .card h4 { margin: 0 0 0.35rem; }
 .card p { margin: 0.45rem 0; }
+.card .project-stack { color: var(--mut); font-size: 0.95rem; }
+.card .tags { margin: 0.4rem 0 0.25rem; }
 .links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 0.85rem;
-  margin: auto 0 0;
   padding-top: 0.35rem;
 }
+.card .links { margin: auto 0 0; padding-top: 0.65rem; }
 .links a {
   display: inline-flex;
   align-items: center;

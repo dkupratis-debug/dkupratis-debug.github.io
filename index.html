@@ -100,99 +100,97 @@
 </div>
 <p class="title">Software engineer &middot; Support engineering, QA and automation</p>
 <p class="meta">Durango, Colorado &middot; Also known as Dave Kupratis</p>
-<nav aria-label="Profiles" class="cta">
+<nav aria-label="Portfolio" class="cta">
+<a class="btn btn-primary" href="#projects">View projects</a>
 <a class="btn" href="https://github.com/dkupratis-debug">GitHub</a>
 <a class="btn" href="https://www.linkedin.com/in/davidkupratis">LinkedIn</a>
 </nav>
 </div>
 </header>
 <main id="main" class="wrap">
-<section aria-labelledby="about"><h2 id="about">About</h2>
-<p>I'm David (Dave) Kupratis, a support engineer with about 22 years in IT. I turn messy tickets and logs into clear bug reports, tests and fixes, and I'm looking for software engineering roles. Support engineering, QA, tooling and automation, and IT support and security roles are also a good fit.</p>
-<p>I work mostly in Python and TypeScript: APIs, testing and QA, automation and support tooling. Currently I do customer support at SoundTraxx, where I built reply templates, how-to docs, a QA/test setup and scripts.</p></section>
-<section aria-labelledby="projects"><h2 id="projects">Projects</h2>
+<section aria-labelledby="projects"><h2 id="projects" tabindex="-1">Projects</h2>
 <div class="grid">
 <article class="card reveal">
-<img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="(min-width: 60rem) 19rem, (min-width: 40rem) 28rem, calc(100vw - 2.5rem)" width="680" height="389" alt="Ticket list in the ticket-triage-service demo, with status, category, and priority filters">
+<img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="(min-width: 60rem) 28.25rem, (min-width: 43.5rem) calc(50vw - 1.75rem), calc(100vw - 2.5rem)" width="680" height="389" alt="Demo ticket list with status, category, and priority filters">
 <div class="card-body">
-<h3>ticket-triage-service</h3>
-<p>Support ticket triage API and web app. FastAPI, SQLAlchemy/Alembic, PostgreSQL, JWT roles, React + TypeScript, Docker, GitHub Actions CI.</p>
-<p class="links"><a href="https://dkupratis-debug.github.io/ticket-triage-service/">Live demo<span class="sr"> for ticket-triage-service</span></a><a href="https://ticket-triage-service-9me2.onrender.com/docs">API docs<span class="sr"> for ticket-triage-service</span></a><a href="https://github.com/dkupratis-debug/ticket-triage-service">Code<span class="sr"> for ticket-triage-service</span></a></p>
+<h3>Ticket Triage Service</h3>
+<p>Try triaging a sample support ticket. The app suggests a category and priority, explains which rules matched, and preserves agent overrides when triage reruns.</p>
+<p class="project-stack">FastAPI &middot; PostgreSQL &middot; React &middot; TypeScript</p>
+<p class="links"><a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/">Try the demo<span class="sr"> for Ticket Triage Service</span></a><a href="https://ticket-triage-service-9me2.onrender.com/docs">API docs<span class="sr"> for Ticket Triage Service</span></a><a href="https://github.com/dkupratis-debug/ticket-triage-service">Code<span class="sr"> for Ticket Triage Service</span></a></p>
 </div>
 </article>
 <article class="card reveal">
-<img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="(min-width: 60rem) 19rem, (min-width: 40rem) 28rem, calc(100vw - 2.5rem)" width="680" height="379" alt="Status page in status-monitor: all systems operational, and the example.com monitor is up." loading="lazy" decoding="async">
+<img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="(min-width: 60rem) 28.25rem, (min-width: 43.5rem) calc(50vw - 1.75rem), calc(100vw - 2.5rem)" width="680" height="379" alt="Public status page showing a healthy service and recent uptime checks" loading="lazy" decoding="async">
 <div class="card-body">
-<h3>status-monitor</h3>
-<p>Small uptime monitor and public status page. FastAPI, PostgreSQL, React + TypeScript, scheduled checks with GitHub Actions.</p>
-<p class="links"><a href="https://dkupratis-debug.github.io/status-monitor/">Live page<span class="sr"> for status-monitor</span></a><a href="https://github.com/dkupratis-debug/status-monitor">Code<span class="sr"> for status-monitor</span></a></p>
+<h3>Status Monitor</h3>
+<p>Scheduled HTTP checks feed a public status page. See recent checks, latency, 24-hour and 7-day uptime, and incident history.</p>
+<p class="project-stack">FastAPI &middot; PostgreSQL &middot; React &middot; TypeScript</p>
+<p class="links"><a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View status page<span class="sr"> for Status Monitor</span></a><a href="https://github.com/dkupratis-debug/status-monitor">Code<span class="sr"> for Status Monitor</span></a></p>
 </div>
 </article>
+</div>
+<h3 class="project-subheading">More projects</h3>
+<div class="grid">
 <article class="card reveal">
-<div class="card-visual">
+<div class="card-body">
+<h4>Support QA Toolkit</h4>
+<p>Turns sample support tickets and logs into reproducible bug reports and automated tests.</p>
 <ul class="tags" aria-label="Technologies">
 <li>Python</li>
 <li>pytest</li>
 <li>CLI</li>
 </ul>
-</div>
-<div class="card-body">
-<h3>support-qa-toolkit</h3>
-<p>Turns support tickets and logs into reproducible bug reports and automated tests. Python CLI, sample data only.</p>
 <p class="links"><a href="https://github.com/dkupratis-debug/support-qa-toolkit">Code<span class="sr"> for support-qa-toolkit</span></a></p>
 </div>
 </article>
 <article class="card reveal">
-<div class="card-visual">
+<div class="card-body">
+<h4>API Test Suite</h4>
+<p>Contract tests for a JSONPlaceholder client. The tests run against mocked responses by default.</p>
 <ul class="tags" aria-label="Technologies">
 <li>pytest</li>
 <li>Python</li>
 <li>GitHub Actions</li>
 </ul>
-</div>
-<div class="card-body">
-<h3>api-test-suite</h3>
-<p>JSONPlaceholder client and pytest contract tests with GitHub Actions CI. Mocked by default.</p>
 <p class="links"><a href="https://github.com/dkupratis-debug/api-test-suite">Code<span class="sr"> for api-test-suite</span></a></p>
 </div>
 </article>
 <article class="card reveal">
-<div class="card-visual">
+<div class="card-body">
+<h4>Log Watcher</h4>
+<p>Watches application logs and flags error spikes and repeated error types.</p>
 <ul class="tags" aria-label="Technologies">
 <li>Python</li>
 <li>CLI</li>
 <li>pytest</li>
 </ul>
-</div>
-<div class="card-body">
-<h3>log-watcher</h3>
-<p>Python CLI that watches application logs and flags error spikes and repeated error types.</p>
 <p class="links"><a href="https://github.com/dkupratis-debug/log-watcher">Code<span class="sr"> for log-watcher</span></a></p>
 </div>
 </article>
 <article class="card reveal">
-<div class="card-visual">
+<div class="card-body">
+<h4>FlaskAppEnhanced</h4>
+<p>Flask app scaffold with CSRF protection, rate limits, security headers, tests and CI.</p>
 <ul class="tags" aria-label="Technologies">
 <li>Flask</li>
 <li>pytest</li>
 <li>Python</li>
 </ul>
-</div>
-<div class="card-body">
-<h3>FlaskAppEnhanced</h3>
-<p>Flask app scaffold with CSRF protection, rate limits, security headers, tests and CI.</p>
 <p class="links"><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced">Code<span class="sr"> for FlaskAppEnhanced</span></a></p>
 </div>
 </article>
 </div></section>
+<section aria-labelledby="about"><h2 id="about">About</h2>
+<p>I'm a support engineer with about 22 years in IT. I build Python and TypeScript tools that turn tickets and logs into reproducible bug reports, tests, and fixes. I'm looking for software engineering roles and am also open to support engineering, QA, and automation work.</p>
+<p>At SoundTraxx, I work in customer support and have built reply templates, how-to docs, a QA/test setup, and scripts.</p></section>
 <section aria-labelledby="skills"><h2 id="skills">Skills</h2>
-<p class="lede">Python, TypeScript, and the React front ends are in the public repositories, along with the API, test, and deploy tools below. Support and IT items are from the roles in Experience.</p>
 <div class="skill-grid">
 <div class="skill reveal">
-<h3>Languages</h3>
+<h3>Languages &amp; front end</h3>
 <ul class="tags">
 <li>Python</li>
 <li>TypeScript</li>
+<li>React</li>
 </ul>
 </div>
 <div class="skill reveal">
@@ -202,7 +200,6 @@
 <li>Flask</li>
 <li>PostgreSQL</li>
 <li>SQLAlchemy</li>
-<li>React</li>
 </ul>
 </div>
 <div class="skill reveal">
@@ -233,7 +230,7 @@
 </div></section>
 <section class="callout reveal" aria-labelledby="building">
 <h2 id="building">Currently building</h2>
-<p>log-spike-action is a GitHub Action that flags error spikes in CI logs. It is in progress.</p>
+<p>I'm building a GitHub Action to flag error spikes in CI logs.</p>
 <p class="links"><a href="https://github.com/dkupratis-debug/log-spike-action">log-spike-action on GitHub</a></p>
 </section>
 <section aria-labelledby="exp"><h2 id="exp">Experience</h2>
