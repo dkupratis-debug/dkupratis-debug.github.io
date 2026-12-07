@@ -50,7 +50,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=86561bb13aa9" integrity="sha384-hlYbsTqp7IaKlW3r29kSPCgvb8cYWNYmu1b8ZCkeZTHwRErSpRqrVM10m9A9cILB">
+<link rel="stylesheet" href="/style.css?v=8e0030f17cb0" integrity="sha384-jgAw8Xywhjlbfj2RY+AFa6YslVSHkgWR7SR6LHeSjbc4b8cDGlRxGa0T+IVwmTcl">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -116,8 +116,8 @@
 <aside class="hero-path" aria-labelledby="featured-stories">
 <h2 id="featured-stories">Start with a case study</h2>
 <ul>
-<li><a href="#case-ticket-triage"><strong>Ticket Triage Service</strong><span>Keep agent corrections when triage runs again</span></a></li>
-<li><a href="#case-status-monitor"><strong>Status Monitor</strong><span>Show when a service was last checked</span></a></li>
+<li><a href="#case-ticket-triage"><strong>Ticket Triage Service</strong><span>See why a ticket keeps its correction</span></a></li>
+<li><a href="#incident-example-heading"><strong>Walk through a service incident</strong><span>Three checks show how Status Monitor opens and resolves it</span></a></li>
 </ul>
 </aside>
 </div>
@@ -125,7 +125,7 @@
 </header>
 <main id="main" class="wrap">
 <section aria-labelledby="projects"><h2 id="projects" tabindex="-1">Projects</h2>
-<p>The demos run on free hosting. A first request can take about a minute while the API wakes up. Both projects have recorded walkthroughs below.</p>
+<p>The live demos can take about a minute to wake up. You can read or watch the walkthroughs while they start.</p>
 <div class="grid">
 <article class="card reveal">
 <img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="(min-width: 60rem) 28.25rem, (min-width: 43.5rem) calc(50vw - 1.75rem), calc(100vw - 2.5rem)" width="680" height="389" alt="Demo ticket list with status, category, and priority filters">
@@ -137,19 +137,21 @@
 <a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/">Try the demo<span class="sr"> for Ticket Triage Service</span></a>
 <a href="#case-ticket-triage">Case study<span class="sr"> for Ticket Triage Service</span></a>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service#try-it-live">Demo credentials</a>
-<a href="https://ticket-triage-service-9me2.onrender.com/docs">API docs<span class="sr"> for Ticket Triage Service</span></a>
-<a href="https://github.com/dkupratis-debug/ticket-triage-service">Code<span class="sr"> for Ticket Triage Service</span></a>
 </p>
 <details class="walkthrough">
-<summary><span class="walkthrough-start">Watch the walkthrough</span><span class="walkthrough-stop">Close the walkthrough</span><span class="sr"> for Ticket Triage Service</span></summary>
-<p>A demo agent creates a sample ticket and reviews its suggested category, priority, and reason.</p>
+<summary><span class="walkthrough-start">Watch or read the walkthrough</span><span class="walkthrough-stop">Close the walkthrough</span><span class="sr"> for Ticket Triage Service</span></summary>
 <template>
-<video controls playsinline preload="none" width="960" height="800" poster="/assets/img/ticket-triage-service.webp" aria-label="Ticket Triage Service walkthrough">
-<source src="/assets/video/ticket-triage-service.mp4" type="video/mp4">
+<video controls playsinline preload="none" width="900" height="600" poster="/assets/img/ticket-triage-service.webp" aria-label="Eight-second Ticket Triage Service walkthrough with a fictional ticket">
+<source src="/assets/video/ticket-triage-service.mp4?v=823124b5debc" type="video/mp4">
 </video>
 </template>
 <div class="walkthrough-preview"></div>
-<a href="/assets/video/ticket-triage-service.mp4">Open full-size video<span class="sr"> for Ticket Triage Service</span></a>
+<ol class="walkthrough-steps" aria-label="Ticket Triage Service walkthrough steps">
+<li>A fictional ticket reports missing invoices. The rules suggest Billing and Urgent.</li>
+<li>The agent saves How-to and Low as a manual override.</li>
+<li>After the agent runs triage again, both corrections stay in place.</li>
+</ol>
+<a href="/assets/video/ticket-triage-service.mp4?v=823124b5debc">Open full-size video<span class="sr"> for Ticket Triage Service</span></a>
 </details>
 </div>
 </article>
@@ -162,18 +164,21 @@
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View status page<span class="sr"> for Status Monitor</span></a>
 <a href="#case-status-monitor">Case study<span class="sr"> for Status Monitor</span></a>
-<a href="https://github.com/dkupratis-debug/status-monitor">Code<span class="sr"> for Status Monitor</span></a>
 </p>
 <details class="walkthrough">
-<summary><span class="walkthrough-start">Watch the walkthrough</span><span class="walkthrough-stop">Close the walkthrough</span><span class="sr"> for Status Monitor</span></summary>
-<p>The public page shows service health, uptime, recent checks, and the incident sections.</p>
+<summary><span class="walkthrough-start">Watch or read the walkthrough</span><span class="walkthrough-stop">Close the walkthrough</span><span class="sr"> for Status Monitor</span></summary>
 <template>
-<video controls playsinline preload="none" width="960" height="640" poster="/assets/img/status-monitor.webp" aria-label="Status Monitor walkthrough">
-<source src="/assets/video/status-monitor.mp4" type="video/mp4">
+<video controls playsinline preload="none" width="900" height="600" poster="/assets/img/status-monitor.webp" aria-label="Eight-second Status Monitor walkthrough with fictional check results">
+<source src="/assets/video/status-monitor.mp4?v=c3ad9eb51067" type="video/mp4">
 </video>
 </template>
 <div class="walkthrough-preview"></div>
-<a href="/assets/video/status-monitor.mp4">Open full-size video<span class="sr"> for Status Monitor</span></a>
+<ol class="walkthrough-steps" aria-label="Status Monitor walkthrough steps">
+<li>The fictional service card shows Example as up.</li>
+<li>The 24-hour and 7-day uptime figures show performance over different windows.</li>
+<li><strong>Last checked</strong> gives the timestamp of the most recent check.</li>
+</ol>
+<a href="/assets/video/status-monitor.mp4?v=c3ad9eb51067">Open full-size video<span class="sr"> for Status Monitor</span></a>
 </details>
 </div>
 </article>
@@ -195,6 +200,8 @@
 <a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/">Try Ticket Triage</a>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service#try-it-live">Demo credentials</a>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Read the API test</a>
+<a href="https://ticket-triage-service-9me2.onrender.com/docs">API docs<span class="sr"> for Ticket Triage Service</span></a>
+<a href="https://github.com/dkupratis-debug/ticket-triage-service">Code<span class="sr"> for Ticket Triage Service</span></a>
 </p>
 </div>
 </article>
@@ -212,9 +219,10 @@
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View Status Monitor</a>
 <a href="https://github.com/dkupratis-debug/status-monitor/blob/76792c7d44b6caa6bab58c38ac5a668b53cf9e81/web/src/App.test.tsx#L107-L197">Read the frontend tests</a>
+<a href="https://github.com/dkupratis-debug/status-monitor">Code<span class="sr"> for Status Monitor</span></a>
 </p>
 <section class="incident-example" aria-labelledby="incident-example-heading">
-<h5 id="incident-example-heading">Fictional incident walkthrough</h5>
+<h5 id="incident-example-heading" tabindex="-1">Fictional incident walkthrough</h5>
 <ol class="incident-steps">
 <li>
 <details name="status-incident-example" open>
