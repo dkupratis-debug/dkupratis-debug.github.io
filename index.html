@@ -50,7 +50,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=95ce5fbba1c6" integrity="sha384-lc5fu6HGG3yDibbIyL6xnruzWLpC6dJ+owSO7Y9czbTU34t7d8hklNM/sfgm9UZm">
+<link rel="stylesheet" href="/style.css?v=86561bb13aa9" integrity="sha384-hlYbsTqp7IaKlW3r29kSPCgvb8cYWNYmu1b8ZCkeZTHwRErSpRqrVM10m9A9cILB">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -179,7 +179,7 @@
 </article>
 </div>
 <h3 class="project-subheading" id="case-studies" tabindex="-1">Case studies</h3>
-<div class="grid">
+<div class="grid case-study-grid">
 <article class="card case-study reveal" id="case-ticket-triage" tabindex="-1" aria-labelledby="case-ticket-triage-heading">
 <div class="card-body">
 <h4 id="case-ticket-triage-heading">Ticket Triage Service</h4>
@@ -213,6 +213,29 @@
 <a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View Status Monitor</a>
 <a href="https://github.com/dkupratis-debug/status-monitor/blob/76792c7d44b6caa6bab58c38ac5a668b53cf9e81/web/src/App.test.tsx#L107-L197">Read the frontend tests</a>
 </p>
+<section class="incident-example" aria-labelledby="incident-example-heading">
+<h5 id="incident-example-heading">Fictional incident walkthrough</h5>
+<ol class="incident-steps">
+<li>
+<details name="status-incident-example" open>
+<summary><time datetime="09:00">09:00 UTC</time> First failed check</summary>
+<p>The monitor records one failure. Its default rule opens an incident after two consecutive failures.</p>
+</details>
+</li>
+<li>
+<details name="status-incident-example">
+<summary><time datetime="09:05">09:05 UTC</time> Incident opens</summary>
+<p>The next check also fails. The incident opens with a start time of 09:00 UTC, when the first failure occurred.</p>
+</details>
+</li>
+<li>
+<details name="status-incident-example">
+<summary><time datetime="09:10">09:10 UTC</time> Service recovers</summary>
+<p>The next check succeeds and resolves the incident. Its recorded duration is 10 minutes.</p>
+</details>
+</li>
+</ol>
+</section>
 </div>
 </article>
 </div>
