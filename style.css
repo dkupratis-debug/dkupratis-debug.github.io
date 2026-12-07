@@ -265,20 +265,67 @@ footer a {
 .missing { padding-top: 3.5rem; padding-bottom: 3rem; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hero {
+    background-size: 150% 150%;
+    animation: hero-gradient 1s ease-out both;
+  }
+  .hero .title-row,
+  .hero .title,
+  .hero .meta,
+  .hero .cta {
+    animation: hero-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 0ms) backwards;
+  }
+  .hero .title { --intro-delay: 65ms; }
+  .hero .meta { --intro-delay: 120ms; }
+  .hero .cta { --intro-delay: 175ms; }
+
+  @keyframes hero-gradient {
+    from { background-position: 90% 100%; }
+    to { background-position: 15% 25%; }
+  }
+  @keyframes hero-enter {
+    from { transform: translateY(10px); }
+    to { transform: none; }
+  }
+
   .btn,
   .theme-toggle,
-  .card {
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  .links .demo-link {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, translate 0.18s ease;
   }
-  html.motion .reveal.pending:not(.is-in) {
+  .btn:active,
+  .theme-toggle:active,
+  .links .demo-link:active { translate: 0 1px; }
+
+  .grid > .reveal:nth-child(even) { --reveal-delay: 65ms; }
+  .card,
+  html.motion .reveal.pending.is-in {
+    transition:
+      opacity 420ms ease var(--reveal-delay, 0ms),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      translate 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+  html.motion .reveal.pending:not(.is-in):not(:focus-within) {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
   }
   html.motion .reveal.pending.is-in {
     opacity: 1;
     transform: none;
-    transition: opacity 0.28s ease, transform 0.28s ease;
   }
+  html.motion .reveal.pending:focus-within { transition: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .card:hover {
+    translate: 0 -3px;
+    border-color: var(--ac);
+    box-shadow: 0 0.55rem 1.4rem color-mix(in srgb, var(--ac) 18%, transparent);
+  }
+  .btn:hover:not(:active),
+  .theme-toggle:hover:not(:active),
+  .links .demo-link:hover:not(:active) { translate: 0 -2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
