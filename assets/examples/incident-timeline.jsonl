@@ -1,0 +1,5 @@
+{"timestamp": "2026-11-17T16:03:00Z", "source": "qa-runner", "event": "job_started", "summary": "A scheduled QA run began checking the demo application's login error handling."}
+{"timestamp": "2026-11-17T16:06:00Z", "source": "monitor", "event": "alert_opened", "summary": "The demo application's failed login count crossed the alert threshold."}
+{"timestamp": "2026-11-17T16:12:00Z", "source": "qa-runner", "event": "job_stopped", "summary": "The QA owner stopped the scheduled run while the alert was investigated."}
+{"timestamp": "2026-11-17T16:12:00Z", "source": "on-call", "event": "evidence_reviewed", "summary": "The on-call reviewer matched the failure window to the QA run and checked the associated test account."}
+{"timestamp": "2026-11-17T16:22:00Z", "source": "on-call", "event": "alert_closed", "summary": "The reviewer closed the alert after ten minutes at baseline and no successful logins in the sampled test-account records."}

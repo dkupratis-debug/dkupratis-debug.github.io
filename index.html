@@ -50,7 +50,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=e4abf76bdb28" integrity="sha384-5Kv3a9soU1ZkZSFL5oTxjTrO0490rGFLpCbfcaHqmlKgxjLvtOTxuAG8MI2gMnMY">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -114,17 +114,18 @@
 </header>
 <main id="main" class="wrap">
 <section aria-labelledby="projects"><h2 id="projects" tabindex="-1">Projects</h2>
+<p>The demos run on free hosting. A first request can take about a minute while the API wakes up. Both projects have recorded walkthroughs below.</p>
 <div class="grid">
 <article class="card reveal">
 <img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="(min-width: 60rem) 28.25rem, (min-width: 43.5rem) calc(50vw - 1.75rem), calc(100vw - 2.5rem)" width="680" height="389" alt="Demo ticket list with status, category, and priority filters">
 <div class="card-body">
 <h3>Ticket Triage Service</h3>
-<p>Try triaging a sample support ticket. The app suggests a category and priority, explains which rules matched, and preserves agent overrides when triage reruns.</p>
+<p>Sign in as the demo agent and open a fictional ticket to see its category, priority, and the rule that matched. The case study shows what happens when an agent overrides the suggestion.</p>
 <p class="project-stack">FastAPI &middot; PostgreSQL &middot; React &middot; TypeScript</p>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/">Try the demo<span class="sr"> for Ticket Triage Service</span></a>
 <a href="#case-ticket-triage">Case study<span class="sr"> for Ticket Triage Service</span></a>
-<a href="https://github.com/dkupratis-debug/ticket-triage-service#try-it-live">Demo sign-in</a>
+<a href="https://github.com/dkupratis-debug/ticket-triage-service#try-it-live">Demo credentials</a>
 <a href="https://ticket-triage-service-9me2.onrender.com/docs">API docs<span class="sr"> for Ticket Triage Service</span></a>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service">Code<span class="sr"> for Ticket Triage Service</span></a>
 </p>
@@ -145,7 +146,7 @@
 <img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="(min-width: 60rem) 28.25rem, (min-width: 43.5rem) calc(50vw - 1.75rem), calc(100vw - 2.5rem)" width="680" height="379" alt="Public status page showing a healthy service and recent uptime checks" loading="lazy" decoding="async">
 <div class="card-body">
 <h3>Status Monitor</h3>
-<p>Scheduled HTTP checks feed a public status page. See recent checks, latency, 24-hour and 7-day uptime, and incident history.</p>
+<p>Compare a service’s 24-hour and 7-day uptime, then look at its recent check history and the time of its last check. The public status page opens without signing in.</p>
 <p class="project-stack">FastAPI &middot; PostgreSQL &middot; React &middot; TypeScript</p>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View status page<span class="sr"> for Status Monitor</span></a>
@@ -181,7 +182,7 @@
 </dl>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/">Try Ticket Triage</a>
-<a href="https://github.com/dkupratis-debug/ticket-triage-service#try-it-live">Demo sign-in</a>
+<a href="https://github.com/dkupratis-debug/ticket-triage-service#try-it-live">Demo credentials</a>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Read the API test</a>
 </p>
 </div>
@@ -246,6 +247,39 @@
 <p>Ask the access owner to verify the owner grant first and document the decision.</p>
 </details>
 <p class="links"><a href="/assets/examples/access-review-diff.json">View report JSON<span class="sr"> for Access Review Diff</span></a></p>
+</div>
+</article>
+<article class="card security-project reveal" id="incident-timeline" tabindex="-1" aria-labelledby="incident-timeline-heading">
+<div class="card-body">
+<h4 id="incident-timeline-heading">Incident Timeline</h4>
+<p>Put curated incident notes from different time zones into one UTC timeline.</p>
+<details class="evidence">
+<summary>Trace the login alert</summary>
+<p>A scheduled QA run began at 16:03 UTC. Monitoring opened an alert three minutes later. The timeline places the notes together and preserves the source order when timestamps tie.</p>
+</details>
+<p class="links"><a href="/assets/examples/incident-timeline.jsonl" download>Download timeline JSONL</a></p>
+</div>
+</article>
+<article class="card security-project reveal" id="component-policy-review" tabindex="-1" aria-labelledby="component-policy-heading">
+<div class="card-body">
+<h4 id="component-policy-heading">Component Policy Review</h4>
+<p>Compare components in a software bill of materials with an approved catalog.</p>
+<details class="evidence">
+<summary>See which dependencies need review</summary>
+<p>Three of four fictional libraries need review. One version changed, one declares a license outside the sample policy, and one needs approval as a new component.</p>
+</details>
+<p class="links"><a href="/assets/examples/component-policy-review.json">View report JSON<span class="sr"> for Component Policy Review</span></a></p>
+</div>
+</article>
+<article class="card security-project reveal" id="log-share-export" tabindex="-1" aria-labelledby="log-share-heading">
+<div class="card-body">
+<h4 id="log-share-heading">Log Share Export</h4>
+<p>Summarize access logs by hour and HTTP status family for a support handoff.</p>
+<details class="evidence">
+<summary>See what the export retains</summary>
+<p>The report shows hourly counts and omits groups below the sample threshold. It excludes IP addresses, URLs, and raw log messages.</p>
+</details>
+<p class="links"><a href="/assets/examples/log-share-export.json">View report JSON<span class="sr"> for Log Share Export</span></a></p>
 </div>
 </article>
 </div>
@@ -392,6 +426,6 @@
 </p></section>
 </main>
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>.</p></footer>
-<script src="/main.js"></script>
+<script src="/main.js?v=7018a3a5ac96" integrity="sha384-cBijpayW72rRD+naHLTFPOXPGOcmB4n5xNH4sYzny7+4hsIMpkSIaqooRyBSoEk/"></script>
 </body>
 </html>

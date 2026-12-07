@@ -1,0 +1,3 @@
+# Keep the deployed bytes identical across checkouts for the integrity hashes.
+/main.js text eol=lf
+/style.css -text

@@ -13,6 +13,8 @@ Edit `index.html`, `style.css`, or `main.js` in a pull request. Pages redeploys 
 
 Run `python .github/scripts/check_content_policy.py` from the repository root. It checks the Content Security Policy and `no-referrer` on the home and 404 pages. If you edit an inline script or style block, use the printed source list to update just that directive and run the check again.
 
+After editing `main.js` or `style.css`, run the same check. It prints the expected versioned URL and SHA-384 integrity value for the changed file. Update its tag in both `index.html` and `404.html`. The browser uses the version to fetch the current file and verifies its bytes before using it.
+
 Images under `assets/social/` are repository social previews for upload later. They are not linked from the page.
 
 ## License
