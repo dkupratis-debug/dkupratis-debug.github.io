@@ -1,0 +1,21 @@
+REVIEW REQUIRED
+Baseline  3 passed, 1 failed, 2 skipped
+Current  3 passed, 1 failed, 2 skipped
+
+New failures
+  session.expiry [failed]
+
+New skips
+  billing.export.totals [skipped]
+
+Failed tests now passing
+  search.date-filter [passed]
+
+Previously skipped tests now passing
+  search.empty-state [passed]
+
+Added tests
+  billing.invoice.currency [passed]
+
+Removed tests
+  billing.export.columns [passed]
