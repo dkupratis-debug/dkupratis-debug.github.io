@@ -193,6 +193,8 @@
 <dd>A shared support queue needs consistent first-pass triage while agents need room to correct the result.</dd>
 <dt>Design decision</dt>
 <dd>Rules suggest a category and priority and explain why. When an agent overrides a suggestion, rerunning triage keeps that choice.</dd>
+<dt>Trade-off</dt>
+<dd>Rule updates leave reviewed tickets alone. If new details change how a ticket should be classified, an agent has to revisit the override.</dd>
 <dt>How it was tested</dt>
 <dd>An API regression test edits a ticket, reruns triage, and checks that the override survives.</dd>
 </dl>
@@ -213,12 +215,14 @@
 <dd>Someone investigating a service issue needs to know when it was checked and whether check history is available.</dd>
 <dt>Design decision</dt>
 <dd>Each card shows its latest check time. A service with no checks and a failed request for history get different messages.</dd>
+<dt>Trade-off</dt>
+<dd>Opening the public dashboard reads stored results without starting new probes. After 15 minutes without a check, the dashboard marks the result overdue and excludes it from current health totals.</dd>
 <dt>How it was tested</dt>
-<dd>Frontend tests cover a recorded timestamp, empty history, and a failed history request.</dd>
+<dd>Frontend tests cover check timestamps, empty history, failed history requests, and the moment a check becomes overdue.</dd>
 </dl>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View Status Monitor</a>
-<a href="https://github.com/dkupratis-debug/status-monitor/blob/76792c7d44b6caa6bab58c38ac5a668b53cf9e81/web/src/App.test.tsx#L107-L197">Read the frontend tests</a>
+<a href="https://github.com/dkupratis-debug/status-monitor/blob/ee6e8d168552a408bbe2edd93e6a2c7c47192f4d/web/src/App.test.tsx#L107-L233">Read the frontend tests</a>
 <a href="https://github.com/dkupratis-debug/status-monitor">Code<span class="sr"> for Status Monitor</span></a>
 </p>
 <section class="incident-example" aria-labelledby="incident-example-heading">
