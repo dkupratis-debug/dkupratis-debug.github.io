@@ -1,0 +1,25 @@
+{
+  "components_checked": 4,
+  "findings": [
+    {
+      "package": "pkg:npm/example-copper-telemetry",
+      "version": "1.4.1",
+      "rule": "version-drift",
+      "approved_version": "1.4.0"
+    },
+    {
+      "package": "pkg:pypi/example-lantern-codec",
+      "version": "2.1.0",
+      "rule": "license-mismatch",
+      "unapproved_licenses": [
+        "GPL-3.0-only"
+      ]
+    },
+    {
+      "package": "pkg:pypi/example-paperline-export",
+      "version": "0.1.0",
+      "rule": "unapproved-component"
+    }
+  ],
+  "status": "review-required"
+}
