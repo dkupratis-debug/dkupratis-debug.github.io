@@ -1,4 +1,4 @@
-"""Check that the portfolio's CSP permits exactly its current inline blocks."""
+"""Check the portfolio's Content Security Policy and referrer policy."""
 
 import argparse
 import base64
@@ -31,6 +31,7 @@ class Page(HTMLParser):
         self.in_head = False
         self.saw_resource = False
         self.policy = None
+        self.referrer = None
         self.active_block = None
         self.block_text = []
         self.hashes = {name: {"'self'"} for name in INLINE_DIRECTIVES.values()}
@@ -51,6 +52,14 @@ class Page(HTMLParser):
             if not self.in_head or self.saw_resource:
                 raise ValueError("put the policy in <head> before resource tags")
             self.policy = attributes.get("content") or ""
+
+        name = (attributes.get("name") or "").lower()
+        if tag == "meta" and name == "referrer":
+            if self.referrer is not None:
+                raise ValueError("multiple referrer meta tags")
+            if not self.in_head or self.saw_resource:
+                raise ValueError("put the referrer policy in <head> before resource tags")
+            self.referrer = attributes.get("content") or ""
 
         if tag in INLINE_DIRECTIVES and not (tag == "script" and "src" in attributes):
             self.active_block = tag
@@ -84,6 +93,8 @@ def check(path):
         raise ValueError(f"unclosed <{page.active_block}> block")
     if page.policy is None:
         raise ValueError("missing Content-Security-Policy meta tag")
+    if page.referrer != "no-referrer":
+        raise ValueError("require a referrer meta tag with content=\"no-referrer\"")
 
     directives = {}
     for part in page.policy.split(";"):
@@ -114,7 +125,7 @@ def main():
             print(f"{path.name}: {error}")
             failed = True
         else:
-            print(f"{path.name}: Content Security Policy passed")
+            print(f"{path.name}: Content Security Policy and referrer policy passed")
     return int(failed)
 
 

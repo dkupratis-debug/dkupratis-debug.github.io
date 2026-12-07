@@ -11,7 +11,7 @@ Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupr
 
 Edit `index.html`, `style.css`, or `main.js` in a pull request. Pages redeploys after the changes land on `main`.
 
-Run `python .github/scripts/check_content_policy.py` from the repository root. It checks the Content Security Policy on the home and 404 pages. If you edit an inline script or style block, use the printed source list to update just that directive and run the check again.
+Run `python .github/scripts/check_content_policy.py` from the repository root. It checks the Content Security Policy and `no-referrer` on the home and 404 pages. If you edit an inline script or style block, use the printed source list to update just that directive and run the check again.
 
 Images under `assets/social/` are repository social previews for upload later. They are not linked from the page.
 
