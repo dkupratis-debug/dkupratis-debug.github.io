@@ -92,9 +92,31 @@ summary:focus-visible {
 [data-theme="light"] .label-to-dark { display: block; }
 
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: 3.5rem 0 2.5rem;
   border-bottom: 1px solid var(--bd);
   background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+}
+.hero::before,
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+.hero::before {
+  background: radial-gradient(ellipse at 80% 25%, color-mix(in srgb, var(--ac) 22%, transparent), transparent 58%);
+}
+.hero::after {
+  background-image:
+    linear-gradient(to right, var(--bd) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bd) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  mask-image: linear-gradient(105deg, transparent 28%, #000 90%);
+  opacity: 0.38;
 }
 .title-row {
   display: flex;
@@ -307,23 +329,45 @@ footer a {
 .missing { padding-top: 3.5rem; padding-bottom: 3rem; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero {
-    background-size: 150% 150%;
-    animation: hero-gradient 1s ease-out both;
+  @supports (animation-timeline: scroll()) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 4;
+      height: 3px;
+      background: var(--ac);
+      pointer-events: none;
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes reading-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
   }
+
+  .hero::before { animation: hero-light 960ms ease-out both; }
   .hero .title-row,
   .hero .title,
   .hero .meta,
-  .hero .cta {
-    animation: hero-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 0ms) backwards;
+  .hero .cta > a {
+    animation: hero-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 0ms) backwards;
   }
   .hero .title { --intro-delay: 65ms; }
   .hero .meta { --intro-delay: 120ms; }
-  .hero .cta { --intro-delay: 175ms; }
+  .hero .cta > a { --intro-delay: 175ms; }
+  .hero .cta > a:nth-child(2) { --intro-delay: 220ms; }
+  .hero .cta > a:nth-child(3) { --intro-delay: 265ms; }
+  .hero .cta > a:nth-child(4) { --intro-delay: 310ms; }
+  .hero .cta > a:nth-child(5) { --intro-delay: 355ms; }
+  .hero .title-row:focus-within,
+  .hero .cta > a:focus-visible { animation: none; }
 
-  @keyframes hero-gradient {
-    from { background-position: 90% 100%; }
-    to { background-position: 15% 25%; }
+  @keyframes hero-light {
+    from { transform: translateX(-8%); opacity: 0.28; }
+    to { transform: none; opacity: 1; }
   }
   @keyframes hero-enter {
     from { transform: translateY(10px); }
@@ -349,7 +393,7 @@ footer a {
       border-color 180ms ease,
       box-shadow 180ms ease;
   }
-  html.motion .reveal.pending:not(.is-in):not(:focus-within) {
+  html.motion .reveal.pending:not(.is-in):not(:focus-within):not(:target) {
     opacity: 0;
     transform: translateY(14px);
   }
@@ -357,7 +401,14 @@ footer a {
     opacity: 1;
     transform: none;
   }
-  html.motion .reveal.pending:focus-within { transition: none; }
+  html.motion .reveal.pending:focus-within,
+  html.motion .reveal.pending:target { transition: none; }
+
+  .evidence[open] > :is(p, ul) { animation: show-evidence 240ms ease-out; }
+  @keyframes show-evidence {
+    from { transform: translateY(5px); opacity: 0.65; }
+    to { transform: none; opacity: 1; }
+  }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .card:hover {
