@@ -58,7 +58,8 @@ body {
 img { max-width: 100%; }
 a { color: var(--ac); text-underline-offset: 0.18em; }
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -204,6 +205,30 @@ section[aria-labelledby="about"] p { max-width: 68ch; }
   min-height: 48px;
   min-width: 48px;
   padding: 0.25rem 0.6rem;
+}
+
+.walkthrough {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--bd);
+}
+.walkthrough summary {
+  min-height: 48px;
+  padding: 0.7rem 0;
+  color: var(--ac);
+  cursor: pointer;
+  font-weight: 600;
+}
+.walkthrough-stop,
+.walkthrough[open] .walkthrough-start { display: none; }
+.walkthrough[open] .walkthrough-stop { display: inline; }
+.walkthrough-preview img {
+  border: 1px solid var(--bd);
+  border-radius: 0.5rem;
+}
+.walkthrough > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
 }
 
 .tags {
