@@ -248,6 +248,28 @@ section[aria-labelledby="about"] p { max-width: 68ch; }
   border-bottom: 1px solid var(--bd);
   background: #eef2f6;
 }
+.project-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  margin-block-end: 1rem;
+}
+.project-spotlight > img {
+  align-self: center;
+  border-bottom: 0;
+  border-inline-end: 1px solid var(--bd);
+}
+@media (max-width: 43.5rem) {
+  .project-spotlight { grid-template-columns: minmax(0, 1fr); }
+  .project-spotlight > img {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--bd);
+  }
+}
+#invoice-reconciliation, #ci-regression-report { scroll-margin-top: 1rem; }
+#invoice-reconciliation:focus-visible, #ci-regression-report:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
 .card-body {
   padding: 1rem 1.15rem 0.85rem;
   display: flex;
