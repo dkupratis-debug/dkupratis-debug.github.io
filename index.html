@@ -227,6 +227,16 @@
 <a href="https://github.com/dkupratis-debug/status-monitor/blob/ee6e8d168552a408bbe2edd93e6a2c7c47192f4d/web/src/App.test.tsx#L107-L233">Read the frontend tests</a>
 <a href="https://github.com/dkupratis-debug/status-monitor">Code<span class="sr"> for Status Monitor</span></a>
 </p>
+<section class="incident-example" aria-labelledby="scheduled-checks-heading">
+<h5 id="scheduled-checks-heading">When scheduled checks went stale</h5>
+<p>In December 2026, a scheduled run timed out twice. The next two runs each recorded three successful checks about 11 hours apart. The dashboard still showed checks as overdue because their timestamps were older than 15 minutes.</p>
+<p>The revised workflow waits for the API to respond before sending one check request. It also moves the five-minute schedule away from the top of the hour. A manual run of the revised workflow recorded three successful checks, and the dashboard showed their fresh timestamps. Scheduled timing still needs observation.</p>
+<p class="links">
+<a href="https://github.com/dkupratis-debug/status-monitor/actions/runs/47817565774">Timed-out run</a>
+<a href="https://github.com/dkupratis-debug/status-monitor/actions/runs/48081201701">Verified manual run</a>
+<a href="https://github.com/dkupratis-debug/status-monitor/pull/16">Workflow change</a>
+</p>
+</section>
 <section class="incident-example" aria-labelledby="incident-example-heading">
 <h5 id="incident-example-heading" tabindex="-1">Fictional incident walkthrough</h5>
 <ol class="incident-steps">
@@ -346,9 +356,10 @@
 <article class="card reveal" id="ci-regression-report" tabindex="-1" aria-labelledby="ci-regression-heading">
 <div class="card-body">
 <h4 id="ci-regression-heading">CI Regression Report</h4>
-<p>Two runs can have the same totals while a new test fails. Compare results by test ID to see new failures, skipped checks, and removed coverage.</p>
+<p>Compare results by test ID to see new failures, skipped checks, and removed coverage.</p>
+<p>In recorded local Playwright runs, the full suite passed <strong>12/12</strong>. The candidate passed <strong>9/9</strong> after deliberately excluding <code>tests/test_checkout.py</code>. The report flagged three missing checks for checkout completion, required first name, and required postal code.</p>
 <p class="project-stack">Python &middot; JSON &middot; CI test reports</p>
-<p class="links"><a href="/assets/examples/ci-regression-report.txt">View fictional report</a> <a href="https://github.com/dkupratis-debug/ci-regression-report">Code<span class="sr"> for CI Regression Report</span></a></p>
+<p class="links"><a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs and reproduction steps</a> <a href="/assets/examples/ci-regression-report.txt">View fictional report</a> <a href="https://github.com/dkupratis-debug/ci-regression-report">Code<span class="sr"> for CI Regression Report</span></a></p>
 </div>
 </article>
 <article class="card reveal">
