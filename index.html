@@ -230,10 +230,13 @@
 <section class="incident-example" aria-labelledby="scheduled-checks-heading">
 <h5 id="scheduled-checks-heading">When scheduled checks went stale</h5>
 <p>In December 2026, a scheduled run timed out twice. The next two runs each recorded three successful checks about 11 hours apart. The dashboard still showed checks as overdue because their timestamps were older than 15 minutes.</p>
-<p>The revised workflow waits for the API to respond before sending one check request. It also moves the five-minute schedule away from the top of the hour. A manual run of the revised workflow recorded three successful checks, and the dashboard showed their fresh timestamps. Scheduled timing still needs observation.</p>
+<p>The revised workflow waits for the API to respond before sending one check request. It also moves the five-minute schedule away from the top of the hour. A manual run of the revised workflow recorded three successful checks, and the dashboard showed their fresh timestamps.</p>
+<p>On December 9, 2026, scheduled runs at 01:00 UTC and 12:32 UTC each recorded three successful checks. They started about 11 and a half hours apart, even though the workflow is set to run every five minutes.</p>
 <p class="links">
 <a href="https://github.com/dkupratis-debug/status-monitor/actions/runs/47817565774">Timed-out run</a>
 <a href="https://github.com/dkupratis-debug/status-monitor/actions/runs/48081201701">Verified manual run</a>
+<a href="https://github.com/dkupratis-debug/status-monitor/actions/runs/48201055512">Scheduled run at 01:00 UTC</a>
+<a href="https://github.com/dkupratis-debug/status-monitor/actions/runs/48302734166">Scheduled run at 12:32 UTC</a>
 <a href="https://github.com/dkupratis-debug/status-monitor/pull/16">Workflow change</a>
 </p>
 </section>
