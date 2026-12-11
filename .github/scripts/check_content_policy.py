@@ -11,6 +11,8 @@ from urllib.parse import unquote, urlsplit
 SITE_ROOT = Path(__file__).resolve().parents[2]
 PAGES = ("index.html", "404.html")
 LAB_PAGES = (
+    "labs/ci-coverage/index.html",
+    "labs/signal-replay/index.html",
     "labs/incident-timeline/index.html",
     "labs/release-readiness/index.html",
 )

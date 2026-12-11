@@ -2,15 +2,17 @@
 
 Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupratis-debug.github.io/.
 
-- Plain HTML and CSS, plus a small script (`main.js`) for the theme toggle and scroll motion. No build step, no frameworks, no trackers.
+- Plain HTML and CSS, plus a small script (`main.js`) for theme, motion, the blueprint switch and a project finder that indexes the page. No build step, no frameworks, no trackers.
 - The theme follows the system preference until a visitor chooses light or dark. That choice is stored in `localStorage`.
-- The homepage uses an original, Colorado-inspired model railroad illustration. The Dispatch Board includes the railroad film and its playback controls. The film does not autoplay under `prefers-reduced-motion`.
+- The homepage uses an original, Colorado-inspired model railroad illustration, a center-cab switcher drawing, and an animated steam train. Both SVGs have a still presentation for reduced motion. The Dispatch Board includes the railroad film and its playback controls. The film does not autoplay under `prefers-reduced-motion`.
 - SEO: title, meta description, canonical URL, Open Graph and Twitter tags, social preview image, JSON-LD `Person`, `robots.txt`, `sitemap.xml`, `404.html`, favicon, and web manifest.
 
 ## Dispatch Board
 
-The [guided invoice export walkthrough](labs/incident-timeline/?scenario=invoice-export) links a fictional timeout and successful retry to a review of staging evidence for the proposed patch. The release decision stays blocked until the required checks have passing results and evidence. The walkthrough and both standalone exercises process data in the current tab.
+The [guided invoice export walkthrough](labs/incident-timeline/?scenario=invoice-export) links a fictional timeout and successful retry to a review of staging evidence for the proposed patch. The release decision stays blocked until the required checks have passing results and evidence. All four labs run locally in the browser.
 
+- [Signal Replay](labs/signal-replay/) simulates a five-stop outage or a monitoring gap. Change the failure threshold and inspect the incident timeline, last result and check age. These are fictional events.
+- [CI Coverage Diff](labs/ci-coverage/) compares two test lists from [recorded Chromium runs](https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md). It can also compare two pasted lists of test IDs and export a plain text report. The simulated run illustrates how restoring checkout tests would affect coverage.
 - [Incident Log Explorer](labs/incident-timeline/) orders pasted logs by UTC timestamp, with severity and source filters, skipped-line feedback, and Markdown export.
 - [Release Readiness](labs/release-readiness/) evaluates a fictional QA checklist. A required gate only clears when it has a passing result and recorded evidence. Export the verdict and supporting evidence as Markdown.
 

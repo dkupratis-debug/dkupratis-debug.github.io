@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 428" width="780" height="428" role="img" aria-labelledby="name">
+<title id="name">Side elevation of a center-cab model switcher with two trucks, a lit cab and a working headlight</title>
+<defs>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#375d74" stroke-width=".65"/>
+  </pattern>
+  <pattern id="vent" width="4" height="6" patternUnits="userSpaceOnUse">
+    <path d="M0 0H4" stroke="#78aebf" stroke-width="2.4"/>
+  </pattern>
+  <pattern id="bed" width="28" height="15" patternUnits="userSpaceOnUse">
+    <path d="M0 0h21v7H0M4 0v6M17 0v6" fill="none" stroke="#6aadc1"/>
+  </pattern>
+  <radialGradient id="lamp">
+    <stop stop-color="#fff6c4"/><stop offset=".15" stop-color="#ffc978" stop-opacity=".68"/>
+    <stop offset="1" stop-color="#fdb85b" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="ray">
+    <stop stop-color="#ffce81" stop-opacity=".55"/><stop offset="1" stop-color="#ffc781" stop-opacity="0"/>
+  </linearGradient>
+  <g id="wheel" fill="#0a1d30" stroke="#9fd7df" stroke-width="1.55">
+    <circle r="30"/><circle r="26" stroke="#5892ae"/><circle r="18" fill="#11354a"/>
+    <circle r="11" stroke="#f5c886"/><circle r="4"/>
+    <path d="M-20 0h-5m45 0h5M0-20v-5m0 45v5" stroke="#609cb6"/>
+  </g>
+  <g id="bogie">
+    <use href="#wheel" x="-56"/><use href="#wheel" x="56"/>
+    <path d="M-92-35h184v11l-15 5-4 23H34l-4 7h-60l-4-7h-39l-4-23-15-5Z" fill="#13374c"/>
+    <path d="M-76-20h37l14 13h50l14-13h37M-22-22h44v14h-44Z"/>
+    <path d="M-15-22v14m6-14v14m6-14v14m6-14v14m6-14v14m6-14v14" stroke="#f3c988"/>
+    <path d="M-78-30h156M-80-16v24h-8v-23m168 0V8h8v-23"/>
+    <g fill="#0c2334"><rect x="-65" y="-10" width="18" height="19" rx="3"/><rect x="47" y="-10" width="18" height="19" rx="3"/></g>
+    <g fill="#f7ce88"><circle cx="-56" r="4"/><circle cx="56" r="4"/></g>
+  </g>
+  <g id="hood">
+    <path d="M462 167h175q9 1 9 9v68H462Z" fill="#11384d"/>
+    <path d="M462 175h184m-184 55h184m-184 5h184M517 175v68m56-68v68m55-68v68" stroke="#619bb5"/>
+    <path d="M462 222h184" stroke="#ffd495" stroke-width="4"/>
+    <path d="M473 182h34v31h-34zM527 182h35v31h-35zM582 182h36v31h-36z" fill="url(#vent)"/>
+    <path d="M510 188v7m55-7v7m56-7v7M518 167v-8h7v-24h13v24h7v8m-23-32h19v-5h-19zM567 167v-5h25v5"/>
+    <path d="M633 167v-15h13v15m-4-15v15" fill="#17334a"/>
+    <path d="M648 206h22q7 0 7 8v29m-22-37v37m-7-25h29M683 272h22v-6h7v15h-29m-19-20v40h23l-8-40"/>
+    <path d="M658 264v24h-37m37-14h-30m30 20h-27M493 268v8m45-8v8"/>
+  </g>
+  <g id="mark"><path d="M-7 0H7M0-7V7" stroke="#77a7be" stroke-width="1.2"/></g>
+</defs>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .draw { stroke-dasharray: 1560; animation: ink 1.65s ease-out backwards }
+    .illumination { animation: glow 1.6s 1s ease-in-out backwards }
+    .trace { animation: scan 3s ease-in-out both }
+    @keyframes ink { from { stroke-dashoffset: 1560 } to {stroke-dashoffset: 0} }
+    @keyframes glow { from { opacity: .12 } to { opacity: 1 } }
+    @keyframes scan { 0% { transform: translateX(30px); opacity: 0 } 18%,80% {opacity: .9} 100% {transform: translateX(750px);opacity: 0} }
+  }
+</style>
+<rect width="780" height="428" fill="#0a1e31"/>
+<rect width="780" height="428" fill="url(#grid)"/>
+<path d="M390 48v321M41 211h698" stroke="#59899f" stroke-dasharray="5 6"/>
+<g fill="none" stroke="#78afc5" stroke-width="1">
+  <path d="M28 33h724v362H28zM77 351v24m626-24v24M77 366h626M72 371l10-10m616 10 10-10"/>
+  <path d="M349 127 299 77h-90M647 159l44-44h26M240 305l50 41h45" stroke="#f0c990"/>
+</g>
+<g fill="#9fd0dd" font-family="monospace" font-size="14" letter-spacing="1.7">
+  <text x="55" y="62">DURANGO / CO</text><text x="725" y="62" text-anchor="end">MODEL RAILWAY</text>
+  <g fill="#ffda9b"><text x="212" y="69">CENTER CAB</text><text x="721" y="107" text-anchor="end">HEADLIGHT</text>
+  <text x="342" y="351">TRUCK</text></g>
+</g>
+<use href="#mark" x="28" y="33"/><use href="#mark" x="752" y="33"/><use href="#mark" x="28" y="395"/><use href="#mark" x="752" y="395"/>
+<g class="draw" stroke="#a7dce5" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65" fill="none">
+  <use href="#bogie" x="228" y="295"/><use href="#bogie" x="552" y="295"/>
+  <path d="M331 263v30h118v-30m-113 25h107m-93-24v28m80-28v28"/>
+  <use href="#hood"/><use href="#hood" transform="translate(780) scale(-1 1)"/>
+  <path d="M317 244V108h146v136Z" fill="#10405a"/>
+  <path d="M306 110q84-32 168 0v5H306Z" fill="#15394d"/>
+  <path d="M316 110h148m-89-12v-8h30v8M317 222h146" stroke="#ffd291" stroke-width="3"/>
+  <path d="M367 244V123h46v121M371 240h38m-38-49h6m-61 42h50m48 0h49"/>
+  <path d="M327 125h30v48h-30ZM423 125h30v48h-30ZM376 131h28v38h-28Z" fill="#805835" stroke="#ffe2aa"/>
+  <path d="M333 141l8-9m-8 18 17-18m78 9 8-9m-8 18 17-18m-64 17 10-11" stroke="#ffdb99"/>
+  <path d="M101 244h578v18H101ZM110 246v14m561-14v14" fill="#142f44"/>
+  <path d="M101 252h578M39 325h702M39 329h702" stroke="#eec283"/>
+</g>
+<rect x="44" y="330" width="692" height="10" fill="url(#bed)"/>
+<g class="illumination"><path d="M646 154l131-42v94l-131-42Z" fill="url(#ray)"/><circle cx="646" cy="159" r="50" fill="url(#lamp)"/></g>
+<path class="trace" d="M0 44V383" stroke="#adf9e4" opacity="0"/>
+</svg>
