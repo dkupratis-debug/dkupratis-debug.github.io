@@ -19,7 +19,7 @@
     root.setAttribute("data-theme", theme);
     root.style.colorScheme = theme;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f8fa" : "#0d1117");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f0" : "#10171f");
   }
 
   var toggle = document.getElementById("theme-toggle");
@@ -97,6 +97,31 @@
 
   if (reduce.addEventListener) reduce.addEventListener("change", armMotion);
   armMotion();
+
+  var animation = document.getElementById("workbench-animation");
+  var animationToggle = document.getElementById("workbench-toggle");
+  var animationStatus = document.getElementById("workbench-status");
+  if (animation && animationToggle && animationStatus) {
+    function updateAnimationLabel() {
+      animationToggle.textContent = animation.paused ? "Play animation" : "Pause animation";
+    }
+
+    animation.addEventListener("play", updateAnimationLabel);
+    animation.addEventListener("pause", updateAnimationLabel);
+    animationToggle.addEventListener("click", function () {
+      animationStatus.textContent = "";
+      if (!animation.paused) {
+        animation.pause();
+        return;
+      }
+      animation.play().catch(function (error) {
+        if (error.name !== "AbortError") {
+          animationStatus.textContent = "The workbench animation could not play.";
+        }
+      });
+    });
+    animationToggle.hidden = false;
+  }
 
   document.querySelectorAll(".walkthrough").forEach(function (details) {
     var template = details.querySelector("template");
