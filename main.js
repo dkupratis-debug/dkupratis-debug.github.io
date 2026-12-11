@@ -123,6 +123,38 @@
     animationToggle.hidden = false;
   }
 
+  var projectPreview = document.getElementById("project-preview");
+  if (projectPreview && typeof projectPreview.showModal === "function") {
+    var previewTitle = document.getElementById("project-preview-title");
+    var previewMedia = document.getElementById("project-preview-media");
+    var previewOriginal = document.getElementById("project-preview-original");
+    var previewOpener = null;
+    document.querySelectorAll(".project-image").forEach(function (link) {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0 ||
+            event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+        previewTitle.textContent = link.dataset.projectTitle;
+        var image = new Image();
+        image.alt = link.querySelector("img").alt;
+        image.src = link.href;
+        previewMedia.replaceChildren(image);
+        previewOriginal.href = link.href;
+        projectPreview.showModal();
+        event.preventDefault();
+        previewOpener = link;
+      });
+    });
+    document.getElementById("project-preview-close").addEventListener("click", function () {
+      projectPreview.close();
+    });
+    projectPreview.addEventListener("close", function () {
+      previewMedia.replaceChildren();
+      if (previewOpener) previewOpener.focus({ preventScroll: true });
+    });
+  }
+
   document.querySelectorAll(".walkthrough").forEach(function (details) {
     var template = details.querySelector("template");
     var preview = details.querySelector(".walkthrough-preview");
