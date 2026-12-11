@@ -50,7 +50,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=ce8863ea4645" integrity="sha384-zohj6kZFz1NBGBgELZaSao3yZLVlfKu7zjP/ILqnzu03YcRUhPWQjfBuicqML4LB">
+<link rel="stylesheet" href="/style.css?v=8fc69a39480c" integrity="sha384-j8aaOUgMLuFCKs6H2xQjm1bD0D4paXRINaFaoXCrpeOi8FD/Xw7UvplGXXPXAoFa">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,7 +87,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="site-bar">
   <div class="wrap site-bar-inner">
-    <a href="/" class="brand">David Kupratis</a>
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">DK</span> David Kupratis</a>
     <nav class="site-nav" aria-label="Portfolio">
       <a href="#projects">Work</a>
       <a href="#labs">Labs</a>
@@ -110,15 +110,15 @@
   </div>
 </div>
 
-<header class="hero">
+<header class="hero editorial-hero">
   <div class="wrap hero-layout">
     <div class="hero-copy">
-      <p class="hero-meta">Durango, Colorado <span aria-hidden="true">&middot;</span> Open to software engineering roles</p>
-      <h1>From support ticket to verified fix.</h1>
-      <p class="hero-intro">I build tools that help support teams reproduce incidents, test fixes, and hand off the evidence.</p>
+      <p class="hero-meta">Support engineering <span aria-hidden="true">&middot;</span> Durango, Colorado</p>
+      <h1>From support tickets to <em>verified fixes.</em></h1>
+      <p class="hero-intro">I build software for support teams to investigate incidents, test fixes, and share the evidence.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#invoice-export-walkthrough">Try the incident walkthrough</a>
-        <a class="btn" href="#projects">Explore projects</a>
+        <a class="btn btn-primary" href="#projects">See selected work <span aria-hidden="true">&darr;</span></a>
+        <a class="btn" href="#invoice-export-walkthrough">Try the incident walkthrough</a>
       </div>
       <ol class="hero-route" aria-label="Support engineering workflow">
         <li>Investigate</li>
@@ -126,16 +126,15 @@
         <li>Hand off</li>
       </ol>
     </div>
-    <figure class="hero-art">
-      <video id="workbench-animation" class="hero-video" width="960" height="540" preload="none" muted playsinline poster="/assets/img/dispatch-studio.webp" aria-label="Fictional railroad dispatch simulation. The terminal checks a ticket and clears the route as two locomotives approach the station.">
-        <source src="/assets/video/dispatch-studio.mp4" type="video/mp4">
-        <img src="/assets/img/dispatch-studio.webp" width="960" height="540" alt="Illustrated railroad dispatch studio">
-      </video>
-      <figcaption>
-        <span>Railroad dispatch studio</span>
-        <button type="button" class="art-toggle" id="workbench-toggle" aria-controls="workbench-animation" hidden>Play animation</button>
-        <span class="sr" id="workbench-status" role="status"></span>
-      </figcaption>
+    <figure class="editorial-artwork">
+      <div class="editorial-image">
+        <img src="/assets/img/colorado-model-railway-720.jpg"
+          srcset="/assets/img/colorado-model-railway-720.jpg 720w, /assets/img/colorado-model-railway-1320.jpg 1320w"
+          sizes="(min-width: 86rem) 45rem, (min-width: 50rem) 52vw, 93vw"
+          width="1320" height="777" fetchpriority="high" decoding="async"
+          alt="Illustration of a model locomotive on a Colorado mountain railroad at blue hour">
+      </div>
+      <figcaption>Inspired by Colorado model railroading</figcaption>
     </figure>
   </div>
 </header>
@@ -148,32 +147,42 @@
         <p class="labs-tag">Interactive portfolio projects</p>
         <h2 id="labs" tabindex="-1">Dispatch Board</h2>
       </div>
-      <p>Follow a fictional incident through two labs, from the first error to the release handoff.</p>
+      <p>Follow a fictional support incident from the first error to a release decision.</p>
     </div>
     <div class="dispatch-scenario" id="invoice-export-walkthrough" tabindex="-1">
       <div class="dispatch-scenario-copy">
-        <p class="labs-tag">Invoice export incident</p>
         <h3>An invoice export times out.</h3>
         <p>A retry restores the export. Use the logs to confirm what happened, then check whether a proposed fix is ready for handoff.</p>
+        <ol class="dispatch-stages" aria-label="Invoice export walkthrough">
+          <li>
+            <a href="/labs/incident-timeline/?scenario=invoice-export">
+              <span class="dispatch-stage-number" aria-hidden="true">1</span>
+              <span class="dispatch-stage-title">Investigate the incident</span>
+              <span class="dispatch-stage-description">Trace the timeout and retry in the logs.</span>
+              <span class="dispatch-stage-action">Start <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="/labs/release-readiness/?scenario=invoice-export">
+              <span class="dispatch-stage-number" aria-hidden="true">2</span>
+              <span class="dispatch-stage-title">Review the fix</span>
+              <span class="dispatch-stage-description">Use staging evidence to clear the release.</span>
+              <span class="dispatch-stage-action">Review <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+        </ol>
       </div>
-      <ol class="dispatch-stages" aria-label="Invoice export walkthrough">
-        <li>
-          <a href="/labs/incident-timeline/?scenario=invoice-export">
-            <span class="dispatch-stage-number" aria-hidden="true">01</span>
-            <span class="dispatch-stage-title">Investigate the incident</span>
-            <span class="dispatch-stage-description">Trace the timeout and retry in the logs.</span>
-            <span class="dispatch-stage-action">Start the walkthrough <span aria-hidden="true">&rarr;</span></span>
-          </a>
-        </li>
-        <li>
-          <a href="/labs/release-readiness/?scenario=invoice-export">
-            <span class="dispatch-stage-number" aria-hidden="true">02</span>
-            <span class="dispatch-stage-title">Review the fix</span>
-            <span class="dispatch-stage-description">Retest the retry and review the release evidence.</span>
-            <span class="dispatch-stage-action">Open release checks <span aria-hidden="true">&rarr;</span></span>
-          </a>
-        </li>
-      </ol>
+      <figure class="hero-art dispatch-film">
+        <video id="workbench-animation" class="hero-video" width="960" height="540" preload="none" muted playsinline poster="/assets/img/dispatch-studio.webp" aria-label="Fictional railroad dispatch animation. Two locomotives approach the station as the terminal checks a ticket and clears the route.">
+          <source src="/assets/video/dispatch-studio.mp4" type="video/mp4">
+          <img src="/assets/img/dispatch-studio.webp" width="960" height="540" alt="Illustrated railroad dispatch studio">
+        </video>
+        <figcaption>
+          <span>Railroad dispatch animation</span>
+          <button type="button" class="art-toggle" id="workbench-toggle" aria-controls="workbench-animation" hidden>Play animation</button>
+          <span class="sr" id="workbench-status" role="status"></span>
+        </figcaption>
+      </figure>
     </div>
     <h3 class="lab-tools-heading" id="lab-tools">Try either tool on its own</h3>
     <div class="lab-routes" aria-labelledby="lab-tools">
@@ -193,25 +202,26 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="projects">
-  <div class="section-heading">
+<section class="section portfolio-projects" aria-labelledby="projects">
+  <div class="section-heading portfolio-section-heading">
     <h2 id="projects" tabindex="-1">Selected work</h2>
     <p class="section-intro">Try the tools and trace each result back to a test.</p>
   </div>
-  <ul class="proof-strip" aria-label="Project results">
-    <li><a href="#case-ticket-triage"><strong>Agent corrections survive reruns</strong><span>Ticket Triage case study</span></a></li>
-    <li><a href="#case-invoice-reconciliation"><strong>5 invoices flagged for review</strong><span>Invoice Reconciliation demo sample</span></a></li>
-    <li><a href="#ci-regression-report"><strong>3 missing checkout checks found</strong><span>CI Regression Report example</span></a></li>
-  </ul>
   <div class="grid project-grid">
 <article class="card project-card project-card-featured reveal" id="ticket-triage" tabindex="-1" aria-labelledby="ticket-triage-heading">
+  <header class="feature-lead">
+<h3 id="ticket-triage-heading">Ticket Triage Service</h3>
+<p>Route support tickets with rule-based category and priority suggestions that agents can correct.</p>
+    <p class="links feature-action"><a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try it without signing in<span class="sr"> for Ticket Triage Service</span></a></p>
+  </header>
+  <figure class="feature-media">
 <a class="project-image" href="/assets/img/ticket-triage-service-1000.webp" data-project-title="Ticket Triage Service" aria-label="View the full-size Ticket Triage Service screenshot">
 <img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="389" alt="Demo ticket list with status, category, and priority filters" loading="lazy" decoding="async">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
 </a>
-<div class="card-body">
-<h3 id="ticket-triage-heading">Ticket Triage Service</h3>
-<p>Route support tickets with rule-based category and priority suggestions that agents can correct.</p>
+    <figcaption>Ticket queue with fictional sample data</figcaption>
+  </figure>
+  <div class="card-body feature-notes">
 <section class="triage-proof" aria-labelledby="triage-proof-title">
 <h4 id="triage-proof-title">Fictional missing-invoices ticket</h4>
 <dl>
@@ -222,7 +232,6 @@
 </section>
 <p class="project-stack">FastAPI &middot; PostgreSQL &middot; React &middot; TypeScript</p>
 <p class="links">
-<a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try it without signing in<span class="sr"> for Ticket Triage Service</span></a>
 <a href="https://dkupratis-debug.github.io/ticket-triage-service/">Sign in to live demo</a>
 <a href="#case-ticket-triage">Case study<span class="sr"> for Ticket Triage Service</span></a>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Regression test<span class="sr"> for Ticket Triage Service</span></a>
@@ -242,7 +251,7 @@
 </ol>
 <a href="/assets/video/ticket-triage-service.mp4?v=823124b5debc">Open full-size video<span class="sr"> for Ticket Triage Service</span></a>
 </details>
-</div>
+  </div>
 </article>
 
 <article class="card project-card project-card-secondary reveal" id="invoice-reconciliation" tabindex="-1" aria-labelledby="invoice-reconciliation-heading">
@@ -263,13 +272,14 @@
 </article>
 
 <article class="card project-card project-card-secondary report-card reveal" id="ci-regression-report" tabindex="-1" aria-labelledby="ci-regression-heading">
-<div class="report-preview">
+<figure class="report-preview">
+<figcaption>Recorded Chromium comparison</figcaption>
 <dl aria-label="Recorded comparison">
 <div><dt>Baseline</dt><dd>12/12</dd></div>
 <div><dt>Candidate</dt><dd>9/9</dd></div>
 <div><dt>Missing checks</dt><dd>3</dd></div>
 </dl>
-</div>
+</figure>
 <div class="card-body">
 <h3 id="ci-regression-heading">CI Regression Report</h3>
 <p>Compare CI results by test ID to catch new failures, skipped checks, and lost coverage. Both recorded Chromium runs passed, and the report found <strong>3 missing checkout tests</strong> in the candidate run.</p>
@@ -311,10 +321,15 @@
 </div>
 </article>
   </div>
+  <ul class="proof-strip gallery-proof" aria-label="Project results">
+    <li><a href="#case-ticket-triage"><strong>Agent corrections survive reruns</strong><span>Ticket Triage case study</span></a></li>
+    <li><a href="#case-invoice-reconciliation"><strong>5 invoices flagged for review</strong><span>Invoice Reconciliation demo sample</span></a></li>
+    <li><a href="#ci-regression-report"><strong>3 missing checkout checks found</strong><span>CI Regression Report example</span></a></li>
+  </ul>
 </section>
 
-<section class="section" aria-labelledby="case-studies">
-<div class="section-heading" id="featured-stories">
+<section class="section portfolio-case-studies" aria-labelledby="case-studies">
+<div class="section-heading portfolio-section-heading" id="featured-stories">
 <h2 id="case-studies" tabindex="-1">Case studies</h2>
 <p class="section-intro">The design decisions, trade-offs, and tests behind three projects.</p>
 </div>
@@ -323,14 +338,22 @@
 <div class="card-body">
 <h3 id="case-ticket-triage-heading">Ticket Triage Service</h3>
 <dl>
+<div class="case-study-point">
 <dt>Problem</dt>
 <dd>A shared queue needs consistent first-pass triage and a way for agents to correct suggestions.</dd>
+</div>
+<div class="case-study-point">
 <dt>Design decision</dt>
 <dd>Rules suggest a category and priority with an explanation. Reruns preserve the agent's choice.</dd>
+</div>
+<div class="case-study-point">
 <dt>Trade-off</dt>
 <dd>Reviewed tickets retain their classification. When new details change the situation, an agent revisits the override.</dd>
+</div>
+<div class="case-study-point">
 <dt>How it was tested</dt>
 <dd>An API regression test edits a ticket, reruns triage, and checks that the override survives.</dd>
+</div>
 </dl>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try the Ticket Triage walkthrough</a>
@@ -346,14 +369,22 @@
 <div class="card-body">
 <h3 id="case-invoice-reconciliation-heading">Invoice Reconciliation</h3>
 <dl>
+<div class="case-study-point">
 <dt>Problem</dt>
 <dd>Comparing two invoice exports by hand can miss duplicates and small amount differences.</dd>
+</div>
+<div class="case-study-point">
 <dt>Design decision</dt>
 <dd>The browser compares invoices by ID and represents each amount as integer cents.</dd>
+</div>
+<div class="case-study-point">
 <dt>Trade-off</dt>
 <dd>Duplicate IDs are flagged for manual review before any amount comparison.</dd>
+</div>
+<div class="case-study-point">
 <dt>How it was tested</dt>
 <dd>Reconciliation tests cover duplicates and a one-cent difference near the allowed limit. An interface test verifies that editing or clearing data removes stale results.</dd>
+</div>
 </dl>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/invoice-reconciliation/">Try the Invoice Reconciliation demo</a>
@@ -363,24 +394,36 @@
 </div>
 </article>
 
-<article class="card case-study reveal" id="case-status-monitor" tabindex="-1" aria-labelledby="case-status-monitor-heading">
+<article class="card case-study case-study-wide reveal" id="case-status-monitor" tabindex="-1" aria-labelledby="case-status-monitor-heading">
 <div class="card-body">
 <h3 id="case-status-monitor-heading">Status Monitor</h3>
+<div class="case-study-layout">
+<div class="case-study-design">
 <dl>
+<div class="case-study-point">
 <dt>Problem</dt>
 <dd>People investigating a service issue need to know when it was checked and whether its history is available.</dd>
+</div>
+<div class="case-study-point">
 <dt>Design decision</dt>
 <dd>Each card shows its latest check time and distinguishes empty history from a failed history request.</dd>
+</div>
+<div class="case-study-point">
 <dt>Trade-off</dt>
 <dd>Opening the public dashboard reads stored results without starting new probes. After 15 minutes without a check, the dashboard marks the result overdue and excludes it from current health totals.</dd>
+</div>
+<div class="case-study-point">
 <dt>How it was tested</dt>
 <dd>Frontend tests cover check timestamps, empty history, failed history requests, and the moment a check becomes overdue.</dd>
+</div>
 </dl>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View Status Monitor</a>
 <a href="https://github.com/dkupratis-debug/status-monitor/blob/ee6e8d168552a408bbe2edd93e6a2c7c47192f4d/web/src/App.test.tsx#L107-L233">Read the frontend tests</a>
 <a href="https://github.com/dkupratis-debug/status-monitor">Code<span class="sr"> for Status Monitor</span></a>
 </p>
+</div>
+<div class="case-study-incidents">
 <section class="incident-example" aria-labelledby="scheduled-checks-heading">
 <h4 id="scheduled-checks-heading">When scheduled checks went stale</h4>
 <p>In December 2026, a scheduled run timed out twice. The next two runs each recorded three successful checks about 11 hours apart. The dashboard still showed checks as overdue because their timestamps were older than 15 minutes.</p>
@@ -415,250 +458,253 @@
 </ol>
 </section>
 </div>
-</article>
 </div>
-</section>
-
-<section class="section" aria-labelledby="security-projects">
-<div class="section-heading"><h2 id="security-projects" tabindex="-1">Defensive security</h2>
-<p class="section-intro">Inspect what each tool flags in its fictional example and see what a reviewer would do next.</p></div>
-<div class="grid security-grid">
-<article class="card security-project reveal" id="public-release-check" tabindex="-1" aria-labelledby="release-check-heading">
-<div class="card-body">
-<h3 id="release-check-heading">Public Release Check</h3>
-<p>Check a support sample for common disclosures before sharing it publicly.</p>
-<details class="evidence">
-<summary>See what was flagged<span class="sr"> by Public Release Check</span></summary>
-<p>In <code>ticket.md</code>, line 3 matches the non-example email rule and line 5 matches the plaintext credential rule. The report records both locations without repeating the matches.</p>
-<p>Review both lines before release and run the check again after redaction.</p>
-</details>
-<p class="links"><a href="/assets/examples/public-release-check.json">View report JSON<span class="sr"> for Public Release Check</span></a></p>
-</div>
-</article>
-<article class="card security-project reveal" id="restore-drill" tabindex="-1" aria-labelledby="restore-drill-heading">
-<div class="card-body">
-<h3 id="restore-drill-heading">Restore Drill</h3>
-<p>Compare a restored folder with a SHA-256 manifest before using the restored copy.</p>
-<details class="evidence">
-<summary>See what changed<span class="sr"> in Restore Drill</span></summary>
-<ul>
-<li>Changed <code>config/service.conf</code></li>
-<li>Missing <code>config/retention.conf</code></li>
-<li>Unexpected <code>notes/extra.txt</code></li>
-</ul>
-<p>Reconcile the discrepancies with the backup manifest before accepting the restore.</p>
-</details>
-<p class="links"><a href="/assets/examples/restore-drill.json">View report JSON<span class="sr"> for Restore Drill</span></a></p>
-</div>
-</article>
-<article class="card security-project reveal" id="access-review-diff" tabindex="-1" aria-labelledby="access-review-heading">
-<div class="card-body">
-<h3 id="access-review-heading">Access Review Diff</h3>
-<p>Compare approved access with current grants and surface unexpected privileges first.</p>
-<details class="evidence">
-<summary>See which access needs review<span class="sr"> in Access Review Diff</span></summary>
-<p><code>builder-01</code> appears as an owner in <code>staging/payments</code>. The approved grant is maintainer. The report also lists one unapproved viewer grant and two missing approved grants.</p>
-<p>Ask the access owner to verify the owner grant first and document the decision.</p>
-</details>
-<p class="links"><a href="/assets/examples/access-review-diff.json">View report JSON<span class="sr"> for Access Review Diff</span></a></p>
-</div>
-</article>
-<article class="card security-project reveal" id="incident-timeline" tabindex="-1" aria-labelledby="incident-timeline-heading">
-<div class="card-body">
-<h3 id="incident-timeline-heading">Incident Timeline</h3>
-<p>Put curated incident notes from different time zones into one UTC timeline.</p>
-<details class="evidence">
-<summary>Trace the login alert</summary>
-<p>A scheduled QA run began at 16:03 UTC. Monitoring opened an alert three minutes later. The timeline places the notes together and preserves the source order when timestamps tie.</p>
-</details>
-<p class="links"><a href="/assets/examples/incident-timeline.jsonl" download>Download timeline JSONL</a></p>
-</div>
-</article>
-<article class="card security-project reveal" id="component-policy-review" tabindex="-1" aria-labelledby="component-policy-heading">
-<div class="card-body">
-<h3 id="component-policy-heading">Component Policy Review</h3>
-<p>Compare components in a software bill of materials with an approved catalog.</p>
-<details class="evidence">
-<summary>See which dependencies need review</summary>
-<p>Three of four fictional libraries need review. One version changed, one declares a license outside the sample policy, and one needs approval as a new component.</p>
-</details>
-<p class="links"><a href="/assets/examples/component-policy-review.json">View report JSON<span class="sr"> for Component Policy Review</span></a></p>
-</div>
-</article>
-<article class="card security-project reveal" id="log-share-export" tabindex="-1" aria-labelledby="log-share-heading">
-<div class="card-body">
-<h3 id="log-share-heading">Log Share Export</h3>
-<p>Summarize access logs by hour and HTTP status family for a support handoff.</p>
-<details class="evidence">
-<summary>See what the export retains</summary>
-<p>The report shows hourly counts and omits groups below the sample threshold. It excludes IP addresses, URLs, and raw log messages.</p>
-</details>
-<p class="links"><a href="/assets/examples/log-share-export.json">View report JSON<span class="sr"> for Log Share Export</span></a></p>
 </div>
 </article>
 </div>
 </section>
 
-<section class="section" aria-labelledby="about">
-<div class="section-heading">
-<h2 id="about" tabindex="-1">About me</h2>
-<p class="section-intro">I bring about 22 years in IT to the software I build for support teams.</p>
-</div>
-<p>Working on SAP support escalations, cloud incidents at Medidata, and NetSuite automation at Open Society Foundations taught me to start with what a teammate needs to troubleshoot. Then I look for a way to reproduce the problem and a test that verifies the fix.</p>
-<p>At SoundTraxx, I help customers install and troubleshoot DCC sound decoders. I’ve also built reply templates, troubleshooting guides, a QA test setup, and scripts.</p>
-</section>
-
-<section class="section" aria-labelledby="skills">
-<div class="section-heading"><h2 id="skills" tabindex="-1">Skills</h2></div>
-<div class="skill-grid">
-<div class="skill reveal">
-<h3>Languages &amp; front end</h3>
-<ul class="tags">
-<li>Python</li>
-<li>TypeScript</li>
-<li>React</li>
-</ul>
-</div>
-<div class="skill reveal">
-<h3>Backend</h3>
-<ul class="tags">
-<li>FastAPI</li>
-<li>Flask</li>
-<li>PostgreSQL</li>
-<li>SQLAlchemy</li>
-</ul>
-</div>
-<div class="skill reveal">
-<h3>Testing &amp; QA</h3>
-<ul class="tags">
-<li>pytest</li>
-<li>Playwright</li>
-</ul>
-</div>
-<div class="skill reveal">
-<h3>DevOps</h3>
-<ul class="tags">
-<li>Docker</li>
-<li>GitHub Actions</li>
-<li>Linux</li>
-</ul>
-</div>
-<div class="skill reveal">
-<h3>Support &amp; IT</h3>
-<ul class="tags">
-<li>NetSuite / ERP</li>
-<li>SAP support</li>
-<li>AWS</li>
-<li>Microsoft 365</li>
-<li>Google Workspace</li>
-<li>Security hardening</li>
-</ul>
-</div>
-</div>
-</section>
-
-<section class="section" aria-labelledby="exp">
-<div class="section-heading"><h2 id="exp" tabindex="-1">Experience</h2></div>
-<ul class="exp">
-<li class="reveal"><strong>Customer support, SoundTraxx</strong> <span class="when">Current</span><br>Help customers troubleshoot DCC sound decoders. Built reply templates, troubleshooting guides, a QA test setup, and scripts.</li>
-<li class="reveal"><strong>Founder &amp; Senior IT Consultant, CR8Haven LLC</strong> <span class="when">2017 to present</span><br>Provide IT support, Microsoft 365 and Google Workspace consulting, and security hardening.</li>
-<li class="reveal"><strong>NetSuite Lead, Open Society Foundations</strong><br>Administered NetSuite and built SuiteScript integrations, workflows, and reporting.</li>
-<li class="reveal"><strong>Cloud System Engineer, Medidata</strong><br>Monitored systems and responded to incidents across AWS, Windows Server, and VMware.</li>
-<li class="reveal"><strong>Senior Support Consultant, SAP (Active Global Support, Shanghai)</strong><br>Investigated escalations and root causes across SAP ERP, BusinessObjects, and Basis.</li>
-<li class="reveal"><strong>Instructor, Cybrary</strong><br>Taught ethical hacking and cybersecurity.</li>
-</ul>
-</section>
-
-<section class="section" aria-labelledby="more-projects">
-  <div class="section-heading"><h2 id="more-projects" tabindex="-1">More projects</h2></div>
-  <div class="grid extra-grid">
-<article class="card reveal">
-<div class="card-body">
-<h3>Playwright QA Demo</h3>
-<p>Browser tests for sign-in, inventory, cart, and checkout on a practice store. The recorded Chromium CI run passed all 12 tests.</p>
-<ul class="tags" aria-label="Technologies">
-<li>Playwright</li>
-<li>pytest</li>
-<li>GitHub Actions</li>
-</ul>
-<p class="links">
-<a href="https://github.com/dkupratis-debug/playwright-qa-demo/actions/runs/46774249004">Passing CI run</a>
-<a href="https://github.com/dkupratis-debug/playwright-qa-demo">Code<span class="sr"> for Playwright QA Demo</span></a>
-</p>
-</div>
-</article>
-<article class="card reveal">
-<div class="card-body">
-<h3>Support QA Toolkit</h3>
-<p>Turns sample support tickets into bug reports and application logs into error summaries.</p>
-<ul class="tags" aria-label="Technologies">
-<li>Python</li>
-<li>pytest</li>
-<li>CLI</li>
-</ul>
-<p class="links"><a href="https://github.com/dkupratis-debug/support-qa-toolkit">Code<span class="sr"> for support-qa-toolkit</span></a></p>
-</div>
-</article>
-<article class="card reveal">
-<div class="card-body">
-<h3>API Test Suite</h3>
-<p>Contract tests for a JSONPlaceholder client. The tests run against mocked responses by default.</p>
-<ul class="tags" aria-label="Technologies">
-<li>pytest</li>
-<li>Python</li>
-<li>GitHub Actions</li>
-</ul>
-<p class="links"><a href="https://github.com/dkupratis-debug/api-test-suite">Code<span class="sr"> for api-test-suite</span></a></p>
-</div>
-</article>
-<article class="card reveal">
-<div class="card-body">
-<h3>Log Watcher</h3>
-<p>Watches application logs and flags error spikes and repeated error types.</p>
-<ul class="tags" aria-label="Technologies">
-<li>Python</li>
-<li>CLI</li>
-<li>pytest</li>
-</ul>
-<p class="links"><a href="https://github.com/dkupratis-debug/log-watcher">Code<span class="sr"> for log-watcher</span></a></p>
-</div>
-</article>
-<article class="card reveal">
-<div class="card-body">
-<h3>FlaskAppEnhanced</h3>
-<p>Flask app scaffold with CSRF protection, rate limits, security headers, tests and CI.</p>
-<ul class="tags" aria-label="Technologies">
-<li>Flask</li>
-<li>pytest</li>
-<li>Python</li>
-</ul>
-<p class="links"><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced">Code<span class="sr"> for FlaskAppEnhanced</span></a></p>
-</div>
-</article>
-<article class="card reveal" aria-labelledby="building">
-<div class="card-body">
-<h3 id="building">Log Spike Action</h3>
-<p>In progress. A GitHub Action to flag error spikes in CI logs.</p>
-<ul class="tags" aria-label="Technologies">
-<li>GitHub Actions</li>
-</ul>
-<p class="links"><a href="https://github.com/dkupratis-debug/log-spike-action">Code<span class="sr"> for Log Spike Action</span></a></p>
-</div>
-</article>
+<section class="section studio-security" aria-labelledby="security-projects">
+  <div class="studio-security-frame">
+    <div class="section-heading studio-heading">
+      <h2 id="security-projects" tabindex="-1">Defensive security</h2>
+      <p class="section-intro">Open a fictional example to see what the tool flags and what a reviewer would check.</p>
+    </div>
+    <div class="studio-security-grid">
+      <article class="studio-security-item reveal" id="public-release-check" tabindex="-1" aria-labelledby="release-check-heading">
+        <h3 id="release-check-heading">Public Release Check</h3>
+        <p>Find common disclosures in support samples before sharing them publicly.</p>
+        <details class="evidence">
+          <summary>See what was flagged<span class="sr"> by Public Release Check</span></summary>
+          <p>In <code>ticket.md</code>, line 3 matches the non-example email rule and line 5 matches the plaintext credential rule. The report records both locations without repeating the matches.</p>
+          <p>Review both lines before release and run the check again after redaction.</p>
+        </details>
+        <a class="studio-report-link" href="/assets/examples/public-release-check.json">View report JSON<span class="sr"> for Public Release Check</span></a>
+      </article>
+      <article class="studio-security-item reveal" id="restore-drill" tabindex="-1" aria-labelledby="restore-drill-heading">
+        <h3 id="restore-drill-heading">Restore Drill</h3>
+        <p>Compare a restored folder with a SHA-256 manifest before relying on the copy.</p>
+        <details class="evidence">
+          <summary>See what changed<span class="sr"> in Restore Drill</span></summary>
+          <ul>
+            <li>Changed <code>config/service.conf</code></li>
+            <li>Missing <code>config/retention.conf</code></li>
+            <li>Unexpected <code>notes/extra.txt</code></li>
+          </ul>
+          <p>Reconcile the discrepancies with the backup manifest before accepting the restore.</p>
+        </details>
+        <a class="studio-report-link" href="/assets/examples/restore-drill.json">View report JSON<span class="sr"> for Restore Drill</span></a>
+      </article>
+      <article class="studio-security-item reveal" id="access-review-diff" tabindex="-1" aria-labelledby="access-review-heading">
+        <h3 id="access-review-heading">Access Review Diff</h3>
+        <p>Compare approved access with current grants and surface unexpected privileges first.</p>
+        <details class="evidence">
+          <summary>See which access needs review<span class="sr"> in Access Review Diff</span></summary>
+          <p><code>builder-01</code> appears as an owner in <code>staging/payments</code>. The approved grant is maintainer. The report also lists one unapproved viewer grant and two missing approved grants.</p>
+          <p>Ask the access owner to verify the owner grant first and document the decision.</p>
+        </details>
+        <a class="studio-report-link" href="/assets/examples/access-review-diff.json">View report JSON<span class="sr"> for Access Review Diff</span></a>
+      </article>
+      <article class="studio-security-item reveal" id="incident-timeline" tabindex="-1" aria-labelledby="incident-timeline-heading">
+        <h3 id="incident-timeline-heading">Incident Timeline</h3>
+        <p>Put curated incident notes from different time zones into one UTC timeline.</p>
+        <details class="evidence">
+          <summary>Trace the login alert</summary>
+          <p>A scheduled QA run began at 16:03 UTC. Monitoring opened an alert three minutes later. The timeline places the notes together and preserves the source order when timestamps tie.</p>
+        </details>
+        <a class="studio-report-link" href="/assets/examples/incident-timeline.jsonl" download>Download timeline JSONL</a>
+      </article>
+      <article class="studio-security-item reveal" id="component-policy-review" tabindex="-1" aria-labelledby="component-policy-heading">
+        <h3 id="component-policy-heading">Component Policy Review</h3>
+        <p>Compare components in a software bill of materials with an approved catalog.</p>
+        <details class="evidence">
+          <summary>See which dependencies need review</summary>
+          <p>Three of four fictional libraries need review. One version changed, one declares a license outside the sample policy, and one needs approval as a new component.</p>
+        </details>
+        <a class="studio-report-link" href="/assets/examples/component-policy-review.json">View report JSON<span class="sr"> for Component Policy Review</span></a>
+      </article>
+      <article class="studio-security-item reveal" id="log-share-export" tabindex="-1" aria-labelledby="log-share-heading">
+        <h3 id="log-share-heading">Log Share Export</h3>
+        <p>Summarize access logs by hour and HTTP status family for a support handoff.</p>
+        <details class="evidence">
+          <summary>See what the export retains</summary>
+          <p>The report shows hourly counts and omits groups below the sample threshold. It excludes IP addresses, URLs, and raw log messages.</p>
+        </details>
+        <a class="studio-report-link" href="/assets/examples/log-share-export.json">View report JSON<span class="sr"> for Log Share Export</span></a>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="section contact-panel" aria-labelledby="contact">
+<section class="section studio-about" aria-labelledby="about">
+  <div class="studio-about-aside">
+    <h2 id="about" tabindex="-1">About me</h2>
+    <p class="studio-about-stat"><span>About</span> <strong>22 years</strong> <span>in IT and support</span></p>
+  </div>
+  <div class="studio-about-copy">
+    <p class="studio-about-lead">I build software around what a teammate needs to troubleshoot.</p>
+    <p>SAP support escalations, cloud incidents at Medidata, and NetSuite automation at Open Society Foundations taught me to reproduce problems and find a test that verifies the fix.</p>
+    <p>At SoundTraxx, I help customers install and troubleshoot DCC sound decoders. I’ve built reply templates, troubleshooting guides, a QA test setup, and scripts.</p>
+  </div>
+</section>
+
+<section class="section studio-skills" aria-labelledby="skills">
+  <div class="section-heading studio-heading"><h2 id="skills" tabindex="-1">Skills</h2></div>
+  <div class="studio-skill-grid">
+    <div class="studio-skill reveal">
+      <h3>Languages &amp; front end</h3>
+      <ul class="tags">
+        <li>Python</li>
+        <li>TypeScript</li>
+        <li>React</li>
+      </ul>
+    </div>
+    <div class="studio-skill reveal">
+      <h3>Backend</h3>
+      <ul class="tags">
+        <li>FastAPI</li>
+        <li>Flask</li>
+        <li>PostgreSQL</li>
+        <li>SQLAlchemy</li>
+      </ul>
+    </div>
+    <div class="studio-skill reveal">
+      <h3>Testing &amp; QA</h3>
+      <ul class="tags">
+        <li>pytest</li>
+        <li>Playwright</li>
+      </ul>
+    </div>
+    <div class="studio-skill reveal">
+      <h3>DevOps</h3>
+      <ul class="tags">
+        <li>Docker</li>
+        <li>GitHub Actions</li>
+        <li>Linux</li>
+      </ul>
+    </div>
+    <div class="studio-skill reveal">
+      <h3>Support &amp; IT</h3>
+      <ul class="tags">
+        <li>NetSuite / ERP</li>
+        <li>SAP support</li>
+        <li>AWS</li>
+        <li>Microsoft 365</li>
+        <li>Google Workspace</li>
+        <li>Security hardening</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section studio-experience" aria-labelledby="exp">
+  <div class="section-heading studio-heading"><h2 id="exp" tabindex="-1">Experience</h2></div>
+  <ul class="studio-history">
+    <li class="reveal">
+      <div><h3>Customer support</h3><p>SoundTraxx <span class="studio-tenure">Current</span></p></div>
+      <p>Troubleshoot DCC sound decoders and build reply templates, guides, QA setups, and scripts.</p>
+    </li>
+    <li class="reveal">
+      <div><h3>Founder &amp; Senior IT Consultant</h3><p>CR8Haven LLC <span class="studio-tenure">2017 to present</span></p></div>
+      <p>Provide IT support, Microsoft 365 and Google Workspace consulting, and security hardening.</p>
+    </li>
+    <li class="reveal">
+      <div><h3>NetSuite Lead</h3><p>Open Society Foundations</p></div>
+      <p>Administered NetSuite and built SuiteScript integrations, workflows, and reporting.</p>
+    </li>
+    <li class="reveal">
+      <div><h3>Cloud System Engineer</h3><p>Medidata</p></div>
+      <p>Monitored systems and responded to incidents across AWS, Windows Server, and VMware.</p>
+    </li>
+    <li class="reveal">
+      <div><h3>Senior Support Consultant</h3><p>SAP Active Global Support, Shanghai</p></div>
+      <p>Investigated escalations and root causes across SAP ERP, BusinessObjects, and Basis.</p>
+    </li>
+    <li class="reveal">
+      <div><h3>Instructor</h3><p>Cybrary</p></div>
+      <p>Taught ethical hacking and cybersecurity.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="section studio-archive" aria-labelledby="more-projects">
+  <div class="section-heading studio-heading"><h2 id="more-projects" tabindex="-1">More projects</h2></div>
+  <div class="studio-archive-grid">
+    <article class="studio-archive-item reveal">
+      <h3>Playwright QA Demo</h3>
+      <p>Browser tests for sign-in, inventory, cart, and checkout on a practice store. The recorded Chromium CI run passed all 12 tests.</p>
+      <ul class="tags" aria-label="Technologies">
+        <li>Playwright</li>
+        <li>pytest</li>
+        <li>GitHub Actions</li>
+      </ul>
+      <p class="links">
+        <a href="https://github.com/dkupratis-debug/playwright-qa-demo/actions/runs/46774249004">Passing CI run</a>
+        <a href="https://github.com/dkupratis-debug/playwright-qa-demo">Code<span class="sr"> for Playwright QA Demo</span></a>
+      </p>
+    </article>
+    <article class="studio-archive-item reveal">
+      <h3>Support QA Toolkit</h3>
+      <p>Turns sample support tickets into bug reports and application logs into error summaries.</p>
+      <ul class="tags" aria-label="Technologies">
+        <li>Python</li>
+        <li>pytest</li>
+        <li>CLI</li>
+      </ul>
+      <p class="links"><a href="https://github.com/dkupratis-debug/support-qa-toolkit">Code<span class="sr"> for support-qa-toolkit</span></a></p>
+    </article>
+    <article class="studio-archive-item reveal">
+      <h3>API Test Suite</h3>
+      <p>Contract tests for a JSONPlaceholder client. The tests run against mocked responses by default.</p>
+      <ul class="tags" aria-label="Technologies">
+        <li>pytest</li>
+        <li>Python</li>
+        <li>GitHub Actions</li>
+      </ul>
+      <p class="links"><a href="https://github.com/dkupratis-debug/api-test-suite">Code<span class="sr"> for api-test-suite</span></a></p>
+    </article>
+    <article class="studio-archive-item reveal">
+      <h3>Log Watcher</h3>
+      <p>Watches application logs and flags error spikes and repeated error types.</p>
+      <ul class="tags" aria-label="Technologies">
+        <li>Python</li>
+        <li>CLI</li>
+        <li>pytest</li>
+      </ul>
+      <p class="links"><a href="https://github.com/dkupratis-debug/log-watcher">Code<span class="sr"> for log-watcher</span></a></p>
+    </article>
+    <article class="studio-archive-item reveal">
+      <h3>FlaskAppEnhanced</h3>
+      <p>Flask app scaffold with CSRF protection, rate limits, security headers, tests, and CI.</p>
+      <ul class="tags" aria-label="Technologies">
+        <li>Flask</li>
+        <li>pytest</li>
+        <li>Python</li>
+      </ul>
+      <p class="links"><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced">Code<span class="sr"> for FlaskAppEnhanced</span></a></p>
+    </article>
+    <article class="studio-archive-item reveal" aria-labelledby="building">
+      <h3 id="building">Log Spike Action</h3>
+      <p>In progress. A GitHub Action to flag error spikes in CI logs.</p>
+      <ul class="tags" aria-label="Technologies">
+        <li>GitHub Actions</li>
+      </ul>
+      <p class="links"><a href="https://github.com/dkupratis-debug/log-spike-action">Code<span class="sr"> for Log Spike Action</span></a></p>
+    </article>
+  </div>
+</section>
+
+<section class="section contact-panel studio-contact" aria-labelledby="contact">
   <div class="section-heading">
     <h2 id="contact" tabindex="-1">Get in touch</h2>
     <p class="section-intro">I’m open to software engineering, support engineering, and QA automation roles, including contract work.</p>
   </div>
-  <p class="links">
-    <a class="btn btn-primary" href="https://www.linkedin.com/in/davidkupratis">LinkedIn</a>
-    <a class="btn" href="https://github.com/dkupratis-debug">GitHub profile</a>
-    <a href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf">Project brief (PDF)</a>
-    <a href="https://dave-github-portfolio.deed.page/">Earlier portfolio build log</a>
-  </p>
+  <ul class="studio-contact-links" aria-label="Contact and portfolio links">
+    <li><a href="https://www.linkedin.com/in/davidkupratis">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+    <li><a href="https://github.com/dkupratis-debug">GitHub profile <span aria-hidden="true">&nearr;</span></a></li>
+    <li><a href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf">Project brief (PDF) <span aria-hidden="true">&nearr;</span></a></li>
+    <li><a href="https://dave-github-portfolio.deed.page/">Earlier portfolio build log <span aria-hidden="true">&nearr;</span></a></li>
+  </ul>
 </section>
 </main>
 
