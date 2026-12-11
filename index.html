@@ -50,7 +50,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=c27319568062" integrity="sha384-wnMZVoBiV7EFD8BY18tZNEYdweoxsg+/x8UNHIeashqW07TA72qsapf06UZPGRoR">
+<link rel="stylesheet" href="/style.css?v=ce8863ea4645" integrity="sha384-zohj6kZFz1NBGBgELZaSao3yZLVlfKu7zjP/ILqnzu03YcRUhPWQjfBuicqML4LB">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -114,12 +114,17 @@
   <div class="wrap hero-layout">
     <div class="hero-copy">
       <p class="hero-meta">Durango, Colorado <span aria-hidden="true">&middot;</span> Open to software engineering roles</p>
-      <h1>Software for support teams.</h1>
-      <p class="hero-intro">I use Python and TypeScript to build tools that help support teams reproduce problems and verify fixes.</p>
+      <h1>From support ticket to verified fix.</h1>
+      <p class="hero-intro">I build tools that help support teams reproduce incidents, test fixes, and hand off the evidence.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#labs">Explore the interactive labs</a>
-        <a class="btn" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try the Ticket Triage demo</a>
+        <a class="btn btn-primary" href="#invoice-export-walkthrough">Try the incident walkthrough</a>
+        <a class="btn" href="#projects">Explore projects</a>
       </div>
+      <ol class="hero-route" aria-label="Support engineering workflow">
+        <li>Investigate</li>
+        <li>Verify</li>
+        <li>Hand off</li>
+      </ol>
     </div>
     <figure class="hero-art">
       <video id="workbench-animation" class="hero-video" width="960" height="540" preload="none" muted playsinline poster="/assets/img/dispatch-studio.webp" aria-label="Fictional railroad dispatch simulation. The terminal checks a ticket and clears the route as two locomotives approach the station.">
@@ -137,15 +142,41 @@
 
 <main id="main" class="wrap" tabindex="-1">
 <section class="section labs-section" aria-labelledby="labs">
-  <div class="labs-board">
+  <div class="labs-board reveal">
     <div class="labs-heading">
       <div>
         <p class="labs-tag">Interactive portfolio projects</p>
         <h2 id="labs" tabindex="-1">Dispatch Board</h2>
       </div>
-      <p>Investigate a service incident or decide if a release is ready. Each lab starts with a fictional example and runs in your browser.</p>
+      <p>Follow a fictional incident through two labs, from the first error to the release handoff.</p>
     </div>
-    <div class="lab-routes">
+    <div class="dispatch-scenario" id="invoice-export-walkthrough" tabindex="-1">
+      <div class="dispatch-scenario-copy">
+        <p class="labs-tag">Invoice export incident</p>
+        <h3>An invoice export times out.</h3>
+        <p>A retry restores the export. Use the logs to confirm what happened, then check whether a proposed fix is ready for handoff.</p>
+      </div>
+      <ol class="dispatch-stages" aria-label="Invoice export walkthrough">
+        <li>
+          <a href="/labs/incident-timeline/?scenario=invoice-export">
+            <span class="dispatch-stage-number" aria-hidden="true">01</span>
+            <span class="dispatch-stage-title">Investigate the incident</span>
+            <span class="dispatch-stage-description">Trace the timeout and retry in the logs.</span>
+            <span class="dispatch-stage-action">Start the walkthrough <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="/labs/release-readiness/?scenario=invoice-export">
+            <span class="dispatch-stage-number" aria-hidden="true">02</span>
+            <span class="dispatch-stage-title">Review the fix</span>
+            <span class="dispatch-stage-description">Retest the retry and review the release evidence.</span>
+            <span class="dispatch-stage-action">Open release checks <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </li>
+      </ol>
+    </div>
+    <h3 class="lab-tools-heading" id="lab-tools">Try either tool on its own</h3>
+    <div class="lab-routes" aria-labelledby="lab-tools">
       <a class="lab-route lab-route-incident" href="/labs/incident-timeline/" aria-labelledby="lab-incident-name lab-incident-action" aria-describedby="lab-incident-description">
         <span class="lab-route-line" aria-hidden="true"><span></span><span></span><span></span></span>
         <h3 id="lab-incident-name">Incident Log Explorer</h3>

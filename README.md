@@ -9,6 +9,8 @@ Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupr
 
 ## Dispatch Board
 
+The [guided invoice export walkthrough](labs/incident-timeline/?scenario=invoice-export) links a fictional timeout and successful retry to a review of staging evidence for the proposed patch. The release decision stays blocked until the required checks have passing results and evidence. The walkthrough and both standalone exercises process data in the current tab.
+
 - [Incident Log Explorer](labs/incident-timeline/) orders pasted logs by UTC timestamp, with severity and source filters, skipped-line feedback, and Markdown export.
 - [Release Readiness](labs/release-readiness/) evaluates a fictional QA checklist. A required gate only clears when it has a passing result and recorded evidence. Export the verdict and supporting evidence as Markdown.
 

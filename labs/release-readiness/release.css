@@ -7,7 +7,18 @@
   --release-field: #151e24;
 }
 
-.release-console { margin-block-end: .35rem; }
+.release-stage {
+  border-color: #92816a;
+  background: linear-gradient(110deg, #3d3327, #182637 76%);
+}
+
+.release-demo { margin-block-start: 1.25rem; padding-block-start: .95rem; border-block-start: 1px solid var(--release-line); }
+.release-demo p { margin: 0; }
+
+.release-console {
+  margin-block-end: .35rem;
+  background: radial-gradient(ellipse at 3% 0%, #1c3e46, transparent 63%), var(--lab-panel);
+}
 
 .release-console-header,
 .release-gate-header {
@@ -96,6 +107,10 @@
   background: var(--release-line);
 }
 
+.release-signal li[data-state='cleared']:not(:last-child)::after {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--release-clear) 55%, transparent), var(--release-line));
+}
+
 .release-progress {
   display: grid;
   gap: .35rem;
@@ -117,6 +132,11 @@
   grid-template-columns: 1fr;
   gap: .8rem;
 }
+
+.release-gate { border-inline-start-width: 3px; }
+.release-gate[data-state='cleared'] { border-inline-start-color: var(--release-clear); }
+.release-gate[data-state='blocked'] { border-inline-start-color: var(--release-block); }
+.release-gate[data-state='needs-evidence'] { border-inline-start-color: var(--release-wait); }
 
 .release-gate-inputs {
   display: grid;
@@ -164,6 +184,22 @@
   .release-gate-inputs { grid-template-columns: 1fr; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .release-gate { transition: border-color .25s ease; }
+  .release-signal li[data-state='cleared']::before { animation: release-signal-clear .55s ease-out both; }
+  .release-verdict[data-verdict='ready'] { animation: release-verdict-ready .4s ease-out; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .release-signal li::before { transition: none; }
+}
+
+@keyframes release-signal-clear {
+  from { box-shadow: 0 0 0 0 currentColor; }
+  to { box-shadow: 0 0 0 .52rem transparent; }
+}
+
+@keyframes release-verdict-ready {
+  from { background: color-mix(in srgb, currentColor 24%, transparent); }
+  to { background: transparent; }
 }

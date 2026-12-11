@@ -1,6 +1,11 @@
-import { buildHandoff, checkState, evaluateRelease, sampleRelease, stateLabels, verdictLabels } from './model.mjs';
+import {
+  buildHandoff, checkState, evaluateRelease, invoiceExportRelease,
+  invoiceRetestEvidence, sampleRelease, stateLabels, verdictLabels,
+} from './model.mjs';
 
-const release = structuredClone(sampleRelease);
+const guided = new URLSearchParams(window.location.search).get('scenario') === 'invoice-export';
+const initialRelease = guided ? invoiceExportRelease : sampleRelease;
+const release = structuredClone(initialRelease);
 const gateList = document.querySelector('#gate-list');
 const template = document.querySelector('#gate-template');
 const signal = document.querySelector('#release-signal');
@@ -9,6 +14,13 @@ const progress = document.querySelector('#release-progress');
 const progressText = document.querySelector('#release-progress-text');
 const summary = document.querySelector('#release-summary');
 const actionStatus = document.querySelector('#action-status');
+
+if (guided) {
+  document.querySelector('#release-intro').textContent = 'Review a fictional invoice export patch, record the staging evidence, and export the verdict for the team.';
+  document.querySelector('#invoice-export-stage').hidden = false;
+  document.querySelector('#invoice-retest').hidden = false;
+  document.querySelector('#release-name').textContent = release.name;
+}
 
 const gates = release.checks.map(check => {
   const fragment = template.content.cloneNode(true);
@@ -54,15 +66,19 @@ const gates = release.checks.map(check => {
   return { check, card, select, note, marker, status, notesByResult };
 });
 
+function setGateResult(gate, status, evidence) {
+  gate.check.status = status;
+  gate.check.evidence = evidence;
+  gate.notesByResult.set(status, evidence);
+  gate.select.value = status;
+  gate.note.value = evidence;
+}
+
 function resetInputs() {
   for (const [index, gate] of gates.entries()) {
-    const original = sampleRelease.checks[index];
-    gate.check.status = original.status;
-    gate.check.evidence = original.evidence;
+    const original = initialRelease.checks[index];
     gate.notesByResult.clear();
-    gate.notesByResult.set(original.status, original.evidence);
-    gate.select.value = original.status;
-    gate.note.value = original.evidence;
+    setGateResult(gate, original.status, original.evidence);
   }
 }
 
@@ -99,6 +115,15 @@ document.querySelector('#reset-release').addEventListener('click', () => {
   resetInputs();
   render();
   actionStatus.textContent = 'Sample restored.';
+});
+
+document.querySelector('#load-retest').addEventListener('click', () => {
+  if (!guided) return;
+  for (const gate of gates) {
+    const evidence = invoiceRetestEvidence(gate.check);
+    if (evidence) setGateResult(gate, 'pass', evidence);
+  }
+  render();
 });
 
 document.querySelector('#download-handoff').addEventListener('click', () => {

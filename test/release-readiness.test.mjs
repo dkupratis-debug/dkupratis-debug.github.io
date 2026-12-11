@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildHandoff, checkState, evaluateRelease, sampleRelease } from '../labs/release-readiness/model.mjs';
+import {
+  buildHandoff, checkState, evaluateRelease, invoiceExportRelease, invoiceRetestEvidence, sampleRelease,
+} from '../labs/release-readiness/model.mjs';
 
 const pass = (id, evidence) => ({ ...sampleRelease.checks.find(check => check.id === id), status: 'pass', evidence });
 
@@ -46,4 +48,27 @@ test('the handoff records current evidence, responsibilities, and advisory check
   assert.ok(markdown.includes('**Mobile smoke test** · Pending · QA\n  > No evidence recorded.'));
   assert.ok(markdown.includes('## Advisory checks\n\n- **Help center copy** · Pending · Support'));
   assert.ok(markdown.includes('\\[External resource\\](https://example.com)\n  > \\<img src=external\\>'));
+});
+
+test('the invoice export patch requires separate staging evidence beyond a successful initial retry', () => {
+  assert.deepEqual(evaluateRelease(invoiceExportRelease.checks), {
+    verdict: 'blocked', cleared: 2, total: 4, blocked: 1, optionalOpen: 1,
+  });
+
+  const checks = invoiceExportRelease.checks.map(check => {
+    const evidence = invoiceRetestEvidence(check);
+    return evidence ? { ...check, status: 'pass', evidence } : check;
+  });
+  assert.deepEqual(evaluateRelease(checks), {
+    verdict: 'ready', cleared: 4, total: 4, blocked: 0, optionalOpen: 1,
+  });
+  assert.match(buildHandoff({ ...invoiceExportRelease, checks }), /Fictional staging retest: replayed the same export request/);
+  assert.match(buildHandoff({ ...invoiceExportRelease, checks }), /Fictional staging retest: the requesting account/);
+});
+
+test('the fictional retest does not replace a result with verified evidence already recorded', () => {
+  const idempotency = invoiceExportRelease.checks.find(check => check.id === 'idempotency');
+  assert.equal(invoiceRetestEvidence({
+    ...idempotency, status: 'pass', evidence: 'Verified manually in staging.',
+  }), undefined);
 });

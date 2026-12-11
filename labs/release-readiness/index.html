@@ -17,8 +17,20 @@
     <header class="release-header">
       <p class="lab-kicker">QA &amp; release engineering</p>
       <h1>Release Readiness</h1>
-      <p class="lab-intro">A fictional support portal is ready for review. Work through the QA gates, record what you verified, and export the handoff.</p>
+      <p class="lab-intro" id="release-intro">A fictional support portal is ready for review. Work through the QA gates, record what you verified, and export the handoff.</p>
     </header>
+
+    <section class="lab-panel scenario-stage release-stage" id="invoice-export-stage" aria-labelledby="invoice-export-heading" hidden>
+      <nav class="scenario-route" aria-label="Walkthrough steps">
+        <ol>
+          <li><a href="../incident-timeline/?scenario=invoice-export"><span aria-hidden="true">&larr;</span> Investigate the incident</a></li>
+          <li aria-current="step">Review the fix</li>
+        </ol>
+      </nav>
+      <p class="lab-kicker">Fictional invoice export incident</p>
+      <h2 id="invoice-export-heading">Decide if the retry patch is ready</h2>
+      <p>The incident timeline shows a successful retry. Review separate staging checks for duplicate files and download permissions before clearing the release.</p>
+    </section>
 
     <section class="lab-panel release-console" aria-labelledby="release-name">
       <header class="release-console-header">
@@ -31,6 +43,10 @@
       <ol class="release-signal" id="release-signal" aria-hidden="true"></ol>
       <label class="release-progress" for="release-progress"><span id="release-progress-text">2 of 4 required gates cleared</span><progress id="release-progress" value="2" max="4"></progress></label>
       <p class="lab-meta" id="release-summary" role="status">1 required gate is blocked. 1 advisory check remains open.</p>
+      <div class="release-demo lab-actions" id="invoice-retest" hidden>
+        <button type="button" class="lab-button" id="load-retest" aria-describedby="invoice-retest-context">Load fictional retest evidence</button>
+        <p class="lab-meta" id="invoice-retest-context">Adds passing results to the retry and permissions checks that still need evidence.</p>
+      </div>
     </section>
 
     <section aria-labelledby="gate-heading" class="release-gates">

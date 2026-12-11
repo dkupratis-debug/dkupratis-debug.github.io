@@ -20,8 +20,22 @@
       <p>Follow a failed export from the first error to recovery. Try the fictional incident or paste timestamped logs to assemble a UTC timeline for a support handoff.</p>
     </header>
 
+    <section class="lab-panel scenario-stage incident-scenario" id="incident-scenario" aria-labelledby="incident-scenario-title" hidden>
+      <nav class="scenario-route" aria-label="Walkthrough steps">
+        <ol>
+          <li aria-current="step">Investigate the incident</li>
+          <li><a href="../release-readiness/?scenario=invoice-export" id="scenario-release">Review the fix <span aria-hidden="true">&rarr;</span></a></li>
+        </ol>
+      </nav>
+      <p class="lab-kicker">Fictional invoice export incident</p>
+      <h2 id="incident-scenario-title">Trace the timeout and retry</h2>
+      <p>The first export timed out. A retry completed and made the file available. The logs leave the cause of the first timeout open.</p>
+      <p><strong>Trace the evidence.</strong> Filter for <strong>Error</strong> to find the timeout, then switch to <strong>Any level</strong> to see the retry complete.</p>
+      <a class="incident-edit-link" href="#input-heading">View or edit source logs</a>
+    </section>
+
     <form class="lab-panel timeline-input" id="timeline-form" aria-labelledby="input-heading">
-      <h2 id="input-heading">Log input</h2>
+      <h2 id="input-heading" tabindex="-1">Log input</h2>
       <label for="log-input">Timestamp, level, source, and message</label>
       <p class="lab-meta" id="log-format"><code>2026-12-11T18:12:04Z ERROR worker Export timed out</code></p>
       <textarea id="log-input" rows="8" aria-describedby="log-format log-privacy" spellcheck="false" autocapitalize="off"></textarea>
@@ -32,7 +46,7 @@
       </div>
     </form>
 
-    <section class="lab-panel lab-results" aria-labelledby="timeline-heading">
+    <section class="lab-panel lab-results timeline-results" id="timeline-results" aria-labelledby="timeline-heading">
       <h2 id="timeline-heading">UTC timeline</h2>
       <p id="timeline-summary" class="lab-meta" role="status" aria-atomic="true">Load the fictional incident or build a timeline from your logs.</p>
       <div class="timeline-filters" id="timeline-filters" hidden>
