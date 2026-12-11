@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Replay fictional status checks, adjust the incident threshold and see when a missing result becomes overdue.">
+  <title>Signal Replay | David Kupratis</title>
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="./signal.css">
+  <script type="module" src="./signal.mjs"></script>
+</head>
+<body>
+  <main class="lab-shell">
+    <nav aria-label="Portfolio"><a href="/#labs">&larr; Portfolio labs</a></nav>
+    <div class="intro">
+      <div>
+        <p class="lab-kicker">Service monitoring &nbsp; / &nbsp; Fictional simulation</p>
+        <h1>Signal Replay</h1>
+      </div>
+      <p>When should an alert become an incident? Play through five service checks, then change the rule to see what your team would catch.</p>
+    </div>
+    <noscript>Enable JavaScript to play the simulation or <a href="/#incident-example-heading">read the incident example</a>.</noscript>
+    <section class="lab-panel console" aria-label="Replay controls and results" hidden>
+      <div class="settings">
+        <label>Scenario
+          <select id="scenario">
+            <option value="outage">Two failed checks</option>
+            <option value="gap">Missing checks</option>
+          </select>
+        </label>
+        <label>Open an incident after
+          <select id="threshold">
+            <option value="1">1 failure</option>
+            <option value="2" selected>2 consecutive failures</option>
+            <option value="3">3 consecutive failures</option>
+          </select>
+        </label>
+      </div>
+      <div class="player">
+        <svg class="scene" viewBox="0 0 760 268" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#10263e"/><stop offset=".48" stop-color="#4b7189"/>
+              <stop offset=".72" stop-color="#ec996e"/><stop offset="1" stop-color="#fbd99c"/>
+            </linearGradient>
+            <linearGradient id="beam">
+              <stop stop-color="#ffe5a3" stop-opacity=".55"/><stop offset="1" stop-color="#ffd675" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="halo">
+              <stop stop-color="currentColor" stop-opacity=".62"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </radialGradient>
+            <path id="pine" d="M0 0l-5 12 3-1-6 10 5-2-7 12 9-3v6h2v-6l9 3-7-12 5 2-6-10 3 1z"/>
+            <g id="grove">
+              <use href="#pine" transform="translate(0 18)"/><use href="#pine" transform="translate(15 0) scale(1.4)"/>
+              <use href="#pine" transform="translate(30 15)"/><use href="#pine" transform="translate(45 7) scale(1.2)"/>
+              <use href="#pine" transform="translate(58 15)"/>
+            </g>
+            <pattern id="bridge" width="60" height="46" patternUnits="userSpaceOnUse" y="228">
+              <path d="M0 0h60M3 0v46M4 0l56 46m0-46L4 46" fill="none" stroke="#0b1621" stroke-width="5"/>
+              <path d="M0 4h60M7 5v42" fill="none" stroke="#8f7358" stroke-width="1.5"/>
+            </pattern>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h760v268H0z"/>
+          <g fill="#fff1cf">
+            <circle cx="536" cy="60" r="30"/>
+            <path d="M40 27h2v2h-2zM91 18h2v2h-2zM169 43h2v2h-2zM398 51h2v2h-2zM580 13h2v2h-2zM652 37h2v2h-2zM268 26h2v2h-2z"/>
+            <path d="M358 21l1 5 5 1-5 1-1 5-1-5-5-1 5-1zM125 52l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+          </g>
+          <path fill="#c0d1d8" opacity=".38" d="M425 71l66-4 37 2 21 4zm101 7 76-6 85 3-73 5zM0 73l72-6 42 5z"/>
+          <path fill="#577185" d="M0 130L77 79l42 27 52-8 120 47 55-45 27 13 68-47 39 37 24-15 68 41 45-39 71 22 72-26v180H0z"/>
+          <path fill="#ffdba7" d="M393 99l48-33 39 37-36-24 6 13-16-12-8 12-5-4zM469 111l35-23 30 19-24-8-7 3-4-4z"/>
+          <path fill="#344f63" d="M0 101l32-13 63 41 52-33 25 4 48-53 33 41 21-7 70 60 27-17 24 11 14-9 60 41 47-24 32 8 71-53 17 10 52-53 72 29v182H0z"/>
+          <path fill="#a9c4ce" d="M173 100l47-53 33 41 21-7 40 35-39-23-8 9-8-4-5 11-28-40 6 24-18-10-8 14-5-9zM574 132l45-34 17 10 52-53 72 29-62-13 13 21-27-16-20 30-4-8-22 25-19-13z"/>
+          <path fill="#ffce98" d="M173 100l47-53-18 31-6-1zM636 108l52-53-25 33-5-1z"/>
+          <path fill="#223d4d" d="M0 114l90 16 120 41 68-20 88 24 84 15 80-15 110-45 120-30v168H0z"/>
+          <g fill="#162d3c">
+            <use href="#grove" transform="translate(0 102) scale(2.3)"/><use href="#grove" transform="translate(135 138) scale(1.7)"/>
+            <use href="#grove" transform="translate(230 138) scale(1.6)"/><use href="#grove" transform="translate(316 165) scale(1.2)"/>
+            <use href="#grove" transform="translate(414 166)"/><use href="#grove" transform="translate(490 150) scale(1.3)"/>
+            <use href="#grove" transform="translate(570 125) scale(1.8)"/><use href="#grove" transform="translate(685 84) scale(2.6)"/>
+            <path d="M0 149l255 31 177 15 115-9 213-52v134H0z"/>
+          </g>
+          <path fill="#0f202e" d="M0 184l109 17 105 19 136 19 221-26 189-52v107H0z"/>
+          <path fill="url(#bridge)" d="M0 228h760v40H0z"/>
+          <path d="M0 222h760" stroke="#8897a3" stroke-width="3"/>
+          <path d="M0 225h760" stroke="#0b1621" stroke-width="5"/>
+          <path d="M0 226h760" stroke="#ce9968" stroke-width="2" stroke-dasharray="8 6"/>
+          <g transform="translate(718 112)">
+            <path d="M0 0v109" stroke="#0d121b" stroke-width="8"/>
+            <path d="M2 0v109" stroke="#9e907b" stroke-width="2"/>
+            <rect x="-15" y="-9" width="30" height="73" rx="15" fill="#081222" stroke="#a7afaa" stroke-width="2"/>
+            <g fill="#37434f"><circle cy="7" r="9"/><circle cy="28" r="9"/><circle cy="49" r="9"/></g>
+            <g class="lamp"><circle r="39" fill="url(#halo)"/><circle r="9" fill="currentColor"/><circle r="4" fill="#fff9db"/></g>
+          </g>
+          <g class="train">
+            <path d="M51 193l109-28v53z" fill="url(#beam)"/>
+            <path d="M-55 208h110v7H-55z" fill="#070f19"/>
+            <g fill="#0d1823" stroke="#8a97a2" stroke-width="2">
+              <circle cx="-39" cy="215" r="6"/><circle cx="-23" cy="215" r="6"/>
+              <circle cx="23" cy="215" r="6"/><circle cx="39" cy="215" r="6"/>
+            </g>
+            <path fill="#de923b" d="M-50 189h31v-14h35v13h33v20h-99z"/>
+            <path fill="#ffdd94" d="M-50 189h31v3h-31zM16 188h33v3H16zM-50 203h99v3h-99z"/>
+            <path fill="#142534" d="M-23 172h43v5h-43zM-14 179h25v12h-25zM-50 198h99v4h-99zM-37 183h8v6h-8zM28 181h8v7h-8z"/>
+            <path fill="#fff2b2" d="M-12 181h8v8h-8zM-1 181h10v8H-1z"/>
+            <path fill="#885321" d="M-45 193h19v2h-19zM20 193h19v2H20z"/>
+            <circle cx="49" cy="193" r="3.5" fill="#fffcce"/>
+          </g>
+        </svg>
+        <div class="transport">
+          <button class="lab-button" type="button" id="play">Play</button>
+          <div>
+            <input id="cursor" type="range" aria-label="Replay time in UTC" min="0" max="4" step="1" value="0">
+            <div class="times" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="readout" role="status" aria-atomic="true">
+        <p class="lab-kicker" id="stamp"></p>
+        <h2 id="signal"></h2>
+        <p id="reason"></p>
+        <dl>
+          <div><dt>Last result</dt><dd id="last"></dd></div>
+          <div><dt>Failure streak</dt><dd id="streak"></dd></div>
+          <div><dt>Incident</dt><dd id="incident"></dd></div>
+        </dl>
+      </div>
+    </section>
+    <footer>
+      <p>The clock advances five minutes per stop. Each scheduled check moves the train one stop, even when no result arrives. Drag the slider or use the arrow keys to step through the replay.</p>
+      <p><a href="/#case-status-monitor">Read the case study</a> &nbsp; &middot; &nbsp; <a href="https://dkupratis-debug.github.io/status-monitor/">Visit Status Monitor &nearr;</a></p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -50,7 +50,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=8fc69a39480c" integrity="sha384-j8aaOUgMLuFCKs6H2xQjm1bD0D4paXRINaFaoXCrpeOi8FD/Xw7UvplGXXPXAoFa">
+<link rel="stylesheet" href="/style.css?v=7de37a233c22" integrity="sha384-feN6IzwifTRn/xzD/O42AGrQiaq65uAXeSzUDFvdoiXGjS2MgLNLbbQ2PnvWrPn5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,13 +89,17 @@
   <div class="wrap site-bar-inner">
     <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">DK</span> David Kupratis</a>
     <nav class="site-nav" aria-label="Portfolio">
-      <a href="#projects">Work</a>
       <a href="#labs">Labs</a>
+      <a href="#projects">Work</a>
       <a href="#case-studies">Case studies</a>
       <a href="#security-projects">Security</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button type="button" class="open-finder" id="open-finder" hidden aria-haspopup="dialog" aria-label="Find a project">
+      <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.9" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+      <span>Find a project</span>
+    </button>
     <button type="button" class="theme-toggle" id="theme-toggle">
 <span class="sr label-to-light">Switch to light theme</span>
 <span class="sr label-to-dark">Switch to dark theme</span>
@@ -110,31 +114,34 @@
   </div>
 </div>
 
-<header class="hero editorial-hero">
+<header class="hero editorial-hero" id="top">
   <div class="wrap hero-layout">
     <div class="hero-copy">
-      <p class="hero-meta">Support engineering <span aria-hidden="true">&middot;</span> Durango, Colorado</p>
-      <h1>From support tickets to <em>verified fixes.</em></h1>
-      <p class="hero-intro">I build software for support teams to investigate incidents, test fixes, and share the evidence.</p>
+      <p class="hero-meta">Support engineering <span aria-hidden="true">/</span> Durango, Colorado</p>
+      <h1>From support<br>tickets to <em>verified fixes.</em></h1>
+      <p class="hero-intro">I’m Dave Kupratis. I build Python and TypeScript tools to trace outages and catch gaps in automated tests.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#projects">See selected work <span aria-hidden="true">&darr;</span></a>
-        <a class="btn" href="#invoice-export-walkthrough">Try the incident walkthrough</a>
+        <a class="btn btn-primary" href="/labs/signal-replay/"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5 14 8 3 14.5Z"/></svg> Replay an outage</a>
+        <a class="btn" href="#projects">Selected work <span aria-hidden="true">&darr;</span></a>
       </div>
-      <ol class="hero-route" aria-label="Support engineering workflow">
-        <li>Investigate</li>
-        <li>Verify</li>
-        <li>Hand off</li>
-      </ol>
     </div>
-    <figure class="editorial-artwork">
-      <div class="editorial-image">
-        <img src="/assets/img/colorado-model-railway-720.jpg"
+    <figure class="mountain" id="mountain">
+      <div class="landscape" id="landscape">
+        <img src="/assets/img/colorado-model-railway-1320.jpg"
           srcset="/assets/img/colorado-model-railway-720.jpg 720w, /assets/img/colorado-model-railway-1320.jpg 1320w"
-          sizes="(min-width: 86rem) 45rem, (min-width: 50rem) 52vw, 93vw"
-          width="1320" height="777" fetchpriority="high" decoding="async"
-          alt="Illustration of a model locomotive on a Colorado mountain railroad at blue hour">
+          sizes="(min-width: 86rem) 70rem, (min-width: 51rem) 78vw, 100vw"
+          width="1320" height="777" fetchpriority="high"
+          alt="A model locomotive in a Colorado mountain rail yard at dusk">
+        <span class="beam" aria-hidden="true"></span>
+        <span class="stack" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
-      <figcaption>Inspired by Colorado model railroading</figcaption>
+      <img class="plan" loading="lazy" id="plan" src="/assets/img/switcher.svg" alt="Side elevation of a center-cab model switcher showing its cab, wheel trucks and headlight" width="780" height="428" hidden>
+      <figcaption hidden>
+        <button type="button" id="switch-view" aria-controls="landscape plan">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m1 5 8-4 8 4-8 4zM1 9l8 4 8-4M1 13l8 4 8-4"/></svg>
+          <span>View blueprint</span>
+        </button>
+      </figcaption>
     </figure>
   </div>
 </header>
@@ -144,13 +151,44 @@
   <div class="labs-board reveal">
     <div class="labs-heading">
       <div>
-        <p class="labs-tag">Interactive portfolio projects</p>
+        <p class="labs-tag">Hands-on labs</p>
         <h2 id="labs" tabindex="-1">Dispatch Board</h2>
       </div>
-      <p>Follow a fictional support incident from the first error to a release decision.</p>
+      <p>Four tools you can try right here. Each opens with sample data and runs in your browser without a login.</p>
+    </div>
+    <div class="lab-routes" aria-labelledby="labs">
+      <a class="lab-route reveal" href="/labs/signal-replay/" aria-labelledby="name-signal-replay action-signal-replay" aria-describedby="summary-signal-replay">
+        <span class="lab-kicker">01 &nbsp;/&nbsp; Monitoring</span>
+        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path opacity=".35" d="M1 36h238M1 14h238M1 58h238"/><path class="drawing" pathLength="1" d="M2 36h30l7-9 8 18 12-40 10 62 12-41 9 10h28l9-9 7 14 12-24 8 38 8-19h60"/><circle cx="226" cy="36" r="6" fill="currentColor"/><circle cx="226" cy="36" r="12" opacity=".4"/></svg>
+        <h3 id="name-signal-replay">Signal Replay</h3>
+        <p id="summary-signal-replay">Step through an outage. Change the alert threshold, then see what happens when checks stop arriving.</p>
+        <span class="lab-route-action" id="action-signal-replay">Play the simulation <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="lab-route reveal" href="/labs/ci-coverage/" aria-labelledby="name-ci-coverage action-ci-coverage" aria-describedby="summary-ci-coverage">
+        <span class="lab-kicker">02 &nbsp;/&nbsp; Test automation</span>
+        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="none"><rect x="6" y="12" width="13" height="18" rx="2"/><rect x="6" y="40" width="13" height="18" rx="2"/><rect x="25.5" y="12" width="13" height="18" rx="2"/><rect x="25.5" y="40" width="13" height="18" rx="2"/><rect x="45" y="12" width="13" height="18" rx="2"/><rect x="45" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="64.5" y="12" width="13" height="18" rx="2"/><rect x="64.5" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="84" y="12" width="13" height="18" rx="2"/><rect x="84" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="103.5" y="12" width="13" height="18" rx="2"/><rect x="103.5" y="40" width="13" height="18" rx="2"/><rect x="123" y="12" width="13" height="18" rx="2"/><rect x="123" y="40" width="13" height="18" rx="2"/><rect x="142.5" y="12" width="13" height="18" rx="2"/><rect x="142.5" y="40" width="13" height="18" rx="2"/><rect x="162" y="12" width="13" height="18" rx="2"/><rect x="162" y="40" width="13" height="18" rx="2"/><rect x="181.5" y="12" width="13" height="18" rx="2"/><rect x="181.5" y="40" width="13" height="18" rx="2"/><rect x="201" y="12" width="13" height="18" rx="2"/><rect x="201" y="40" width="13" height="18" rx="2"/><rect x="220.5" y="12" width="13" height="18" rx="2"/><rect x="220.5" y="40" width="13" height="18" rx="2"/></g></svg>
+        <h3 id="name-ci-coverage">CI Coverage Diff</h3>
+        <p id="summary-ci-coverage">Both Playwright runs passed. Compare the test IDs to spot three missing checkout tests.</p>
+        <span class="lab-route-action" id="action-ci-coverage">Compare the runs <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="lab-route reveal" href="/labs/incident-timeline/" aria-labelledby="name-incident-timeline action-incident-timeline" aria-describedby="summary-incident-timeline">
+        <span class="lab-kicker">03 &nbsp;/&nbsp; Log analysis</span>
+        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path opacity=".5" d="M5 36H235"/><path class="drawing" pathLength="1" d="M5 14H45l22 22h64l22-22h81M5 58h28l22-22h37l22 22h119"/><g fill="currentColor"><circle cx="28" cy="14" r="4"/><circle cx="81" cy="36" r="5"/><circle cx="126" cy="58" r="4"/><circle cx="176" cy="14" r="5"/><circle cx="216" cy="36" r="4"/></g></svg>
+        <h3 id="name-incident-timeline">Incident Log Explorer</h3>
+        <p id="summary-incident-timeline">Put mixed time zones in order. Filter the logs by severity and download a handoff in Markdown.</p>
+        <span class="lab-route-action" id="action-incident-timeline">Explore the logs <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="lab-route reveal" href="/labs/release-readiness/" aria-labelledby="name-release-readiness action-release-readiness" aria-describedby="summary-release-readiness">
+        <span class="lab-kicker">04 &nbsp;/&nbsp; Quality assurance</span>
+        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="drawing" pathLength="1" d="M3 36h234"/><g fill="#192f41"><circle cx="36" cy="36" r="20"/><circle cx="120" cy="36" r="20"/><circle cx="204" cy="36" r="20"/></g><path stroke-width="3" d="m27 36 6 6 11-13m67 7 6 6 11-13m76-2v11m0 6v.5"/></svg>
+        <h3 id="name-release-readiness">Release Readiness</h3>
+        <p id="summary-release-readiness">Decide whether a patch can ship. Record evidence for each required check and export your decision.</p>
+        <span class="lab-route-action" id="action-release-readiness">Review a release <span aria-hidden="true">&rarr;</span></span>
+      </a>
     </div>
     <div class="dispatch-scenario" id="invoice-export-walkthrough" tabindex="-1">
       <div class="dispatch-scenario-copy">
+        <p class="labs-tag">Guided walkthrough &middot; Fictional case</p>
         <h3>An invoice export times out.</h3>
         <p>A retry restores the export. Use the logs to confirm what happened, then check whether a proposed fix is ready for handoff.</p>
         <ol class="dispatch-stages" aria-label="Invoice export walkthrough">
@@ -166,7 +204,7 @@
             <a href="/labs/release-readiness/?scenario=invoice-export">
               <span class="dispatch-stage-number" aria-hidden="true">2</span>
               <span class="dispatch-stage-title">Review the fix</span>
-              <span class="dispatch-stage-description">Use staging evidence to clear the release.</span>
+              <span class="dispatch-stage-description">Decide if staging evidence supports a release.</span>
               <span class="dispatch-stage-action">Review <span aria-hidden="true">&rarr;</span></span>
             </a>
           </li>
@@ -183,21 +221,6 @@
           <span class="sr" id="workbench-status" role="status"></span>
         </figcaption>
       </figure>
-    </div>
-    <h3 class="lab-tools-heading" id="lab-tools">Try either tool on its own</h3>
-    <div class="lab-routes" aria-labelledby="lab-tools">
-      <a class="lab-route lab-route-incident" href="/labs/incident-timeline/" aria-labelledby="lab-incident-name lab-incident-action" aria-describedby="lab-incident-description">
-        <span class="lab-route-line" aria-hidden="true"><span></span><span></span><span></span></span>
-        <h3 id="lab-incident-name">Incident Log Explorer</h3>
-        <p id="lab-incident-description">Put scattered log entries in order, filter by severity, and turn the evidence into a Markdown handoff.</p>
-        <span class="lab-route-action" id="lab-incident-action">Investigate an incident <span aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="lab-route lab-route-release" href="/labs/release-readiness/" aria-labelledby="lab-release-name lab-release-action" aria-describedby="lab-release-description">
-        <span class="lab-route-line" aria-hidden="true"><span></span><span></span><span></span></span>
-        <h3 id="lab-release-name">Release Readiness</h3>
-        <p id="lab-release-description">Review QA evidence, clear blockers, and export your release decision with the reasoning behind it.</p>
-        <span class="lab-route-action" id="lab-release-action">Review a release <span aria-hidden="true">&rarr;</span></span>
-      </a>
     </div>
   </div>
 </section>
@@ -284,7 +307,7 @@
 <h3 id="ci-regression-heading">CI Regression Report</h3>
 <p>Compare CI results by test ID to catch new failures, skipped checks, and lost coverage. Both recorded Chromium runs passed, and the report found <strong>3 missing checkout tests</strong> in the candidate run.</p>
 <p class="project-stack">Python &middot; JSON &middot; CI test reports</p>
-<p class="links"><a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs and reproduction steps</a> <a href="/assets/examples/ci-regression-report.txt">Read the example report</a> <a href="https://github.com/dkupratis-debug/ci-regression-report">Code<span class="sr"> for CI Regression Report</span></a></p>
+<p class="links"><a class="demo-link" href="/labs/ci-coverage/">Compare runs in the browser</a> <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs and reproduction steps</a> <a href="/assets/examples/ci-regression-report.txt">Read the example report</a> <a href="https://github.com/dkupratis-debug/ci-regression-report">Code<span class="sr"> for CI Regression Report</span></a></p>
 </div>
 </article>
 
@@ -300,6 +323,7 @@
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View status page<span class="sr"> for Status Monitor</span></a>
 <a href="#case-status-monitor">Case study<span class="sr"> for Status Monitor</span></a>
+<a href="/labs/signal-replay/">Replay an outage</a>
 <a href="#incident-example-heading">Incident example</a>
 <a href="https://github.com/dkupratis-debug/status-monitor/blob/ee6e8d168552a408bbe2edd93e6a2c7c47192f4d/web/src/App.test.tsx#L107-L233">Frontend tests<span class="sr"> for Status Monitor</span></a>
 </p>
@@ -542,10 +566,11 @@
     <p class="studio-about-stat"><span>About</span> <strong>22 years</strong> <span>in IT and support</span></p>
   </div>
   <div class="studio-about-copy">
-    <p class="studio-about-lead">I build software around what a teammate needs to troubleshoot.</p>
+    <p class="studio-about-lead">I troubleshoot model trains in Durango. The questions I hear in support shape the software I build.</p>
     <p>SAP support escalations, cloud incidents at Medidata, and NetSuite automation at Open Society Foundations taught me to reproduce problems and find a test that verifies the fix.</p>
     <p>At SoundTraxx, I help customers install and troubleshoot DCC sound decoders. I’ve built reply templates, troubleshooting guides, a QA test setup, and scripts.</p>
   </div>
+  <img class="trestle" src="/assets/img/durango-express.svg" width="1200" height="156" loading="lazy" alt="An illustrated steam train crosses a mountain trestle at twilight">
 </section>
 
 <section class="section studio-skills" aria-labelledby="skills">
@@ -630,7 +655,7 @@
 <section class="section studio-archive" aria-labelledby="more-projects">
   <div class="section-heading studio-heading"><h2 id="more-projects" tabindex="-1">More projects</h2></div>
   <div class="studio-archive-grid">
-    <article class="studio-archive-item reveal">
+    <article class="studio-archive-item reveal" id="project-playwright-qa-demo" tabindex="-1">
       <h3>Playwright QA Demo</h3>
       <p>Browser tests for sign-in, inventory, cart, and checkout on a practice store. The recorded Chromium CI run passed all 12 tests.</p>
       <ul class="tags" aria-label="Technologies">
@@ -643,7 +668,7 @@
         <a href="https://github.com/dkupratis-debug/playwright-qa-demo">Code<span class="sr"> for Playwright QA Demo</span></a>
       </p>
     </article>
-    <article class="studio-archive-item reveal">
+    <article class="studio-archive-item reveal" id="project-support-qa-toolkit" tabindex="-1">
       <h3>Support QA Toolkit</h3>
       <p>Turns sample support tickets into bug reports and application logs into error summaries.</p>
       <ul class="tags" aria-label="Technologies">
@@ -653,7 +678,7 @@
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/support-qa-toolkit">Code<span class="sr"> for support-qa-toolkit</span></a></p>
     </article>
-    <article class="studio-archive-item reveal">
+    <article class="studio-archive-item reveal" id="project-api-test-suite" tabindex="-1">
       <h3>API Test Suite</h3>
       <p>Contract tests for a JSONPlaceholder client. The tests run against mocked responses by default.</p>
       <ul class="tags" aria-label="Technologies">
@@ -663,7 +688,7 @@
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/api-test-suite">Code<span class="sr"> for api-test-suite</span></a></p>
     </article>
-    <article class="studio-archive-item reveal">
+    <article class="studio-archive-item reveal" id="project-log-watcher" tabindex="-1">
       <h3>Log Watcher</h3>
       <p>Watches application logs and flags error spikes and repeated error types.</p>
       <ul class="tags" aria-label="Technologies">
@@ -673,7 +698,7 @@
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/log-watcher">Code<span class="sr"> for log-watcher</span></a></p>
     </article>
-    <article class="studio-archive-item reveal">
+    <article class="studio-archive-item reveal" id="project-flaskappenhanced" tabindex="-1">
       <h3>FlaskAppEnhanced</h3>
       <p>Flask app scaffold with CSRF protection, rate limits, security headers, tests, and CI.</p>
       <ul class="tags" aria-label="Technologies">
@@ -683,7 +708,7 @@
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced">Code<span class="sr"> for FlaskAppEnhanced</span></a></p>
     </article>
-    <article class="studio-archive-item reveal" aria-labelledby="building">
+    <article class="studio-archive-item reveal" id="project-log-spike-action" tabindex="-1" aria-labelledby="building">
       <h3 id="building">Log Spike Action</h3>
       <p>In progress. A GitHub Action to flag error spikes in CI logs.</p>
       <ul class="tags" aria-label="Technologies">
@@ -708,6 +733,14 @@
 </section>
 </main>
 
+<dialog class="finder" id="finder" aria-labelledby="finder-title">
+  <header><h2 id="finder-title">Find a project</h2><button type="button" class="btn" id="close-finder">Close</button></header>
+  <label for="project-query">Search by name, topic or technology</label>
+  <input type="search" id="project-query" placeholder="Try Playwright, Python or logs" autocomplete="off" autofocus>
+  <p id="match-count" role="status"></p>
+  <ul id="matches"></ul>
+</dialog>
+
 <dialog class="project-preview" id="project-preview" aria-labelledby="project-preview-title">
   <div class="preview-title-row">
     <h2 id="project-preview-title">Project screenshot</h2>
@@ -718,6 +751,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>.</p></footer>
-<script src="/main.js?v=35d86ec23e5b" integrity="sha384-Ndhuwj5bPsNID+b27BaKqWea+hC8cpGmGvhp1/ZGZ9N4gorxig7L9qd4pY/3nfLC"></script>
+<script src="/main.js?v=1bc2de49f3c2" integrity="sha384-G8LeSfPCFCJWR/fQMEinaLoGRaN5TIy2UQtFdPAzdRIj01zdb1BtPhoWGXUBt9fc"></script>
 </body>
 </html>

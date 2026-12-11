@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Compare two lists of test IDs in your browser. Explore how two passing Chromium runs lost three checkout checks.">
+  <title>CI Coverage Diff | David Kupratis</title>
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="coverage.css">
+  <script type="module" src="coverage.mjs"></script>
+</head>
+<body>
+  <main class="lab-shell">
+    <nav aria-label="Portfolio"><a href="/#labs">← Portfolio labs</a>
+      <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs ↗</a>
+    </nav>
+    <header>
+      <p class="lab-kicker">QA automation · Playwright</p>
+      <h1>CI Coverage Diff</h1>
+      <p>Both Chromium runs passed on the same commit. The second run deliberately excluded the checkout suite. Compare test IDs to see which checks disappeared.</p>
+    </header>
+    <noscript>Enable JavaScript to compare test IDs or follow the recorded runs link to inspect the results.</noscript>
+    <div class="lab-actions" id="edit-actions" hidden>
+      <button type="button" class="lab-button secondary" id="edit" aria-expanded="false" aria-controls="editor">Compare your own lists</button>
+      <button type="button" class="lab-button secondary" id="reset">Reset sample</button>
+    </div>
+    <section class="lab-panel" id="comparison" aria-labelledby="verdict" hidden>
+      <div class="overview">
+        <div>
+          <p id="origin" class="lab-kicker"></p>
+          <h2 id="verdict" tabindex="-1"></h2>
+          <p id="counts"></p>
+        </div>
+        <div class="tracks">
+          <div class="track"><span>Baseline</span><strong id="before"></strong><div aria-hidden="true" id="baseline-track"></div></div>
+          <div class="track"><span>Candidate</span><strong id="after"></strong><div aria-hidden="true" id="candidate-track"></div></div>
+          <p class="lab-meta" id="key"></p>
+        </div>
+      </div>
+      <div class="lab-actions">
+        <button class="lab-button" type="button" id="simulate">What if checkout ran too?</button>
+        <button class="lab-button secondary" type="button" id="download">Download report (.txt)</button>
+      </div>
+      <p class="lab-meta" id="selection-note"></p>
+      <section aria-labelledby="review-title">
+        <div class="review-head">
+          <h3 id="review-title">Test IDs</h3>
+          <label><input type="checkbox" id="shared"> Include shared IDs</label>
+        </div>
+        <ul id="ids" aria-label="Compared test IDs" tabindex="0"></ul>
+        <p id="no-changes" hidden>Every ID appears in both lists. Select “Include shared IDs” to inspect them.</p>
+      </section>
+    </section>
+    <p role="status" id="notice"></p>
+    <section class="lab-panel" id="editor" aria-labelledby="editor-title" hidden>
+      <h2 id="editor-title">Paste two test lists</h2>
+      <p id="rules">Use one unique, case-sensitive test ID per line. Blank lines and outer whitespace are ignored. Each list allows up to 1,000 IDs and 120,000 characters. The comparison runs in this tab.</p>
+      <div class="fields">
+        <label>Baseline<textarea id="baseline" aria-describedby="rules error" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+        <label>Candidate<textarea id="candidate" aria-describedby="rules error" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+      </div>
+      <p role="alert" id="error"></p>
+      <button type="button" class="lab-button" id="compare">Compare test IDs</button>
+    </section>
+  </main>
+</body>
+</html>

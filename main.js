@@ -161,6 +161,82 @@
     }
   }
 
+  // Give the illustration a working view switch without depending on JS for the main scene.
+  var scene = document.getElementById("landscape");
+  var plan = document.getElementById("plan");
+  var viewButton = document.getElementById("switch-view");
+  if (scene && plan && viewButton) {
+    viewButton.parentElement.hidden = false;
+    viewButton.addEventListener("click", function () {
+      scene.hidden = !scene.hidden;
+      plan.hidden = !scene.hidden;
+      viewButton.querySelector("span").textContent = plan.hidden ? "View blueprint" : "View landscape";
+    });
+  }
+
+  // Build the index from the visible work so a new project never needs a second listing.
+  var finder = document.getElementById("finder");
+  if (finder && typeof finder.showModal === "function") {
+    var openFinder = document.getElementById("open-finder");
+    var query = document.getElementById("project-query");
+    var results = document.getElementById("matches");
+    var count = document.getElementById("match-count");
+    var index = Array.from(document.querySelectorAll(
+      ".lab-route, .project-card[id], .studio-security-item[id], .studio-archive-item[id]"
+    )).map(function (item) {
+      var lab = item.matches(".lab-route");
+      var group = lab ? "Interactive lab" : item.closest("section[aria-labelledby]").querySelector("h2").textContent;
+      return {
+        name: item.querySelector("h3").textContent,
+        group: group,
+        keywords: (group + " " + item.textContent).replace(/\s+/g, " ").toLowerCase(),
+        url: lab ? item.getAttribute("href") : "#" + item.id
+      };
+    });
+    function search() {
+      var terms = query.value.trim().toLowerCase().split(/\s+/);
+      var filtered = index.filter(function (item) {
+        return terms.every(function (term) { return item.keywords.includes(term); });
+      });
+      results.replaceChildren();
+      filtered.forEach(function (item) {
+        var li = document.createElement("li");
+        var link = document.createElement("a");
+        var label = document.createElement("small");
+        link.href = item.url;
+        label.textContent = item.group;
+        link.append(item.name, label);
+        link.addEventListener("click", function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          finder.close();
+        });
+        li.append(link);
+        results.append(li);
+      });
+      results.scrollTop = 0;
+      count.textContent = filtered.length ? filtered.length + (filtered.length === 1 ? " match" : " matches") : "No matches. Try another keyword.";
+    }
+    openFinder.hidden = false;
+    openFinder.addEventListener("click", function () {
+      query.value = "";
+      search();
+      finder.showModal();
+    });
+    document.getElementById("close-finder").addEventListener("click", function () { finder.close(); });
+    query.addEventListener("input", search);
+    query.addEventListener("keydown", function (event) {
+      if (event.isComposing || !results.firstElementChild) return;
+      var firstLink = results.querySelector("a");
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        firstLink.focus();
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        firstLink.click();
+      }
+    });
+  }
+
   var projectPreview = document.getElementById("project-preview");
   if (projectPreview && typeof projectPreview.showModal === "function") {
     var previewTitle = document.getElementById("project-preview-title");
