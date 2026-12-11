@@ -514,6 +514,38 @@ h3, h4 { line-height: 1.28; }
 
 .project-card-featured h3 { font-size: clamp(1.55rem, 2.8vw, 2.55rem); line-height: 1.08; }
 
+.triage-proof {
+  margin-block: .7rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .62rem;
+  background: var(--soft);
+  overflow: hidden;
+}
+
+.triage-proof h4 {
+  margin: 0;
+  padding: .58rem .75rem;
+  color: var(--ink);
+  font-size: .88rem;
+}
+
+.triage-proof dl { margin: 0; }
+
+.triage-proof dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .25rem .7rem;
+  padding: .48rem .75rem;
+  border-top: 1px solid var(--line);
+  font-size: .88rem;
+  line-height: 1.35;
+}
+
+.triage-proof dt { color: var(--muted); }
+.triage-proof dd { margin: 0; font-weight: 720; }
+.triage-proof-result dd { color: var(--accent); }
+
 .card p { margin: .3rem 0 .55rem; }
 .card .project-stack { color: var(--muted); font-size: .87rem; font-weight: 600; }
 

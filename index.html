@@ -50,7 +50,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=8fc9eeb3bb23" integrity="sha384-j8nus7sjF/ztFpugjaHJADzvylasHP4Yt/Ev0QcGiji7fOd3nJ1d4u8U5Otx+PMM">
+<link rel="stylesheet" href="/style.css?v=981745b05c97" integrity="sha384-mBdFsFyXRoYR5fhbC8AiTlIfepfTNM4AjWf6mngWqF+LJOn8ZrnCHiJrAIUXbnal">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -114,7 +114,7 @@
     <div class="hero-copy">
       <p class="hero-meta">Durango, Colorado <span aria-hidden="true">&middot;</span> Open to software engineering roles</p>
       <h1>Software for support teams.</h1>
-      <p class="hero-intro">I build Python and TypeScript tools that triage tickets, reconcile invoices, and catch gaps in test coverage.</p>
+      <p class="hero-intro">I use Python and TypeScript to build tools that help support teams reproduce problems and verify fixes.</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try the Ticket Triage demo</a>
         <a class="btn" href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf">Project brief (PDF)</a>
@@ -154,7 +154,14 @@
 <div class="card-body">
 <h3 id="ticket-triage-heading">Ticket Triage Service</h3>
 <p>Route support tickets with rule-based category and priority suggestions that agents can correct.</p>
-<p class="project-result">In the walkthrough, both manual corrections stay in place after triage runs again.</p>
+<section class="triage-proof" aria-labelledby="triage-proof-title">
+<h4 id="triage-proof-title">Fictional missing-invoices ticket</h4>
+<dl>
+<div><dt>Rule suggestion</dt><dd>Billing / Urgent</dd></div>
+<div><dt>Agent correction</dt><dd>How-to / Low</dd></div>
+<div class="triage-proof-result"><dt>After rerunning triage</dt><dd>How-to / Low</dd></div>
+</dl>
+</section>
 <p class="project-stack">FastAPI &middot; PostgreSQL &middot; React &middot; TypeScript</p>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try it without signing in<span class="sr"> for Ticket Triage Service</span></a>
