@@ -50,7 +50,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=981745b05c97" integrity="sha384-mBdFsFyXRoYR5fhbC8AiTlIfepfTNM4AjWf6mngWqF+LJOn8ZrnCHiJrAIUXbnal">
+<link rel="stylesheet" href="/style.css?v=c27319568062" integrity="sha384-wnMZVoBiV7EFD8BY18tZNEYdweoxsg+/x8UNHIeashqW07TA72qsapf06UZPGRoR">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,6 +90,7 @@
     <a href="/" class="brand">David Kupratis</a>
     <nav class="site-nav" aria-label="Portfolio">
       <a href="#projects">Work</a>
+      <a href="#labs">Labs</a>
       <a href="#case-studies">Case studies</a>
       <a href="#security-projects">Security</a>
       <a href="#about">About</a>
@@ -116,8 +117,8 @@
       <h1>Software for support teams.</h1>
       <p class="hero-intro">I use Python and TypeScript to build tools that help support teams reproduce problems and verify fixes.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try the Ticket Triage demo</a>
-        <a class="btn" href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf">Project brief (PDF)</a>
+        <a class="btn btn-primary" href="#labs">Explore the interactive labs</a>
+        <a class="btn" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try the Ticket Triage demo</a>
       </div>
     </div>
     <figure class="hero-art">
@@ -135,6 +136,32 @@
 </header>
 
 <main id="main" class="wrap" tabindex="-1">
+<section class="section labs-section" aria-labelledby="labs">
+  <div class="labs-board">
+    <div class="labs-heading">
+      <div>
+        <p class="labs-tag">Interactive portfolio projects</p>
+        <h2 id="labs" tabindex="-1">Dispatch Board</h2>
+      </div>
+      <p>Investigate a service incident or decide if a release is ready. Each lab starts with a fictional example and runs in your browser.</p>
+    </div>
+    <div class="lab-routes">
+      <a class="lab-route lab-route-incident" href="/labs/incident-timeline/" aria-labelledby="lab-incident-name lab-incident-action" aria-describedby="lab-incident-description">
+        <span class="lab-route-line" aria-hidden="true"><span></span><span></span><span></span></span>
+        <h3 id="lab-incident-name">Incident Log Explorer</h3>
+        <p id="lab-incident-description">Put scattered log entries in order, filter by severity, and turn the evidence into a Markdown handoff.</p>
+        <span class="lab-route-action" id="lab-incident-action">Investigate an incident <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="lab-route lab-route-release" href="/labs/release-readiness/" aria-labelledby="lab-release-name lab-release-action" aria-describedby="lab-release-description">
+        <span class="lab-route-line" aria-hidden="true"><span></span><span></span><span></span></span>
+        <h3 id="lab-release-name">Release Readiness</h3>
+        <p id="lab-release-description">Review QA evidence, clear blockers, and export your release decision with the reasoning behind it.</p>
+        <span class="lab-route-action" id="lab-release-action">Review a release <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="projects">
   <div class="section-heading">
     <h2 id="projects" tabindex="-1">Selected work</h2>

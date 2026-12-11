@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { buildHandoff, checkState, evaluateRelease, sampleRelease } from '../labs/release-readiness/model.mjs';
+
+const pass = (id, evidence) => ({ ...sampleRelease.checks.find(check => check.id === id), status: 'pass', evidence });
+
+test('a required block takes precedence over pending gates in the sample', () => {
+  assert.deepEqual(evaluateRelease(sampleRelease.checks), {
+    verdict: 'blocked', cleared: 2, total: 4, blocked: 1, optionalOpen: 1,
+  });
+});
+
+test('required passes with whitespace-only evidence are still waiting', () => {
+  const checks = sampleRelease.checks.map(check => check.id === 'permissions' ? pass(check.id, ' \n\t ') : check);
+  assert.equal(checkState(checks[1]), 'needs-evidence');
+  assert.deepEqual(evaluateRelease(checks), {
+    verdict: 'waiting', cleared: 2, total: 4, blocked: 0, optionalOpen: 1,
+  });
+});
+
+test('all required gates with evidence are ready even when an advisory gate is blocked', () => {
+  const checks = sampleRelease.checks.map(check => check.required ? pass(check.id, 'Retested in staging.') : { ...check, status: 'block' });
+  assert.deepEqual(evaluateRelease(checks), {
+    verdict: 'ready', cleared: 4, total: 4, blocked: 0, optionalOpen: 1,
+  });
+  checks[4] = pass('docs', 'Copy reviewed.');
+  assert.equal(evaluateRelease(checks).optionalOpen, 0);
+});
+
+test('an empty release cannot become ready', () => {
+  assert.deepEqual(evaluateRelease([]), {
+    verdict: 'waiting', cleared: 0, total: 0, blocked: 0, optionalOpen: 0,
+  });
+});
+
+test('the handoff records current evidence, responsibilities, and advisory checks', () => {
+  const release = structuredClone(sampleRelease);
+  release.checks[1] = pass('permissions', 'Viewer role verified.\r\nSecond check passed.');
+  release.checks[3].evidence = '';
+  release.checks[4].evidence = '[External resource](https://example.com)\n<img src=external>';
+  const markdown = buildHandoff(release);
+  assert.match(markdown, /^# Release handoff \| Support portal v1\.4\.0\n/);
+  assert.match(markdown, /\*\*Verdict\*\* Waiting for evidence/);
+  assert.match(markdown, /\*\*Required gates\*\* 3 of 4 cleared/);
+  assert.ok(markdown.includes('**Agent permissions** · Cleared · Engineering\n  > Viewer role verified.\n  > Second check passed.'));
+  assert.ok(markdown.includes('**Mobile smoke test** · Pending · QA\n  > No evidence recorded.'));
+  assert.ok(markdown.includes('## Advisory checks\n\n- **Help center copy** · Pending · Support'));
+  assert.ok(markdown.includes('\\[External resource\\](https://example.com)\n  > \\<img src=external\\>'));
+});

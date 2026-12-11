@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Turn mixed support logs into a UTC timeline you can filter and export as Markdown.">
+  <title>Incident Log Explorer | David Kupratis</title>
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="./timeline.css">
+  <script type="module" src="./timeline.mjs"></script>
+</head>
+<body>
+  <main class="lab-shell timeline-shell">
+    <nav aria-label="Portfolio"><a href="../../#labs">← Portfolio labs</a></nav>
+    <header class="lab-intro">
+      <p class="lab-kicker">Support engineering</p>
+      <h1>Incident Log Explorer</h1>
+      <p>Follow a failed export from the first error to recovery. Try the fictional incident or paste timestamped logs to assemble a UTC timeline for a support handoff.</p>
+    </header>
+
+    <form class="lab-panel timeline-input" id="timeline-form" aria-labelledby="input-heading">
+      <h2 id="input-heading">Log input</h2>
+      <label for="log-input">Timestamp, level, source, and message</label>
+      <p class="lab-meta" id="log-format"><code>2026-12-11T18:12:04Z ERROR worker Export timed out</code></p>
+      <textarea id="log-input" rows="8" aria-describedby="log-format log-privacy" spellcheck="false" autocapitalize="off"></textarea>
+      <p class="lab-meta" id="log-privacy">Timestamps need a time zone. The tool processes logs in this tab.</p>
+      <div class="lab-actions">
+        <button class="lab-button" id="load-sample" type="button">Load fictional incident</button>
+        <button class="lab-button" type="submit">Build timeline</button>
+      </div>
+    </form>
+
+    <section class="lab-panel lab-results" aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">UTC timeline</h2>
+      <p id="timeline-summary" class="lab-meta" role="status" aria-atomic="true">Load the fictional incident or build a timeline from your logs.</p>
+      <div class="timeline-filters" id="timeline-filters" hidden>
+        <label for="level-filter">Level
+          <select id="level-filter">
+            <option value="">Any level</option>
+            <option value="CRITICAL">Critical</option>
+            <option value="ERROR">Error</option>
+            <option value="WARN">Warning</option>
+            <option value="INFO">Info</option>
+            <option value="DEBUG">Debug</option>
+          </select>
+        </label>
+        <label for="source-filter">Source
+          <select id="source-filter"><option value="">Any source</option></select>
+        </label>
+      </div>
+      <p id="timeline-empty" hidden>No events match these filters.</p>
+      <ol id="timeline-events" class="timeline-events" aria-label="Events ordered by timestamp"></ol>
+      <details id="skipped-lines" class="timeline-skipped" hidden>
+        <summary id="skipped-summary">Skipped lines</summary>
+        <ul id="skipped-details"></ul>
+      </details>
+      <div class="lab-actions" id="timeline-export-actions" hidden>
+        <button class="lab-button" type="button" id="prepare-export">Prepare Markdown</button>
+      </div>
+    </section>
+
+    <section class="lab-panel timeline-export" id="timeline-export" aria-labelledby="export-heading" hidden>
+      <h2 id="export-heading">Markdown handoff</h2>
+      <label for="export-content">Report from the visible timeline</label>
+      <textarea id="export-content" rows="8" readonly spellcheck="false"></textarea>
+      <div class="lab-actions">
+        <button class="lab-button" type="button" id="download-export">Download Markdown</button>
+      </div>
+    </section>
+    <noscript><p>Enable JavaScript to build and export a timeline.</p></noscript>
+  </main>
+</body>
+</html>

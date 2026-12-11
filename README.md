@@ -4,14 +4,21 @@ Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupr
 
 - Plain HTML and CSS, plus a small script (`main.js`) for the theme toggle and scroll motion. No build step, no frameworks, no trackers.
 - The theme follows the system preference until a visitor chooses light or dark. That choice is stored in `localStorage`.
-- Motion is a short fade as sections enter the viewport, and it stays off under `prefers-reduced-motion`.
+- The homepage includes a short railroad dispatch film with playback controls. The film does not autoplay under `prefers-reduced-motion`.
 - SEO: title, meta description, canonical URL, Open Graph and Twitter tags, social preview image, JSON-LD `Person`, `robots.txt`, `sitemap.xml`, `404.html`, favicon, and web manifest.
+
+## Dispatch Board
+
+- [Incident Log Explorer](labs/incident-timeline/) orders pasted logs by UTC timestamp, with severity and source filters, skipped-line feedback, and Markdown export.
+- [Release Readiness](labs/release-readiness/) evaluates a fictional QA checklist. A required gate only clears when it has a passing result and recorded evidence. Export the verdict and supporting evidence as Markdown.
+
+Each lab has sample data and runs entirely in the browser without a backend. To try the site from a checkout, run `python -m http.server 8000` from the repository root and open `http://localhost:8000/#labs` in a browser. Run the project regression tests with `node --test test/*.test.mjs` (Node.js 22 or later).
 
 ## Edit
 
 Edit `index.html`, `style.css`, or `main.js` in a pull request. Pages redeploys after the changes land on `main`.
 
-Run `python .github/scripts/check_content_policy.py` from the repository root. It checks the Content Security Policy and `no-referrer` on the home and 404 pages. If you edit an inline script or style block, use the printed source list to update just that directive and run the check again.
+Run `python .github/scripts/check_content_policy.py` from the repository root. It checks the Content Security Policy and `no-referrer` on the home, 404, and lab pages. If you edit a homepage inline script or style block, use the printed source list to update just that directive and run the check again.
 
 After editing `main.js` or `style.css`, run the same check. It prints the expected versioned URL and SHA-384 integrity value for the changed file. Update its tag in both `index.html` and `404.html`. The browser uses the version to fetch the current file and verifies its bytes before using it.
 

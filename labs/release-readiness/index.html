@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A browser-only QA exercise. Review release gates, record verification evidence, and export a Markdown handoff.">
+  <title>Release Readiness | David Kupratis</title>
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="release.css">
+  <script type="module" src="release.mjs"></script>
+</head>
+<body class="release-lab">
+  <main class="lab-shell" id="main-content">
+    <nav aria-label="Portfolio"><a href="../../#labs">← Portfolio labs</a></nav>
+    <header class="release-header">
+      <p class="lab-kicker">QA &amp; release engineering</p>
+      <h1>Release Readiness</h1>
+      <p class="lab-intro">A fictional support portal is ready for review. Work through the QA gates, record what you verified, and export the handoff.</p>
+    </header>
+
+    <section class="lab-panel release-console" aria-labelledby="release-name">
+      <header class="release-console-header">
+        <div>
+          <p class="lab-meta">Fictional release candidate</p>
+          <h2 id="release-name">Support portal v1.4.0</h2>
+        </div>
+        <p class="release-verdict" id="release-verdict" data-verdict="blocked">Blocked</p>
+      </header>
+      <ol class="release-signal" id="release-signal" aria-hidden="true"></ol>
+      <label class="release-progress" for="release-progress"><span id="release-progress-text">2 of 4 required gates cleared</span><progress id="release-progress" value="2" max="4"></progress></label>
+      <p class="lab-meta" id="release-summary" role="status">1 required gate is blocked. 1 advisory check remains open.</p>
+    </section>
+
+    <section aria-labelledby="gate-heading" class="release-gates">
+      <header>
+        <h2 id="gate-heading">QA gates</h2>
+        <p>Choose a result, then record its evidence. Each required gate needs a Pass with evidence. Advisory checks appear in the handoff.</p>
+      </header>
+      <div class="lab-results" id="gate-list"></div>
+    </section>
+
+    <section class="lab-panel release-handoff" aria-labelledby="handoff-heading">
+      <h2 id="handoff-heading">Export the handoff</h2>
+      <p>The Markdown includes the release verdict, each gate’s owner, its status, and your evidence notes. Your changes stay in this browser tab.</p>
+      <div class="lab-actions">
+        <button type="button" class="lab-button" id="download-handoff">Download Markdown</button>
+        <button type="button" class="lab-button release-reset" id="reset-release">Reset sample</button>
+      </div>
+      <p class="lab-meta" id="action-status" role="status"></p>
+    </section>
+
+    <noscript><p>Enable JavaScript to edit the QA gates and export your results.</p></noscript>
+  </main>
+
+  <template id="gate-template">
+    <article class="lab-panel release-gate">
+      <header class="release-gate-header">
+        <div><p class="lab-meta" data-gate-meta></p><h3 data-gate-title></h3></div>
+        <p class="release-gate-state" data-gate-state></p>
+      </header>
+      <div class="release-gate-inputs">
+        <label><span data-result-label>Result</span><select name="result"><option value="pending">Pending</option><option value="pass">Pass</option><option value="block">Block</option></select></label>
+        <label><span data-evidence-label>Verification evidence</span><textarea name="evidence" rows="2" maxlength="1000" placeholder="Record what you checked and what happened."></textarea></label>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
