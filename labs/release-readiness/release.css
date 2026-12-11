@@ -1,0 +1,169 @@
+.release-lab {
+  --release-clear: #91e3b2;
+  --release-block: #ff9b9d;
+  --release-wait: #f1c27a;
+  --release-idle: #b1c0c9;
+  --release-line: #38464e;
+  --release-field: #151e24;
+}
+
+.release-console { margin-block-end: .35rem; }
+
+.release-console-header,
+.release-gate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.release-console-header h2,
+.release-gate-header h3 { margin: .25rem 0 0; }
+
+.release-console-header p,
+.release-gate-header p { margin: 0; }
+
+.release-verdict,
+.release-gate-state {
+  align-self: start;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  padding: .3rem .56rem;
+  font: 700 .82rem/1.3 system-ui, sans-serif;
+}
+
+.release-verdict[data-verdict='ready'],
+[data-state='cleared'] > header .release-gate-state,
+.release-signal [data-state='cleared'] { color: var(--release-clear); }
+
+.release-verdict[data-verdict='blocked'],
+[data-state='blocked'] > header .release-gate-state,
+.release-signal [data-state='blocked'] { color: var(--release-block); }
+
+.release-verdict[data-verdict='waiting'],
+[data-state='needs-evidence'] > header .release-gate-state,
+.release-signal [data-state='needs-evidence'] { color: var(--release-wait); }
+
+[data-state='pending'] > header .release-gate-state,
+.release-signal [data-state='pending'] { color: var(--release-idle); }
+
+.release-signal {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1.75rem 0 1.35rem;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.release-signal li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: .5rem;
+  padding: 0 .25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: .79rem;
+  line-height: 1.35;
+}
+
+.release-signal li::before {
+  content: '';
+  z-index: 1;
+  width: .88rem;
+  height: .88rem;
+  margin-top: .07rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--release-field);
+  box-shadow: 0 0 .6rem color-mix(in srgb, currentColor 45%, transparent);
+  transition: background-color .2s, color .2s;
+}
+
+.release-signal li[data-state='cleared']::before { background-color: currentColor; }
+.release-signal li[data-state='blocked']::before { border-radius: .2rem; background-color: currentColor; }
+
+.release-signal li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: .52rem;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--release-line);
+}
+
+.release-progress {
+  display: grid;
+  gap: .35rem;
+  font-weight: 700;
+}
+
+.release-progress progress {
+  width: 100%;
+  height: .7rem;
+  accent-color: var(--release-clear);
+}
+
+.release-gates > header { margin-block-end: 1rem; }
+.release-gates > header h2 { margin-block-end: .25rem; }
+.release-gates > header p { margin-block-start: .25rem; }
+
+.release-gates .lab-results {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .8rem;
+}
+
+.release-gate-inputs {
+  display: grid;
+  grid-template-columns: minmax(7rem, .27fr) 1fr;
+  gap: .75rem 1rem;
+  margin-block-start: 1.1rem;
+}
+
+.release-gate-inputs label {
+  display: grid;
+  align-content: start;
+  gap: .3rem;
+  font-weight: 650;
+}
+
+.release-gate-inputs :is(select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #657984;
+  border-radius: .4rem;
+  background: var(--release-field);
+  color: #ecf3f7;
+  padding: .55rem .65rem;
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.release-gate-inputs textarea { resize: vertical; }
+.release-gate-inputs :is(select, textarea):focus-visible { outline: 2px solid var(--release-wait); outline-offset: 2px; }
+.release-gate-inputs textarea::placeholder { color: var(--release-idle); }
+
+.release-handoff { margin-block: 1.8rem 2.5rem; }
+.release-handoff h2 { margin-block-start: 0; }
+.release-handoff #action-status:empty { margin: 0; }
+
+.release-handoff .release-reset {
+  background: transparent;
+  color: var(--lab-accent);
+}
+
+.release-handoff .release-reset:hover { background: var(--release-field); }
+
+@media (max-width: 36rem) {
+  .release-gate-inputs { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .release-signal li::before { transition: none; }
+}

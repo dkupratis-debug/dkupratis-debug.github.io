@@ -309,6 +309,134 @@ h1 {
 
 .section { padding-top: clamp(2.65rem, 5.4vw, 4.7rem); }
 
+/* Dispatch board and its two project routes */
+
+.labs-section { padding-top: clamp(1.5rem, 3.8vw, 3.4rem); }
+
+.labs-board {
+  padding: clamp(1rem, 3.6vw, 3rem);
+  border: 1px solid #395463;
+  border-radius: calc(var(--radius) + .35rem);
+  background:
+    linear-gradient(120deg, #1b334058, transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 3rem, #a1d9cf0a 3rem calc(3rem + 1px)),
+    #0e1b29;
+  color: #eff6f7;
+  box-shadow: var(--shadow);
+}
+
+.labs-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .58fr);
+  gap: .75rem clamp(1rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(1.1rem, 2.5vw, 2rem);
+}
+
+.labs-heading h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2rem, 4.5vw, 4.3rem);
+  line-height: 1.05;
+}
+
+.labs-heading p:not(.labs-tag) {
+  max-width: 39ch;
+  margin: 0;
+  color: #c0d0db;
+}
+
+.labs-tag {
+  margin: 0 0 .55rem;
+  color: #f4cf87;
+  font: 700 .75rem/1.4 ui-monospace, monospace;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+
+.lab-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
+}
+
+.lab-route {
+  --signal: #a3f0d0;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(.95rem, 2.3vw, 1.65rem);
+  gap: .65rem;
+  border: 1px solid #415d6e;
+  border-radius: .85rem;
+  background: #132738;
+  color: #eff6f7;
+  text-decoration: none;
+}
+
+.lab-route-release { --signal: #f4cf87; }
+
+.lab-route:is(:hover, :focus-visible) {
+  border-color: var(--signal);
+  background: #1b3344;
+}
+
+.lab-route:focus-visible,
+.labs-heading h2:focus-visible { outline-color: #f4cf87; }
+
+.lab-route-line {
+  position: relative;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  height: 1.1rem;
+  margin-bottom: .25rem;
+}
+
+.lab-route-line::before,
+.lab-route-line::after {
+  position: absolute;
+  inset: .4rem 0;
+  border-top: 1px solid #567682;
+  border-bottom: 1px solid #567682;
+  content: "";
+}
+
+.lab-route-line::after {
+  border-color: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .55s ease-out;
+}
+
+.lab-route:is(:hover, :focus-visible) .lab-route-line::after { transform: scaleX(1); }
+
+.lab-route-line span {
+  z-index: 1;
+  width: .7rem;
+  height: .7rem;
+  border: 1px solid var(--signal);
+  border-radius: 50%;
+  background: #132738;
+}
+
+.lab-route-line span:first-child,
+.lab-route:is(:hover, :focus-visible) .lab-route-line span:last-child {
+  background: var(--signal);
+}
+
+.lab-route h3 { margin: 0; font-size: clamp(1.25rem, 2.45vw, 1.8rem); line-height: 1.17; }
+.lab-route p { max-width: 40ch; margin: 0 0 .4rem; color: #c0d0db; line-height: 1.55; }
+.lab-route-action { margin-top: auto; color: var(--signal); font-weight: 720; }
+.lab-route:hover .lab-route-action { text-decoration: underline; }
+
+@media (max-width: 42rem) {
+  .labs-heading,
+  .lab-routes { grid-template-columns: minmax(0, 1fr); }
+}
+
 .section + .section:not(.contact-panel) {
   margin-top: clamp(2.35rem, 5vw, 4.6rem);
   padding-top: clamp(1.55rem, 3.4vw, 2.95rem);
