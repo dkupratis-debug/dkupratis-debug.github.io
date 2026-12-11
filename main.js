@@ -19,7 +19,7 @@
     root.setAttribute("data-theme", theme);
     root.style.colorScheme = theme;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f0" : "#10171f");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f4f1e9" : "#0b131f");
   }
 
   var toggle = document.getElementById("theme-toggle");
@@ -102,25 +102,63 @@
   var animationToggle = document.getElementById("workbench-toggle");
   var animationStatus = document.getElementById("workbench-status");
   if (animation && animationToggle && animationStatus) {
+    var introObserver = null;
+    var automaticPlayback = false;
+
     function updateAnimationLabel() {
-      animationToggle.textContent = animation.paused ? "Play animation" : "Pause animation";
+      if (animation.ended) {
+        animationToggle.textContent = "Replay animation";
+      } else {
+        animationToggle.textContent = animation.paused ? "Play animation" : "Pause animation";
+      }
+    }
+
+    function startAnimation(automatic) {
+      automaticPlayback = automatic;
+      animationStatus.textContent = "";
+      if (animation.ended) animation.currentTime = 0;
+      animation.play().catch(function (error) {
+        if (!automatic && error.name !== "AbortError") {
+          animationStatus.textContent = "The dispatch animation could not play.";
+        }
+      });
+    }
+
+    function stopWatchingIntro() {
+      if (introObserver) {
+        introObserver.disconnect();
+        introObserver = null;
+      }
     }
 
     animation.addEventListener("play", updateAnimationLabel);
     animation.addEventListener("pause", updateAnimationLabel);
+    animation.addEventListener("ended", updateAnimationLabel);
     animationToggle.addEventListener("click", function () {
-      animationStatus.textContent = "";
+      stopWatchingIntro();
       if (!animation.paused) {
         animation.pause();
         return;
       }
-      animation.play().catch(function (error) {
-        if (error.name !== "AbortError") {
-          animationStatus.textContent = "The workbench animation could not play.";
-        }
-      });
+      startAnimation(false);
     });
     animationToggle.hidden = false;
+
+    if (!prefersReduce() && !(navigator.connection && navigator.connection.saveData)) {
+      introObserver = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        stopWatchingIntro();
+        if (!document.hidden && !reduce.matches) startAnimation(true);
+      }, { threshold: 0.55 });
+      introObserver.observe(animation);
+    }
+    if (reduce.addEventListener) {
+      reduce.addEventListener("change", function () {
+        if (!reduce.matches) return;
+        stopWatchingIntro();
+        if (automaticPlayback) animation.pause();
+      });
+    }
   }
 
   var projectPreview = document.getElementById("project-preview");

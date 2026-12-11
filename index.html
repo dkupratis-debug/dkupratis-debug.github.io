@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Update the policy hashes when editing an inline block. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-a2heuZESTR3Tx+zRT5ns3JKaLhoNiFx35GHD/bILGtU=' 'sha256-hY5g41OKASjcMv/YmvISfGgCPtcaVJJFdvukxl+WqO0='; style-src 'self' 'sha256-zUnmKHUuxj1/CoMKrVyek8Udmb0O0a1jndtH+6Kjx2U='; img-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-hY5g41OKASjcMv/YmvISfGgCPtcaVJJFdvukxl+WqO0='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Kupratis | Software Engineering Portfolio</title>
@@ -11,7 +11,7 @@
 <meta name="author" content="David Kupratis">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://dkupratis-debug.github.io/">
-<meta name="theme-color" content="#10171f">
+<meta name="theme-color" content="#0b131f">
 <meta name="color-scheme" content="dark light">
 <script>
 (function () {
@@ -25,11 +25,11 @@
     root.setAttribute("data-theme", theme);
     root.style.colorScheme = theme;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f0" : "#10171f");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f4f1e9" : "#0b131f");
   } catch (e) {}
 })();
 </script>
-<style>html{background:#10171f;color:#eff4f7}html[data-theme="light"]{background:#f6f5f0;color:#16222d}</style>
+<style>html{background:#0b131f;color:#f1f6f8}html[data-theme="light"]{background:#f4f1e9;color:#14243a}</style>
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="David Kupratis">
 <meta property="og:title" content="David Kupratis | Software Engineering Portfolio">
@@ -50,7 +50,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=bffb50565dd0" integrity="sha384-v/tQVl3QVbRz2s7wQW0Z/GBUpKyDsannoXPRjcxNVz4IUExmU/iqxuJ6sc9Tj9xq">
+<link rel="stylesheet" href="/style.css?v=8fc9eeb3bb23" integrity="sha384-j8nus7sjF/ztFpugjaHJADzvylasHP4Yt/Ev0QcGiji7fOd3nJ1d4u8U5Otx+PMM">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -113,20 +113,20 @@
   <div class="wrap hero-layout">
     <div class="hero-copy">
       <p class="hero-meta">Durango, Colorado <span aria-hidden="true">&middot;</span> Open to software engineering roles</p>
-      <h1>I build software for support teams.</h1>
-      <p class="hero-intro">I use Python and TypeScript to triage tickets, reconcile invoices, and test web apps.</p>
+      <h1>Software for support teams.</h1>
+      <p class="hero-intro">I build Python and TypeScript tools that triage tickets, reconcile invoices, and catch gaps in test coverage.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try Ticket Triage</a>
+        <a class="btn btn-primary" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try the Ticket Triage demo</a>
         <a class="btn" href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf">Project brief (PDF)</a>
       </div>
     </div>
     <figure class="hero-art">
-      <video id="workbench-animation" class="hero-video" width="900" height="506" preload="none" muted loop playsinline poster="/assets/img/fox-workbench.webp" aria-label="Illustrated fox typing at a Colorado model railroad workbench while a train passes on a shelf">
-        <source src="/assets/video/fox-workbench.mp4" type="video/mp4">
-        <img src="/assets/img/fox-workbench.webp" width="900" height="506" alt="Pixel-art fox at a Colorado model railroad workbench">
+      <video id="workbench-animation" class="hero-video" width="960" height="540" preload="none" muted playsinline poster="/assets/img/dispatch-studio.webp" aria-label="Fictional railroad dispatch simulation. The terminal checks a ticket and clears the route as two locomotives approach the station.">
+        <source src="/assets/video/dispatch-studio.mp4" type="video/mp4">
+        <img src="/assets/img/dispatch-studio.webp" width="960" height="540" alt="Illustrated railroad dispatch studio">
       </video>
       <figcaption>
-        <span>Model railroad workbench</span>
+        <span>Railroad dispatch studio</span>
         <button type="button" class="art-toggle" id="workbench-toggle" aria-controls="workbench-animation" hidden>Play animation</button>
         <span class="sr" id="workbench-status" role="status"></span>
       </figcaption>
@@ -138,22 +138,23 @@
 <section class="section" aria-labelledby="projects">
   <div class="section-heading">
     <h2 id="projects" tabindex="-1">Selected work</h2>
-    <p>Try the demos and see the tests behind the results.</p>
+    <p class="section-intro">Try the tools and trace each result back to a test.</p>
   </div>
   <ul class="proof-strip" aria-label="Project results">
-    <li><a href="#case-ticket-triage"><strong>Agent correction retained</strong><span>Ticket Triage case study</span></a></li>
-    <li><a href="#case-invoice-reconciliation"><strong>5 sample invoices to review</strong><span>Invoice Reconciliation case study</span></a></li>
-    <li><a href="#ci-regression-report"><strong>3 checkout checks missing</strong><span>CI Regression Report</span></a></li>
+    <li><a href="#case-ticket-triage"><strong>Agent corrections survive reruns</strong><span>Ticket Triage case study</span></a></li>
+    <li><a href="#case-invoice-reconciliation"><strong>5 invoices flagged for review</strong><span>Invoice Reconciliation demo sample</span></a></li>
+    <li><a href="#ci-regression-report"><strong>3 missing checkout checks found</strong><span>CI Regression Report example</span></a></li>
   </ul>
   <div class="grid project-grid">
-<article class="card project-card reveal" id="ticket-triage" tabindex="-1" aria-labelledby="ticket-triage-heading">
+<article class="card project-card project-card-featured reveal" id="ticket-triage" tabindex="-1" aria-labelledby="ticket-triage-heading">
 <a class="project-image" href="/assets/img/ticket-triage-service-1000.webp" data-project-title="Ticket Triage Service" aria-label="View the full-size Ticket Triage Service screenshot">
 <img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="389" alt="Demo ticket list with status, category, and priority filters" loading="lazy" decoding="async">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
 </a>
 <div class="card-body">
 <h3 id="ticket-triage-heading">Ticket Triage Service</h3>
-<p>Correct the category and priority on a fictional support ticket. The walkthrough shows how rerunning triage preserves the agent's decision.</p>
+<p>Route support tickets with rule-based category and priority suggestions that agents can correct.</p>
+<p class="project-result">In the walkthrough, both manual corrections stay in place after triage runs again.</p>
 <p class="project-stack">FastAPI &middot; PostgreSQL &middot; React &middot; TypeScript</p>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try it without signing in<span class="sr"> for Ticket Triage Service</span></a>
@@ -179,14 +180,14 @@
 </div>
 </article>
 
-<article class="card project-card reveal" id="invoice-reconciliation" tabindex="-1" aria-labelledby="invoice-reconciliation-heading">
+<article class="card project-card project-card-secondary reveal" id="invoice-reconciliation" tabindex="-1" aria-labelledby="invoice-reconciliation-heading">
 <a class="project-image" href="/assets/img/invoice-reconciliation.png" data-project-title="Invoice Reconciliation" aria-label="View the full-size Invoice Reconciliation screenshot">
 <img src="/assets/img/invoice-reconciliation.png" width="1280" height="720" loading="lazy" decoding="async" alt="Fictional invoice reconciliation showing matched entries and five differences in the results table">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
 </a>
 <div class="card-body">
 <h3 id="invoice-reconciliation-heading">Invoice Reconciliation</h3>
-<p>Compare source and ledger CSVs in the browser. The fictional sample has <strong>2 matches and 5 invoices to review</strong>, including a duplicate and amount or currency differences.</p>
+<p>Compare two invoice exports in the browser. The sample finds <strong>2 matches and 5 invoices to review</strong>, including duplicate rows and amount or currency differences.</p>
 <p class="project-stack">JavaScript &middot; CSV &middot; Integer-cent arithmetic</p>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/invoice-reconciliation/">Try the demo<span class="sr"> for Invoice Reconciliation</span></a>
@@ -196,7 +197,7 @@
 </div>
 </article>
 
-<article class="card project-card report-card reveal" id="ci-regression-report" tabindex="-1" aria-labelledby="ci-regression-heading">
+<article class="card project-card project-card-secondary report-card reveal" id="ci-regression-report" tabindex="-1" aria-labelledby="ci-regression-heading">
 <div class="report-preview">
 <dl aria-label="Recorded comparison">
 <div><dt>Baseline</dt><dd>12/12</dd></div>
@@ -206,21 +207,20 @@
 </div>
 <div class="card-body">
 <h3 id="ci-regression-heading">CI Regression Report</h3>
-<p>Compare results by test ID to see new failures, skipped checks, and removed coverage.</p>
-<p>Both recorded Chromium runs passed. The candidate deliberately excluded the checkout file, and the report flagged the missing tests for order completion, required first name, and required postal code.</p>
+<p>Compare CI results by test ID to catch new failures, skipped checks, and lost coverage. Both recorded Chromium runs passed, and the report found <strong>3 missing checkout tests</strong> in the candidate run.</p>
 <p class="project-stack">Python &middot; JSON &middot; CI test reports</p>
 <p class="links"><a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs and reproduction steps</a> <a href="/assets/examples/ci-regression-report.txt">Read the example report</a> <a href="https://github.com/dkupratis-debug/ci-regression-report">Code<span class="sr"> for CI Regression Report</span></a></p>
 </div>
 </article>
 
-<article class="card project-card reveal" id="status-monitor-project" tabindex="-1" aria-labelledby="status-monitor-project-heading">
+<article class="card project-card project-card-secondary reveal" id="status-monitor-project" tabindex="-1" aria-labelledby="status-monitor-project-heading">
 <a class="project-image" href="/assets/img/status-monitor-1000.webp" data-project-title="Status Monitor" aria-label="View the full-size Status Monitor screenshot">
 <img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="379" alt="Public status page showing a healthy service and recent uptime checks" loading="lazy" decoding="async">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
 </a>
 <div class="card-body">
 <h3 id="status-monitor-project-heading">Status Monitor</h3>
-<p>Compare 24-hour and 7-day uptime, inspect recent checks, and see when a result is overdue. The public dashboard opens without signing in.</p>
+<p>Compare <strong>24-hour and 7-day uptime</strong>, see when a service was last checked, and spot overdue results on the public dashboard.</p>
 <p class="project-stack">FastAPI &middot; PostgreSQL &middot; React &middot; TypeScript</p>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View status page<span class="sr"> for Status Monitor</span></a>
@@ -249,18 +249,21 @@
 </section>
 
 <section class="section" aria-labelledby="case-studies">
-<div class="section-heading" id="featured-stories"><h2 id="case-studies" tabindex="-1">Case studies</h2></div>
+<div class="section-heading" id="featured-stories">
+<h2 id="case-studies" tabindex="-1">Case studies</h2>
+<p class="section-intro">The design decisions, trade-offs, and tests behind three projects.</p>
+</div>
 <div class="grid case-study-grid">
 <article class="card case-study reveal" id="case-ticket-triage" tabindex="-1" aria-labelledby="case-ticket-triage-heading">
 <div class="card-body">
 <h3 id="case-ticket-triage-heading">Ticket Triage Service</h3>
 <dl>
 <dt>Problem</dt>
-<dd>A shared support queue needs consistent first-pass triage while agents need room to correct the result.</dd>
+<dd>A shared queue needs consistent first-pass triage and a way for agents to correct suggestions.</dd>
 <dt>Design decision</dt>
-<dd>Rules suggest a category and priority and explain why. When an agent overrides a suggestion, rerunning triage keeps that choice.</dd>
+<dd>Rules suggest a category and priority with an explanation. Reruns preserve the agent's choice.</dd>
 <dt>Trade-off</dt>
-<dd>Rule updates leave reviewed tickets alone. If new details change how a ticket should be classified, an agent has to revisit the override.</dd>
+<dd>Reviewed tickets retain their classification. When new details change the situation, an agent revisits the override.</dd>
 <dt>How it was tested</dt>
 <dd>An API regression test edits a ticket, reruns triage, and checks that the override survives.</dd>
 </dl>
@@ -281,11 +284,11 @@
 <dt>Problem</dt>
 <dd>Comparing two invoice exports by hand can miss duplicates and small amount differences.</dd>
 <dt>Design decision</dt>
-<dd>Compare invoices by ID and store amounts as integer cents. The demo runs the comparison in the browser.</dd>
+<dd>The browser compares invoices by ID and represents each amount as integer cents.</dd>
 <dt>Trade-off</dt>
 <dd>Duplicate IDs are flagged for manual review before any amount comparison.</dd>
 <dt>How it was tested</dt>
-<dd>The reconciliation tests cover duplicate rows and a one-cent difference near the allowed amount limit. A browser-interface test checks that edits and clearing remove stale results.</dd>
+<dd>Reconciliation tests cover duplicates and a one-cent difference near the allowed limit. An interface test verifies that editing or clearing data removes stale results.</dd>
 </dl>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/invoice-reconciliation/">Try the Invoice Reconciliation demo</a>
@@ -300,9 +303,9 @@
 <h3 id="case-status-monitor-heading">Status Monitor</h3>
 <dl>
 <dt>Problem</dt>
-<dd>Someone investigating a service issue needs to know when it was checked and whether check history is available.</dd>
+<dd>People investigating a service issue need to know when it was checked and whether its history is available.</dd>
 <dt>Design decision</dt>
-<dd>Each card shows its latest check time. A service with no checks and a failed request for history get different messages.</dd>
+<dd>Each card shows its latest check time and distinguishes empty history from a failed history request.</dd>
 <dt>Trade-off</dt>
 <dd>Opening the public dashboard reads stored results without starting new probes. After 15 minutes without a check, the dashboard marks the result overdue and excludes it from current health totals.</dd>
 <dt>How it was tested</dt>
@@ -353,7 +356,7 @@
 
 <section class="section" aria-labelledby="security-projects">
 <div class="section-heading"><h2 id="security-projects" tabindex="-1">Defensive security</h2>
-<p>Open a fictional report to see what each tool finds and what needs review.</p></div>
+<p class="section-intro">Inspect what each tool flags in its fictional example and see what a reviewer would do next.</p></div>
 <div class="grid security-grid">
 <article class="card security-project reveal" id="public-release-check" tabindex="-1" aria-labelledby="release-check-heading">
 <div class="card-body">
@@ -431,10 +434,17 @@
 </div>
 </section>
 
-<section class="section" aria-labelledby="about"><div class="section-heading"><h2 id="about" tabindex="-1">About me</h2></div>
-<p>I bring about 22 years in IT, including SAP support escalations, cloud monitoring and incident response at Medidata, and NetSuite automation at Open Society Foundations. In those roles, I learned to start with what someone needs to troubleshoot, then make the problem easier to reproduce and the fix easier to verify.</p>
-<p>At SoundTraxx, I help customers install and troubleshoot DCC sound decoders. I’ve also built reply templates, troubleshooting docs, a QA test setup, and scripts.</p></section>
-<section class="section" aria-labelledby="skills"><div class="section-heading"><h2 id="skills" tabindex="-1">Skills</h2></div>
+<section class="section" aria-labelledby="about">
+<div class="section-heading">
+<h2 id="about" tabindex="-1">About me</h2>
+<p class="section-intro">I bring about 22 years in IT to the software I build for support teams.</p>
+</div>
+<p>Working on SAP support escalations, cloud incidents at Medidata, and NetSuite automation at Open Society Foundations taught me to start with what a teammate needs to troubleshoot. Then I look for a way to reproduce the problem and a test that verifies the fix.</p>
+<p>At SoundTraxx, I help customers install and troubleshoot DCC sound decoders. I’ve also built reply templates, troubleshooting guides, a QA test setup, and scripts.</p>
+</section>
+
+<section class="section" aria-labelledby="skills">
+<div class="section-heading"><h2 id="skills" tabindex="-1">Skills</h2></div>
 <div class="skill-grid">
 <div class="skill reveal">
 <h3>Languages &amp; front end</h3>
@@ -479,16 +489,20 @@
 <li>Security hardening</li>
 </ul>
 </div>
-</div></section>
-<section class="section" aria-labelledby="exp"><div class="section-heading"><h2 id="exp" tabindex="-1">Experience</h2></div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="exp">
+<div class="section-heading"><h2 id="exp" tabindex="-1">Experience</h2></div>
 <ul class="exp">
-<li class="reveal"><strong>Customer support, SoundTraxx</strong> <span class="when">Current</span><br>DCC sound decoder support. Built reply templates, how-to docs, a QA/test setup and scripts.</li>
-<li class="reveal"><strong>Founder &amp; Senior IT Consultant, CR8Haven LLC</strong> <span class="when">2017 to present</span><br>IT consulting: support, Microsoft 365 and Google Workspace, security hardening.</li>
-<li class="reveal"><strong>NetSuite Lead, Open Society Foundations</strong><br>NetSuite administration and SuiteScript, integrations, workflows and reporting.</li>
-<li class="reveal"><strong>Cloud System Engineer, Medidata</strong><br>AWS, Windows Server and VMware, monitoring and incident response.</li>
-<li class="reveal"><strong>Senior Support Consultant, SAP (Active Global Support, Shanghai)</strong><br>Support engineering across SAP ERP, BusinessObjects and Basis, with escalations and root-cause analysis.</li>
+<li class="reveal"><strong>Customer support, SoundTraxx</strong> <span class="when">Current</span><br>Help customers troubleshoot DCC sound decoders. Built reply templates, troubleshooting guides, a QA test setup, and scripts.</li>
+<li class="reveal"><strong>Founder &amp; Senior IT Consultant, CR8Haven LLC</strong> <span class="when">2017 to present</span><br>Provide IT support, Microsoft 365 and Google Workspace consulting, and security hardening.</li>
+<li class="reveal"><strong>NetSuite Lead, Open Society Foundations</strong><br>Administered NetSuite and built SuiteScript integrations, workflows, and reporting.</li>
+<li class="reveal"><strong>Cloud System Engineer, Medidata</strong><br>Monitored systems and responded to incidents across AWS, Windows Server, and VMware.</li>
+<li class="reveal"><strong>Senior Support Consultant, SAP (Active Global Support, Shanghai)</strong><br>Investigated escalations and root causes across SAP ERP, BusinessObjects, and Basis.</li>
 <li class="reveal"><strong>Instructor, Cybrary</strong><br>Taught ethical hacking and cybersecurity.</li>
-</ul></section>
+</ul>
+</section>
 
 <section class="section" aria-labelledby="more-projects">
   <div class="section-heading"><h2 id="more-projects" tabindex="-1">More projects</h2></div>
@@ -572,7 +586,7 @@
 <section class="section contact-panel" aria-labelledby="contact">
   <div class="section-heading">
     <h2 id="contact" tabindex="-1">Get in touch</h2>
-    <p>Open to software engineering, support engineering, and QA automation roles, including contract work.</p>
+    <p class="section-intro">I’m open to software engineering, support engineering, and QA automation roles, including contract work.</p>
   </div>
   <p class="links">
     <a class="btn btn-primary" href="https://www.linkedin.com/in/davidkupratis">LinkedIn</a>
@@ -593,6 +607,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>.</p></footer>
-<script src="/main.js?v=c71a73b75d13" integrity="sha384-xxpzt10TpYauCDfy97ryUhP0LevN3ccH6Bu0Yx3KF/m1XXpXjEKjHuHAentmDTY6"></script>
+<script src="/main.js?v=35d86ec23e5b" integrity="sha384-Ndhuwj5bPsNID+b27BaKqWea+hC8cpGmGvhp1/ZGZ9N4gorxig7L9qd4pY/3nfLC"></script>
 </body>
 </html>
