@@ -9,6 +9,26 @@ export const sampleRelease = {
   ],
 };
 
+export const invoiceExportRelease = {
+  name: 'Invoice export retry patch',
+  checks: [
+    { id: 'recovery', title: 'Timeout recovery', owner: 'QA', required: true, status: 'pass', evidence: 'In staging, a retry after a forced timeout completed the export.' },
+    { id: 'idempotency', title: 'Retry idempotency', owner: 'Engineering', required: true, status: 'block', evidence: 'Replaying the same export request created a duplicate file in staging.' },
+    { id: 'export-access', title: 'Export permissions', owner: 'QA', required: true, status: 'pending', evidence: 'Confirm that only the account that requested the export can download it.' },
+    { id: 'rollback', title: 'Rollback rehearsal', owner: 'Operations', required: true, status: 'pass', evidence: 'The previous worker version resumed queued exports in staging.' },
+    { id: 'handoff', title: 'Support handoff', owner: 'Support', required: false, status: 'pending', evidence: 'Document how support can recognize a successful retry.' },
+  ],
+};
+
+const invoiceRetests = new Map([
+  ['idempotency', 'Fictional staging retest: replayed the same export request three times and found one stored file.'],
+  ['export-access', 'Fictional staging retest: the requesting account downloaded the export, and a second account was denied.'],
+]);
+
+export function invoiceRetestEvidence(check) {
+  return checkState(check) === 'cleared' ? undefined : invoiceRetests.get(check.id);
+}
+
 export function checkState(check) {
   if (check.status === 'block') return 'blocked';
   if (check.status === 'pass') return check.evidence.trim() ? 'cleared' : 'needs-evidence';

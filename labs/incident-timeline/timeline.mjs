@@ -9,6 +9,7 @@ const exportPanel = find("timeline-export");
 const exportContent = find("export-content");
 const list = find("timeline-events");
 const skippedPanel = find("skipped-lines");
+const form = find("timeline-form");
 let parsed = { events: [], skipped: [] };
 let visibleEvents = [];
 
@@ -34,8 +35,9 @@ function renderEvent(event) {
   return row;
 }
 
-function renderTimeline() {
+function renderTimeline({ animate = false } = {}) {
   visibleEvents = filterEvents(parsed.events, level.value, source.value);
+  list.classList.toggle("timeline-rebuilt", animate);
   list.replaceChildren(...visibleEvents.map(renderEvent));
   const skippedCount = parsed.skipped.length;
   const skippedText = skippedCount === 1 ? "1 line skipped." : `${skippedCount} lines skipped.`;
@@ -72,7 +74,7 @@ function buildTimeline() {
     row.textContent = `Line ${line}: ${reason}`;
     return row;
   }));
-  renderTimeline();
+  renderTimeline({ animate: true });
   if (parsed.events.length === 0 && parsed.skipped.length === 0) {
     summary.textContent = "Add a log line or load the fictional incident to begin.";
   }
@@ -82,16 +84,18 @@ function writeExport() {
   exportContent.value = buildMarkdown(visibleEvents, parsed.skipped.length, parsed.events.length);
 }
 
-find("timeline-form").addEventListener("submit", (event) => {
+function loadSample() {
+  input.value = FICTIONAL_LOGS;
+  buildTimeline();
+}
+
+form.addEventListener("submit", (event) => {
   event.preventDefault();
   buildTimeline();
 });
-find("load-sample").addEventListener("click", () => {
-  input.value = FICTIONAL_LOGS;
-  buildTimeline();
-});
-level.addEventListener("change", renderTimeline);
-source.addEventListener("change", renderTimeline);
+find("load-sample").addEventListener("click", loadSample);
+level.addEventListener("change", () => renderTimeline());
+source.addEventListener("change", () => renderTimeline());
 find("prepare-export").addEventListener("click", () => {
   writeExport();
   exportPanel.hidden = false;
@@ -107,3 +111,9 @@ find("download-export").addEventListener("click", () => {
   download.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
 });
+
+if (new URLSearchParams(window.location.search).get("scenario") === "invoice-export") {
+  find("incident-scenario").hidden = false;
+  form.before(find("timeline-results"));
+  loadSample();
+}
