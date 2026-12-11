@@ -4,7 +4,7 @@ Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupr
 
 - Plain HTML and CSS, plus a small script (`main.js`) for the theme toggle and scroll motion. No build step, no frameworks, no trackers.
 - The theme follows the system preference until a visitor chooses light or dark. That choice is stored in `localStorage`.
-- The homepage includes a short railroad dispatch film with playback controls. The film does not autoplay under `prefers-reduced-motion`.
+- The homepage uses an original, Colorado-inspired model railroad illustration. The Dispatch Board includes the railroad film and its playback controls. The film does not autoplay under `prefers-reduced-motion`.
 - SEO: title, meta description, canonical URL, Open Graph and Twitter tags, social preview image, JSON-LD `Person`, `robots.txt`, `sitemap.xml`, `404.html`, favicon, and web manifest.
 
 ## Dispatch Board
