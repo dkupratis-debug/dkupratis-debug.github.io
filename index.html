@@ -50,7 +50,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=12ccab8a800c" integrity="sha384-EsyrioAMZctIGZKSlVJ4HrYoMW2hTj+AhulAB4bEH6SRB9R8hDJpJ5tO9XEkCC8U">
+<link rel="stylesheet" href="/style.css?v=bffb50565dd0" integrity="sha384-v/tQVl3QVbRz2s7wQW0Z/GBUpKyDsannoXPRjcxNVz4IUExmU/iqxuJ6sc9Tj9xq">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -138,11 +138,19 @@
 <section class="section" aria-labelledby="projects">
   <div class="section-heading">
     <h2 id="projects" tabindex="-1">Selected work</h2>
-    <p>Start with a demo, then follow the case studies and recorded checks.</p>
+    <p>Try the demos and see the tests behind the results.</p>
   </div>
+  <ul class="proof-strip" aria-label="Project results">
+    <li><a href="#case-ticket-triage"><strong>Agent correction retained</strong><span>Ticket Triage case study</span></a></li>
+    <li><a href="#case-invoice-reconciliation"><strong>5 sample invoices to review</strong><span>Invoice Reconciliation case study</span></a></li>
+    <li><a href="#ci-regression-report"><strong>3 checkout checks missing</strong><span>CI Regression Report</span></a></li>
+  </ul>
   <div class="grid project-grid">
 <article class="card project-card reveal" id="ticket-triage" tabindex="-1" aria-labelledby="ticket-triage-heading">
+<a class="project-image" href="/assets/img/ticket-triage-service-1000.webp" data-project-title="Ticket Triage Service" aria-label="View the full-size Ticket Triage Service screenshot">
 <img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="389" alt="Demo ticket list with status, category, and priority filters" loading="lazy" decoding="async">
+<span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
+</a>
 <div class="card-body">
 <h3 id="ticket-triage-heading">Ticket Triage Service</h3>
 <p>Correct the category and priority on a fictional support ticket. The walkthrough shows how rerunning triage preserves the agent's decision.</p>
@@ -151,7 +159,7 @@
 <a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try it without signing in<span class="sr"> for Ticket Triage Service</span></a>
 <a href="https://dkupratis-debug.github.io/ticket-triage-service/">Sign in to live demo</a>
 <a href="#case-ticket-triage">Case study<span class="sr"> for Ticket Triage Service</span></a>
-<a href="https://github.com/dkupratis-debug/ticket-triage-service#try-it-live">Demo credentials</a>
+<a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Regression test<span class="sr"> for Ticket Triage Service</span></a>
 </p>
 <details class="walkthrough">
 <summary><span class="walkthrough-start">Watch or read the walkthrough</span><span class="walkthrough-stop">Close the walkthrough</span><span class="sr"> for Ticket Triage Service</span></summary>
@@ -172,13 +180,17 @@
 </article>
 
 <article class="card project-card reveal" id="invoice-reconciliation" tabindex="-1" aria-labelledby="invoice-reconciliation-heading">
+<a class="project-image" href="/assets/img/invoice-reconciliation.png" data-project-title="Invoice Reconciliation" aria-label="View the full-size Invoice Reconciliation screenshot">
 <img src="/assets/img/invoice-reconciliation.png" width="1280" height="720" loading="lazy" decoding="async" alt="Fictional invoice reconciliation showing matched entries and five differences in the results table">
+<span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
+</a>
 <div class="card-body">
 <h3 id="invoice-reconciliation-heading">Invoice Reconciliation</h3>
 <p>Compare source and ledger CSVs in the browser. The fictional sample has <strong>2 matches and 5 invoices to review</strong>, including a duplicate and amount or currency differences.</p>
 <p class="project-stack">JavaScript &middot; CSV &middot; Integer-cent arithmetic</p>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/invoice-reconciliation/">Try the demo<span class="sr"> for Invoice Reconciliation</span></a>
+<a href="#case-invoice-reconciliation">Case study<span class="sr"> for Invoice Reconciliation</span></a>
 <a href="https://github.com/dkupratis-debug/invoice-reconciliation">Code and run instructions</a>
 </p>
 </div>
@@ -202,7 +214,10 @@
 </article>
 
 <article class="card project-card reveal" id="status-monitor-project" tabindex="-1" aria-labelledby="status-monitor-project-heading">
+<a class="project-image" href="/assets/img/status-monitor-1000.webp" data-project-title="Status Monitor" aria-label="View the full-size Status Monitor screenshot">
 <img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="379" alt="Public status page showing a healthy service and recent uptime checks" loading="lazy" decoding="async">
+<span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
+</a>
 <div class="card-body">
 <h3 id="status-monitor-project-heading">Status Monitor</h3>
 <p>Compare 24-hour and 7-day uptime, inspect recent checks, and see when a result is overdue. The public dashboard opens without signing in.</p>
@@ -211,6 +226,7 @@
 <a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View status page<span class="sr"> for Status Monitor</span></a>
 <a href="#case-status-monitor">Case study<span class="sr"> for Status Monitor</span></a>
 <a href="#incident-example-heading">Incident example</a>
+<a href="https://github.com/dkupratis-debug/status-monitor/blob/ee6e8d168552a408bbe2edd93e6a2c7c47192f4d/web/src/App.test.tsx#L107-L233">Frontend tests<span class="sr"> for Status Monitor</span></a>
 </p>
 <details class="walkthrough">
 <summary><span class="walkthrough-start">Watch or read the walkthrough</span><span class="walkthrough-stop">Close the walkthrough</span><span class="sr"> for Status Monitor</span></summary>
@@ -258,6 +274,27 @@
 </p>
 </div>
 </article>
+<article class="card case-study reveal" id="case-invoice-reconciliation" tabindex="-1" aria-labelledby="case-invoice-reconciliation-heading">
+<div class="card-body">
+<h3 id="case-invoice-reconciliation-heading">Invoice Reconciliation</h3>
+<dl>
+<dt>Problem</dt>
+<dd>Comparing two invoice exports by hand can miss duplicates and small amount differences.</dd>
+<dt>Design decision</dt>
+<dd>Compare invoices by ID and store amounts as integer cents. The demo runs the comparison in the browser.</dd>
+<dt>Trade-off</dt>
+<dd>Duplicate IDs are flagged for manual review before any amount comparison.</dd>
+<dt>How it was tested</dt>
+<dd>The reconciliation tests cover duplicate rows and a one-cent difference near the allowed amount limit. A browser-interface test checks that edits and clearing remove stale results.</dd>
+</dl>
+<p class="links">
+<a class="demo-link" href="https://dkupratis-debug.github.io/invoice-reconciliation/">Try the Invoice Reconciliation demo</a>
+<a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/afbbb35e857acd5ae41daf9bfdb8cda5fd59909d/reconcile.test.mjs#L7-L49">Reconciliation tests</a>
+<a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/afbbb35e857acd5ae41daf9bfdb8cda5fd59909d/app.test.mjs#L4-L41">Interface test</a>
+</p>
+</div>
+</article>
+
 <article class="card case-study reveal" id="case-status-monitor" tabindex="-1" aria-labelledby="case-status-monitor-heading">
 <div class="card-body">
 <h3 id="case-status-monitor-heading">Status Monitor</h3>
@@ -546,7 +583,16 @@
 </section>
 </main>
 
+<dialog class="project-preview" id="project-preview" aria-labelledby="project-preview-title">
+  <div class="preview-title-row">
+    <h2 id="project-preview-title">Project screenshot</h2>
+    <button class="btn" type="button" id="project-preview-close" autofocus>Close</button>
+  </div>
+  <div id="project-preview-media"></div>
+  <a class="preview-original" id="project-preview-original">Open the original image</a>
+</dialog>
+
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>.</p></footer>
-<script src="/main.js?v=4347c9d02d2b" integrity="sha384-Q0fJ0C0ravNgYQA7bdWLuXwIeJZOyzjy+b8Bgw22wPtnnQgCZ4KS+QMiSSmnKZ6C"></script>
+<script src="/main.js?v=c71a73b75d13" integrity="sha384-xxpzt10TpYauCDfy97ryUhP0LevN3ccH6Bu0Yx3KF/m1XXpXjEKjHuHAentmDTY6"></script>
 </body>
 </html>
