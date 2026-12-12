@@ -2,10 +2,20 @@
 
 Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupratis-debug.github.io/.
 
-- Plain HTML and CSS, plus a small script (`main.js`) for theme, motion, the blueprint switch and a project finder that indexes the page. No build step, no frameworks, no trackers.
+- Plain HTML and CSS with browser JavaScript for the theme, motion, project finder and guided tour. No build step, no frameworks, no trackers.
 - The theme follows the system preference until a visitor chooses light or dark. That choice is stored in `localStorage`.
 - The homepage uses an original, Colorado-inspired model railroad illustration, a center-cab switcher drawing, and an animated steam train. Both SVGs have a still presentation for reduced motion. The Dispatch Board includes the railroad film and its playback controls. The film does not autoplay under `prefers-reduced-motion`.
 - SEO: title, meta description, canonical URL, Open Graph and Twitter tags, social preview image, JSON-LD `Person`, `robots.txt`, `sitemap.xml`, `404.html`, favicon, and web manifest.
+
+## Homepage tour
+
+Select a stop on the railway or choose **Play tour**. The left and right arrow keys move between stops when a stop has focus. Press Escape to pause. **Copy link** shares the current example and step, omitting query parameters.
+
+- [Ticket triage](https://dkupratis-debug.github.io/#tour-triage/1) illustrates an agent correction with a fictional invoice question. The walkthrough is local and creates no tickets.
+- [Outage replay](https://dkupratis-debug.github.io/#tour-outage/2) shows why an incident can start five minutes before detection. It reuses the simulated checks from Signal Replay.
+- [Test coverage](https://dkupratis-debug.github.io/#tour-coverage/1) compares the recorded test IDs from CI Coverage Diff to identify three missing checkout checks.
+
+The scenery has its own pause button and respects reduced motion. Press `/` or `Ctrl/Cmd + K` to search by keyword and category, then use the arrow keys to navigate the results.
 
 ## Dispatch Board
 
@@ -20,7 +30,7 @@ Each lab has sample data and runs entirely in the browser without a backend. To 
 
 ## Edit
 
-Edit `index.html`, `style.css`, or `main.js` in a pull request. Pages redeploys after the changes land on `main`.
+Edit `index.html`, `style.css`, `main.js`, or `tour.mjs` in a pull request. Pages redeploys after the changes land on `main`.
 
 Run `python .github/scripts/check_content_policy.py` from the repository root. It checks the Content Security Policy and `no-referrer` on the home, 404, and lab pages. If you edit a homepage inline script or style block, use the printed source list to update just that directive and run the check again.
 

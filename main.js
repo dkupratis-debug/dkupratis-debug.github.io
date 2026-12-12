@@ -170,8 +170,80 @@
     viewButton.addEventListener("click", function () {
       scene.hidden = !scene.hidden;
       plan.hidden = !scene.hidden;
+      viewButton.setAttribute("aria-pressed", String(scene.hidden));
       viewButton.querySelector("span").textContent = plan.hidden ? "View blueprint" : "View landscape";
     });
+  }
+
+  // Draw only when the yard is visible. The still photograph is the fallback.
+  function addWeather(canvas, pause) {
+    var context = canvas.getContext("2d");
+    if (!context || !window.IntersectionObserver || (navigator.connection && navigator.connection.saveData)) {
+      scene.classList.add("scenery-paused");
+      return;
+    }
+    var visible = false;
+    var disabled = false;
+    var last = 0;
+    var frame = 0;
+    var snow = Array.from({ length: 90 }, function () {
+      return { x: Math.random(), y: Math.random(), z: .25 + Math.random() * .75, drift: Math.random() * 6 };
+    });
+    canvas.width = 1320;
+    canvas.height = 777;
+
+    function paint(time) {
+      frame = requestAnimationFrame(paint);
+      if (time - last < 33) return;
+      var dt = Math.min(60, time - last) / 1000;
+      last = time;
+      context.clearRect(0, 0, 1320, 777);
+      context.fillStyle = "#fcfdff";
+      snow.forEach(function (flake) {
+        flake.drift += dt * .9;
+        flake.x -= (.022 + Math.sin(flake.drift) * .016) * flake.z * dt;
+        flake.y += .096 * flake.z * dt;
+        if (flake.y > 1) flake.y -= 1;
+        if (flake.x < 0) flake.x += 1;
+        context.globalAlpha = flake.z * .74;
+        context.beginPath();
+        context.arc(flake.x * 1320, flake.y * 777, .4 + 1.6 * flake.z, 0, Math.PI * 2);
+        context.fill();
+      });
+    }
+    function sync() {
+      var idle = disabled || reduce.matches || document.hidden || !visible || scene.hidden;
+      scene.classList.toggle("scenery-paused", idle);
+      canvas.hidden = reduce.matches;
+      pause.hidden = reduce.matches || scene.hidden;
+      if (idle) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else if (!frame) frame = requestAnimationFrame(paint);
+    }
+    pause.addEventListener("click", function () {
+      disabled = !disabled;
+      pause.title = disabled ? "Resume scenery" : "Pause scenery";
+      pause.setAttribute("aria-label", pause.title);
+      pause.querySelector("path").setAttribute("d", disabled ? "M4 2 14 8 4 14Z" : "M4 2h3v12H4zm5 0h3v12H9z");
+      sync();
+    });
+    var watch = new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      sync();
+    });
+    watch.observe(scene);
+    viewButton.addEventListener("click", sync);
+    if (reduce.addEventListener) reduce.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+  }
+
+  if (document.getElementById("tour-nav")) {
+    import("./tour.mjs").then(function (module) { module.mountTour(); }).catch(function () {
+      // Existing demo links and the project index work without the optional tour.
+    });
+    addWeather(document.getElementById("snow"), document.getElementById("yard-motion"));
   }
 
   // Build the index from the visible work so a new project never needs a second listing.
@@ -179,24 +251,31 @@
   if (finder && typeof finder.showModal === "function") {
     var openFinder = document.getElementById("open-finder");
     var query = document.getElementById("project-query");
+    var category = document.getElementById("project-group");
+    var clear = document.getElementById("finder-clear");
     var results = document.getElementById("matches");
     var count = document.getElementById("match-count");
     var index = Array.from(document.querySelectorAll(
       ".lab-route, .project-card[id], .studio-security-item[id], .studio-archive-item[id]"
     )).map(function (item) {
       var lab = item.matches(".lab-route");
-      var group = lab ? "Interactive lab" : item.closest("section[aria-labelledby]").querySelector("h2").textContent;
+      var group = lab ? "Interactive labs" : item.closest("section[aria-labelledby]").querySelector("h2").textContent.trim();
       return {
-        name: item.querySelector("h3").textContent,
+        name: item.querySelector("h3").textContent.trim(),
         group: group,
         keywords: (group + " " + item.textContent).replace(/\s+/g, " ").toLowerCase(),
         url: lab ? item.getAttribute("href") : "#" + item.id
       };
     });
+    new Set(index.map(function (item) { return item.group; })).forEach(function (group) {
+      category.add(new Option(group, group));
+    });
+
     function search() {
       var terms = query.value.trim().toLowerCase().split(/\s+/);
       var filtered = index.filter(function (item) {
-        return terms.every(function (term) { return item.keywords.includes(term); });
+        return (!category.value || item.group === category.value) &&
+          terms.every(function (term) { return item.keywords.includes(term); });
       });
       results.replaceChildren();
       filtered.forEach(function (item) {
@@ -206,36 +285,74 @@
         link.href = item.url;
         label.textContent = item.group;
         link.append(item.name, label);
-        link.addEventListener("click", function (event) {
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          finder.close();
-        });
         li.append(link);
         results.append(li);
       });
       results.scrollTop = 0;
-      count.textContent = filtered.length ? filtered.length + (filtered.length === 1 ? " match" : " matches") : "No matches. Try another keyword.";
+      clear.hidden = !query.value && !category.value;
+      count.textContent = filtered.length ? filtered.length + (filtered.length === 1 ? " match" : " matches") : "No matches. Try clearing the filters.";
     }
-    openFinder.hidden = false;
-    openFinder.addEventListener("click", function () {
+
+    function resetSearch() {
       query.value = "";
+      category.value = "";
       search();
+    }
+
+    function showFinder() {
+      resetSearch();
       finder.showModal();
-    });
+    }
+
+    openFinder.hidden = false;
+    openFinder.title = "Find a project (Ctrl or ⌘ + K, or /)";
+    openFinder.setAttribute("aria-keyshortcuts", "Control+k Meta+k /");
+    openFinder.addEventListener("click", showFinder);
     document.getElementById("close-finder").addEventListener("click", function () { finder.close(); });
     query.addEventListener("input", search);
-    query.addEventListener("keydown", function (event) {
-      if (event.isComposing || !results.firstElementChild) return;
-      var firstLink = results.querySelector("a");
-      if (event.key === "ArrowDown") {
+    category.addEventListener("change", search);
+    clear.addEventListener("click", function () {
+      resetSearch();
+      query.focus();
+    });
+    results.addEventListener("click", function (event) {
+      if (event.target.closest("a") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) finder.close();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey) return;
+      var shortcut = event.key.toLowerCase() === "k" && event.ctrlKey !== event.metaKey;
+      var slash = event.key === "/" && !event.ctrlKey && !event.metaKey;
+      if ((!shortcut && !slash) || document.querySelector("dialog[open]")) return;
+      var target = event.target;
+      if (target.isContentEditable || target.closest?.("input, textarea, select, [role='textbox'], [role='searchbox']")) return;
+      event.preventDefault();
+      showFinder();
+    });
+    finder.addEventListener("keydown", function (event) {
+      if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      // The native select handles its own arrow keys and dismissal.
+      if (event.target === category) return;
+      if (event.key === "Escape") {
         event.preventDefault();
-        firstLink.focus();
-      } else if (event.key === "Enter") {
-        event.preventDefault();
-        firstLink.click();
+        finder.close();
+        return;
       }
+      var links = Array.from(results.querySelectorAll("a"));
+      if (!links.length) return;
+      if (event.target === query && event.key === "Enter") {
+        event.preventDefault();
+        links[0].click();
+        return;
+      }
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      var current = links.indexOf(event.target);
+      if (current === -1 && event.target !== query) return;
+      event.preventDefault();
+      var next = event.key === "ArrowDown" ? current + 1 : (current === -1 ? links.length : current) - 1;
+      (links[next] || query).focus();
     });
   }
+
 
   var projectPreview = document.getElementById("project-preview");
   if (projectPreview && typeof projectPreview.showModal === "function") {
