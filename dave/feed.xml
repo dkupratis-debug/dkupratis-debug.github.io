@@ -6,7 +6,21 @@
     <description>New demos and engineering notes from Dave Kupratis on software testing, monitoring and support tools.</description>
     <language>en-US</language>
     <atom:link href="https://dkupratis-debug.github.io/dave/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 14 Dec 2026 01:50:13 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 02:05:26 GMT</lastBuildDate>
+    <item>
+      <title>Which certificate renewals need an owner?</title>
+      <link>https://dkupratis-debug.github.io/#certificate-renewal-planner</link>
+      <guid isPermaLink="false">https://github.com/dkupratis-debug/certificate-renewal-planner/pull/1</guid>
+      <pubDate>Mon, 14 Dec 2026 02:05:26 GMT</pubDate>
+      <description>Explore a five-record renewal plan. A missing owner overlaps a due renewal. The offline Python tool shows both issues without reading certificates or keys.</description>
+    </item>
+    <item>
+      <title>Enrollment alone leaves a gap in MFA reporting</title>
+      <link>https://dkupratis-debug.github.io/#mfa-coverage-review</link>
+      <guid isPermaLink="false">https://github.com/dkupratis-debug/mfa-coverage-review/pull/1</guid>
+      <pubDate>Mon, 14 Dec 2026 02:01:57 GMT</pubDate>
+      <description>Follow six fictional accounts through an offline review of enrollment, enforcement, missing evidence and expiring exceptions.</description>
+    </item>
     <item>
       <title>When one successful check looks like 100% uptime</title>
       <link>https://dkupratis-debug.github.io/status-monitor/#example</link>

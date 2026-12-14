@@ -6,6 +6,18 @@ const feed = readFileSync(new URL("../dave/feed.xml", import.meta.url), "utf8");
 const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(match => match[1]);
 const channel = feed.split("<item>")[0];
 
+test("the offline demonstrations link to public repos and omit account and asset aliases", () => {
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  for (const [project, file] of [["certificate-renewal-planner", "renewal-plan"], ["mfa-coverage-review", "mfa-review"]]) {
+    assert.ok(feed.includes("https://dkupratis-debug.github.io/#" + project));
+    assert.ok(home.includes('id="' + project + '"'));
+    assert.ok(home.includes('href="https://github.com/dkupratis-debug/' + project + '"'));
+    const data = readFileSync(new URL("../assets/examples/" + file + ".json", import.meta.url), "utf8");
+    assert.doesNotMatch(data, /[AC]-\d{4}|@|https?:/i);
+    assert.ok(JSON.parse(data).counts);
+  }
+});
+
 test("profile, feed reader links and OPML use one canonical feed", () => {
   const html = readFileSync(new URL("../dave/index.html", import.meta.url), "utf8");
   const opml = readFileSync(new URL("../dave/david-kupratis.opml", import.meta.url), "utf8");
