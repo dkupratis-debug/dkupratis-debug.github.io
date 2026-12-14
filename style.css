@@ -2495,3 +2495,64 @@ section.studio-about > figure.mountain {
 @media (max-width: 43rem) {
   .lab-route.recovery { display: flex; align-items: stretch; }
 }
+
+/* Short investigations share the saved runs and fictional lab fixtures. */
+.case-options {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .25rem; margin-top: .9rem; padding: .25rem;
+  border: 1px solid #3e5671; border-radius: .74rem; background: #081526;
+}
+.case-options button, #case-next {
+  border: 0; color: #dceafa; font: 650 .89rem/1.25 var(--font);
+  background: transparent; cursor: pointer; min-height: 2.75rem;
+  padding: .35rem .12rem; border-radius: .48rem;
+}
+.case-options button:hover { background: #273e56; }
+.case-options button[aria-pressed="true"] { color: #fff7de; background: #304760; box-shadow: inset 0 -2px #ffc481; }
+.case-options button.inspected::before { content: "✓ "; color: var(--mint); }
+.run-card :is(a,button):focus-visible { outline: 3px solid #ffce8d; outline-offset: 2px; }
+.run-card .run-caption { font-size: .69rem; padding: .95rem 0 0; border: 0; letter-spacing: .065em; }
+.run-card h2 { margin-block: .55rem .95rem; }
+.run-card .run-note { min-height: 3em; font-size: .92rem; }
+.run-actions { gap: .4rem 1rem; }
+#case-next { color: var(--mint); }
+#case-next:hover { text-decoration: underline; text-underline-offset: .3em; }
+#case-finish { margin: .8rem 0 0; padding-top: .75rem; border-top: 1px solid #49627c; font-size: .9rem; color: #dae7f8; }
+#case-finish a { color: var(--mint); text-underline-offset: .24em; }
+.outage-preview { grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(.15rem,.5vw,.5rem); }
+.outage-preview > div {
+  grid-template-columns: 1fr; gap: .19rem; text-align: center;
+  background: #162f41; color: #8defd3; border-radius: .43rem;
+  border: 1px solid #345f61; padding: .4rem 0; min-width: 0;
+}
+.outage-preview .fail { color: #ffc881; border-color: #966440; background: #3b2931; }
+.outage-preview .marked { color: #291e20; background: #ffce8d; }
+.outage-preview b { font: 700 1.18rem/1 system-ui,sans-serif; }
+.outage-preview time { font-size: clamp(.74rem,.97vw,.93rem); }
+.outage-preview small { text-transform: uppercase; font-size: .68rem; }
+.access-preview { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
+.access-preview > div {
+  grid-template-columns: 1fr; background: #162d42; color: var(--mint); border: 1px solid #385669;
+  border-radius: .55rem; padding: .5rem .7rem; overflow-wrap: anywhere;
+}
+.access-preview > div:first-child {
+  grid-column: 1/-1; display: flex; justify-content: space-between; flex-wrap: wrap;
+  background: none; border: 0; padding: .1rem 0 .2rem;
+}
+.access-preview > div:first-child b { color: #c1d3e5; font-weight: 500; }
+.access-preview small { font-size: .8rem; color: #d4e1f4; }
+.access-preview > div:last-child { color: #d6e1f2; }
+.aligned .access-preview > div:last-child { background: #3b2931; border-color: #ab7250; color: #ffcd8e; }
+@media(max-width: 67rem) {
+  .run-card .run-caption { font-size: .64rem; }
+  .case-options button, #case-next { font-size: .8rem; }
+  .run-card .run-note { font-size: .86rem; }
+  .run-actions { gap: .3rem .75rem; }
+}
+@media(max-width: 27rem) {
+  .run-card .run-caption { font-size: .6rem; letter-spacing: .03em; }
+  .case-options button { font-size: .76rem; }
+  .outage-preview time { font-size: .67rem; }
+  .outage-preview small { font-size: .61rem; }
+  .access-preview small,.access-preview b { font-size: .71rem; }
+}

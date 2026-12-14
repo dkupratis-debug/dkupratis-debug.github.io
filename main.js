@@ -240,7 +240,7 @@
   }
 
   if (document.getElementById("tour-nav")) {
-    import("./tour.mjs?v=108962181444").then(function (module) { module.mountTour(); }).catch(function () {
+    import("./tour.mjs?v=65be8e7af987").then(function (module) { module.mountTour(); }).catch(function () {
       // Existing demo links and the project index work without the optional tour.
     });
     addWeather(document.getElementById("snow"), document.getElementById("yard-motion"));
