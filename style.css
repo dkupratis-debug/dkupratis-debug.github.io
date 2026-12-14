@@ -2600,3 +2600,41 @@ section.studio-about > figure.mountain {
   .hero-copy .stack-shortcut { gap: .29rem; font-size: .8rem; }
   .stack-shortcut img { width: 28px; height: 28px; padding: 4px; }
 }
+
+/* Each link opens only the selected example or its result. */
+.run-card { container-type: inline-size; }
+.run-actions { gap: .35rem .95rem; }
+.run-actions a, #copy-case { display: inline-flex; align-items: center; gap: .19rem; min-height: 2.75rem; }
+#copy-case {
+  margin-inline-start: auto; padding-inline: .12rem;
+  color: #f5d59f; font: 620 .84rem/1.35 var(--font); border: 0;
+  cursor: pointer; background: transparent;
+}
+#copy-case::before {
+  content: ""; display: inline-block; width: .56rem; height: .67rem;
+  border: 1.5px solid currentColor; border-radius: .11rem; margin-right: .24rem;
+  box-shadow: -3px 3px #11233a, -4px 4px currentColor;
+}
+#copy-case:hover { text-decoration: underline; text-underline-offset: .23em; }
+#case-url {
+  margin-top: .6rem; width: 100%; padding: .65rem;
+  color: #ecf8ff; background: #07172a; font: .9rem/1.5 ui-monospace, monospace;
+  border: 1px solid #a3bcd9; border-radius: .4rem;
+}
+@container (max-width: 30rem) {
+  .run-actions { gap: 0 .76rem; }
+  .run-actions a, #copy-case, #case-next { font-size: .79rem; }
+  .run-actions .btn { padding-inline: .78rem; }
+  #case-next { margin-inline-start: auto; }
+}
+@container (max-width: 24.9rem) {
+  .run-actions { display: grid; grid-template-columns: auto auto 1fr; gap: .35rem .75rem; }
+  .run-actions .btn { grid-column: 1 / -1; }
+  #copy-case { justify-self: end; }
+  #case-next { grid-column: 1 / -1; width: 100%; border: 1px solid #406479; }
+}
+@container (max-width: 17.5rem) {
+  .run-actions { column-gap: .5rem; }
+  .run-actions a, #copy-case { font-size: .74rem; }
+  #copy-case::before { display: none; }
+}
