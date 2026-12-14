@@ -51,7 +51,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=e4431f36ccbb" integrity="sha384-5EMfNsy7PVuhgCew401pfnmbib96NW0LhNYu5GLYqsrHw7xLF3x/zxBie9ds5+pt">
+<link rel="stylesheet" href="/style.css?v=731af557a234" integrity="sha384-cxr1V6I0GyO3aAbC4MsGoaOxzJzqppTKQDJrGWOZCnQIjNQ87Yq1x+0k9hUMX+cZ">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,6 +128,7 @@
         </a>
         <a class="btn" href="https://github.com/dkupratis-debug" aria-describedby="github-hint">Follow on GitHub <span aria-hidden="true">↗</span></a>
       </div>
+      <a class="stack-shortcut" href="#skills" aria-label="Developer stack including Python, TypeScript, JavaScript and SQL"><img src="/assets/stack/python.svg" alt="" width="32" height="32"> <img src="/assets/stack/typescript.svg" alt="" width="32" height="32"> <img src="/assets/stack/javascript.svg" alt="" width="32" height="32"> <img src="/assets/stack/sql.svg" alt="" width="32" height="32"><span>Developer stack ↓</span></a>
       <p id="github-hint">Select <strong>Follow</strong> under my photo for new demos, or <a href="/dave/">get project notes by RSS</a>.</p>
     </div>
     <section class="run-card" aria-labelledby="run-question" id="run-card">
@@ -937,42 +938,49 @@
     </figure>
 </section>
 
-<section class="section studio-skills" aria-labelledby="skills">
-  <div class="section-heading studio-heading"><h2 id="skills" tabindex="-1">Skills</h2></div>
-  <div class="studio-skill-grid">
-    <div class="studio-skill reveal">
-      <h3>Languages &amp; front end</h3>
-      <ul class="tags">
-        <li>Python</li>
-        <li>TypeScript</li>
-        <li>React</li>
+<section class="section developer-stack" aria-labelledby="skills">
+  <div class="section-heading studio-heading"><h2 id="skills" tabindex="-1">Developer stack</h2></div>
+  <p class="section-intro">Select a technology to open the code where I used it.</p>
+  <div class="stack-directory">
+    <div class="stack-row">
+      <h3>Languages</h3>
+      <ul>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36"><img src="/assets/stack/python.svg" alt="" width="32" height="32"><span>Python<small>Ticket Triage API</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/api.ts#L1-L20"><img src="/assets/stack/typescript.svg" alt="" width="32" height="32"><span>TypeScript<small>Typed API client</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/main/reconcile.mjs#L66"><img src="/assets/stack/javascript.svg" alt="" width="32" height="32"><span>JavaScript<small>Invoice matching</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/tools/dashboard/collector.py#L222-L284"><img src="/assets/stack/sql.svg" alt="" width="32" height="32"><span>SQL<small>Dashboard queries</small></span></a></li>
       </ul>
     </div>
-    <div class="studio-skill reveal">
-      <h3>Backend</h3>
-      <ul class="tags">
-        <li>FastAPI</li>
-        <li>Flask</li>
-        <li>PostgreSQL</li>
-        <li>SQLAlchemy</li>
+    <div class="stack-row">
+      <h3>Web UI</h3>
+      <ul>
+        <li><a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/index.html"><img src="/assets/stack/html5.svg" alt="" width="32" height="32"><span>HTML<small>Portfolio markup</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/style.css"><img src="/assets/stack/css3.svg" alt="" width="32" height="32"><span>CSS<small>Responsive layouts</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/App.tsx#L1-L35"><img src="/assets/stack/react.svg" alt="" width="32" height="32"><span>React<small>Triage interface</small></span></a></li>
       </ul>
     </div>
-    <div class="studio-skill reveal">
-      <h3>Testing &amp; QA</h3>
-      <ul class="tags">
-        <li>pytest</li>
-        <li>Playwright</li>
+    <div class="stack-row">
+      <h3>APIs and data</h3>
+      <ul>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36"><img src="/assets/stack/fastapi.svg" alt="" width="32" height="32"><span>FastAPI<small>Ticket routes</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/app/__init__.py#L8-L91"><img src="/assets/stack/flask.svg" alt="" width="32" height="32"><span>Flask<small>Application setup</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/postgresql.svg" alt="" width="32" height="32"><span>PostgreSQL<small>Test database</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/db.py#L5-L19"><img src="/assets/stack/sqlalchemy.svg" alt="" width="32" height="32"><span>SQLAlchemy<small>Database sessions</small></span></a></li>
       </ul>
     </div>
-    <div class="studio-skill reveal">
-      <h3>DevOps</h3>
-      <ul class="tags">
-        <li>Docker</li>
-        <li>GitHub Actions</li>
-        <li>Linux</li>
+    <div class="stack-row">
+      <h3>Testing and delivery</h3>
+      <ul>
+        <li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/main/tests/test_checkout.py#L5-L40"><img src="/assets/stack/pytest.svg" alt="" width="32" height="32"><span>pytest<small>Checkout tests</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/main/tests/test_checkout.py#L5-L40"><img src="/assets/stack/playwright.svg" alt="" width="32" height="32"><span>Playwright<small>Browser automation</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/githubactions.svg" alt="" width="32" height="32"><span>GitHub Actions<small>CI workflow</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/Dockerfile"><img src="/assets/stack/docker.svg" alt="" width="32" height="32"><span>Docker<small>API container</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/linux.svg" alt="" width="32" height="32"><span>Linux<small>Ubuntu CI runner</small></span></a></li>
       </ul>
     </div>
-    <div class="studio-skill reveal">
+  </div>
+  <p class="stack-credit"><a href="/assets/stack/NOTICE.txt">Icon credits</a></p>
+  <div class="support-skills">
       <h3>Support &amp; IT</h3>
       <ul class="tags">
         <li>NetSuite / ERP</li>
@@ -982,7 +990,6 @@
         <li>Google Workspace</li>
         <li>Security hardening</li>
       </ul>
-    </div>
   </div>
 </section>
 
