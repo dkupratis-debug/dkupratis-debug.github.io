@@ -57,3 +57,45 @@ test('report includes source, scope, and every ID grouped by state', () => {
   assert.match(report, /Baseline: 2   Candidate: 2/);
   assert.match(report, /MISSING \(1\)\n  a\n\nADDED \(1\)\n  c\n\nSHARED \(1\)\n  b\n$/);
 });
+
+test('an unfinished or invalid comparison cannot export the previous test IDs', async t => {
+  const controls = new Map();
+  const element = () => ({
+    append() {}, replaceChildren() {}, setAttribute() {}, focus() {}, remove() {}, click() {},
+    addEventListener(type, handler) { this[type] = handler; },
+  });
+  function get(id) {
+    if (!controls.has(id)) controls.set(id, element());
+    return controls.get(id);
+  }
+  globalThis.document = { getElementById: get, createElement: element, createDocumentFragment: element, body: element() };
+  t.after(() => { delete globalThis.document; });
+  const download = t.mock.method(URL, 'createObjectURL', () => 'blob:test');
+  t.mock.method(globalThis, 'setTimeout', () => {});
+  await import('../labs/ci-coverage/coverage.mjs');
+
+  get('edit').click();
+  assert.equal(get('download').disabled, true);
+  get('baseline').value = 'fictional-a';
+  get('candidate').value = '';
+  get('compare').click();
+  assert.match(get('error').textContent, /candidate/);
+  assert.equal(get('download').disabled, true);
+  get('candidate').value = 'fictional-b';
+  get('compare').click();
+  assert.equal(get('download').disabled, false);
+  assert.equal(get('verdict').textContent, '1 check missing');
+  assert.equal(get('baseline').value, '');
+  assert.equal(get('candidate').value, '');
+  get('edit').click();
+  assert.equal(get('candidate').value, 'fictional-b');
+  get('candidate').value = 'abandoned-edit';
+  get('edit').click();
+  assert.equal(get('candidate').value, '');
+  get('download').click();
+  const report = await download.mock.calls[0].arguments[0].text();
+  assert.match(report, /fictional-b/);
+  assert.doesNotMatch(report, /abandoned-edit|chromium/);
+  get('edit').click();
+  assert.equal(get('candidate').value, 'fictional-b');
+});

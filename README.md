@@ -9,7 +9,7 @@ Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupr
 
 ## Follow and share
 
-The [short profile page](https://dkupratis-debug.github.io/dave/) links to GitHub, LinkedIn and Feedly. Readers can copy the [RSS address](dave/feed.xml) or import the [OPML file](dave/david-kupratis.opml). Following happens in the visitor’s chosen app. This site stores no subscriber list.
+The [short profile page](https://dkupratis-debug.github.io/dave/) links to GitHub, LinkedIn and Feedly. Readers can copy the [RSS address](dave/feed.xml) or import the [OPML file](dave/david-kupratis.opml). Each lab links to GitHub and the project notes, and advertises the same RSS feed to readers. Following happens in the visitor’s chosen app. This site stores no subscriber list.
 
 To publish an update, prepend an item to `dave/feed.xml` with a portfolio link, a stable GUID from the merged pull request, the UTC publication date and a plain text description. Update `lastBuildDate` and run the tests below. The homepage links directly to GitHub. The profile page shows all valid project notes, newest first, and only accepts links to this portfolio over HTTPS. The fallback demo links also work with JavaScript off.
 
@@ -38,7 +38,7 @@ Each lab has sample data and runs entirely in the browser without a backend. To 
 
 Edit `index.html`, `style.css`, `main.js`, or `tour.mjs` in a pull request. Pages redeploys after the changes land on `main`.
 
-Run `python .github/scripts/check_content_policy.py` from the repository root. It checks the Content Security Policy and `no-referrer` on the home, 404, and lab pages. If you edit a homepage inline script or style block, use the printed source list to update just that directive and run the check again.
+Run `python .github/scripts/check_content_policy.py` from the repository root. It checks every HTML page for the Content Security Policy and `no-referrer`, including the follow page. It also checks local resources, responsive images and the versioned tour import. Run `python -B -m unittest discover -s .github/scripts` to exercise the policy with deliberately invalid examples. If you edit a homepage inline script or style block, use the printed source list to update just that directive and run the check again.
 
 After editing `main.js` or `style.css`, run the same check. It prints the expected versioned URL and SHA-384 integrity value for the changed file. Update its tag in both `index.html` and `404.html`. The browser uses the version to fetch the current file and verifies its bytes before using it.
 

@@ -62,7 +62,8 @@ h2 { font-size: clamp(1.8rem,4vw,2.35rem); margin-top: .36rem; }
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(255px,31%); align-items: start; gap: clamp(1.5rem,5vw,4rem); }
 article { position: relative; padding: 1.15rem 1.5rem 1.3rem 0; border-top: 1px solid var(--line); }
 article a { color: var(--ink); }
-article a::after { content: "↗"; position: absolute; right: 0; color: var(--accent); }
+article .source-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); font-size: .85rem; font-weight: 650; }
+article h3 a::after { content: "↗"; position: absolute; right: 0; color: var(--accent); }
 h3 { font-size: 1.27rem; letter-spacing: -.032em; line-height: 1.24; }
 article h3 { margin: .3rem 0 .42rem; }
 article p, aside p, details { font-size: .93rem; color: var(--muted); }

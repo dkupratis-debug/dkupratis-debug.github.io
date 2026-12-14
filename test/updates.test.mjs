@@ -18,7 +18,7 @@ test("the homepage links directly to Follow and offers RSS separately", () => {
 test("all valid notes appear, and the reader rejects off-site or credentialed links", async () => {
   const script = readFileSync(new URL("../dave/follow.js", import.meta.url), "utf8");
   const element = () => ({
-    children: [], addEventListener() {},
+    children: [], addEventListener() {}, setAttribute(name, value) { this[name] = value; },
     get childElementCount() { return this.children.length; },
     append(...children) { this.children.push(...children); },
     replaceChildren(fragment) { this.children = fragment.children; },
@@ -57,6 +57,15 @@ test("all valid notes appear, and the reader rejects off-site or credentialed li
   await runInNewContext(script, context);
   assert.deepEqual(stories.children.map(post => post.children[1].children[0].href),
     items.map(item => field(item, "link")));
+  assert.deepEqual(stories.children.map(post => post.children[3].href),
+    items.map(item => field(item, "guid")));
+  for (const bad of ["https://github.com/other/project/pull/1",
+    "https://github.com/dkupratis-debug/../pull/1",
+    "https://github.com/dkupratis-debug/demo/pull/1?next=elsewhere",
+    "https://github.com@invalid.example/dkupratis-debug/demo/pull/1",
+    "javascript:void(0)", undefined]) {
+    assert.equal(context.sourceLink(bad), null);
+  }
 });
 
 test("the offline demonstrations link to public repos and omit account and asset aliases", () => {
@@ -125,4 +134,24 @@ test("updates have stable public identifiers and newest-first dates", () => {
     assert.ok(Date.parse(date) <= previous);
     previous = Date.parse(date);
   }
+});
+
+test("all four labs offer a direct GitHub profile and discoverable project notes", () => {
+  for (const name of ["ci-coverage", "incident-timeline", "release-readiness", "signal-replay"]) {
+    const page = readFileSync(new URL("../labs/" + name + "/index.html", import.meta.url), "utf8");
+    const nav = page.match(/<nav class="lab-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav?.includes('href="https://github.com/dkupratis-debug"'), name);
+    assert.ok(nav.includes("Follow Dave on GitHub") && nav.includes('href="/dave/"'), name);
+    assert.ok(page.split("</head>")[0].includes('type="application/rss+xml" title="David Kupratis project notes" href="/dave/feed.xml"'), name);
+  }
+});
+
+test("project notes include static fallback links even when scripts are unavailable", () => {
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../dave/index.html", import.meta.url), "utf8");
+  const fallback = html.split('id="stories">')[1].split("</div>")[0];
+  const targets = [...fallback.matchAll(/href="\/#([^"]+)"/g)].map(m => m[1]);
+  assert.equal(targets.length, 4);
+  for (const id of targets) assert.ok(home.includes('id="' + id + '"'), id);
+  assert.ok(fallback.includes('href="/labs/ci-coverage/"'));
 });

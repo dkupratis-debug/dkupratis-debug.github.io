@@ -6,7 +6,14 @@
     <description>Demos and engineering notes from Dave Kupratis on test automation, incident response and defensive security.</description>
     <language>en-US</language>
     <atom:link href="https://dkupratis-debug.github.io/dave/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 14 Dec 2026 02:05:26 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 03:10:37 GMT</lastBuildDate>
+    <item>
+      <title>What can a green build hide?</title>
+      <link>https://dkupratis-debug.github.io/</link>
+      <guid isPermaLink="false">https://github.com/dkupratis-debug/dkupratis-debug.github.io/pull/28</guid>
+      <pubDate>Mon, 14 Dec 2026 03:10:37 GMT</pubDate>
+      <description>Try the new comparison on my homepage. Both runs passed, but checkout disappeared from one. Compare the test IDs, then open the lab to see what changes when checkout runs again.</description>
+    </item>
     <item>
       <title>Which certificate renewals need an owner?</title>
       <link>https://dkupratis-debug.github.io/#certificate-renewal-planner</link>

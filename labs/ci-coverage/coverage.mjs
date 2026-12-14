@@ -53,12 +53,15 @@ function setEditing(editing) {
   byId('error').textContent = '';
   byId('editor').hidden = !editing;
   byId('comparison').hidden = editing;
+  byId('download').disabled = editing;
   byId('edit').setAttribute('aria-expanded', String(editing));
   byId('edit').textContent = editing ? 'Cancel editing' : 'Compare your own lists';
   if (editing) {
     byId('baseline').value = current.baseline;
     byId('candidate').value = current.candidate;
     byId('baseline').focus();
+  } else {
+    byId('baseline').value = byId('candidate').value = '';
   }
 }
 
@@ -94,7 +97,6 @@ byId('simulate').addEventListener('click', () => {
 byId('edit').addEventListener('click', () => setEditing(byId('editor').hidden));
 byId('reset').addEventListener('click', () => {
   show('sample', sample);
-  byId('baseline').value = byId('candidate').value = '';
   byId('notice').textContent = 'Recorded runs restored.';
 });
 byId('compare').addEventListener('click', () => {

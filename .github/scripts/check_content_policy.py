@@ -3,6 +3,8 @@
 import argparse
 import base64
 import hashlib
+import os
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -10,6 +12,8 @@ from urllib.parse import unquote, urlsplit
 
 SITE_ROOT = Path(__file__).resolve().parents[2]
 FOLLOW_PAGE = "dave/index.html"
+SITE_URL = "https://dkupratis-debug.github.io/"
+RSS_FEED = "/dave/feed.xml"
 PAGES = ("index.html", "404.html", FOLLOW_PAGE)
 LAB_PAGES = (
     "labs/ci-coverage/index.html",
@@ -33,9 +37,35 @@ LAB_DIRECTIVES = {
     for name in ("default-src", "img-src", "base-uri", "form-action")
 } | {"script-src": {"'self'"}, "style-src": {"'self'"}}
 RESOURCE_TAGS = {
-    "audio", "base", "embed", "iframe", "img", "input", "link",
-    "object", "script", "source", "style", "track", "video",
+    "audio", "base", "embed", "iframe", "image", "img", "input", "link",
+    "object", "script", "source", "style", "track", "use", "video",
 }
+
+
+def check_inventory():
+    """Do not silently publish a new page without assigning it a policy."""
+    actual = set()
+    for root, dirs, files in os.walk(SITE_ROOT):
+        if Path(root) == SITE_ROOT and ".git" in dirs:
+            dirs.remove(".git")
+        for name in dirs + files:
+            path = Path(root) / name
+            if path.is_symlink():
+                raise ValueError(f"unexpected symlink: {path.relative_to(SITE_ROOT)}")
+            if path.suffix.lower() in {".html", ".htm", ".xhtml"} and path.is_file():
+                actual.add(path.relative_to(SITE_ROOT).as_posix())
+    expected = set(PAGES + LAB_PAGES)
+    if actual != expected:
+        raise ValueError(f"unlisted pages {sorted(actual - expected)}, missing pages {sorted(expected - actual)}")
+
+
+def srcset_urls(value):
+    # The site uses simple, comma-separated local URLs with width or density descriptors.
+    for part in (value or "").split(","):
+        candidate = re.fullmatch(r"(\S+)(?:\s+(?:[1-9]\d*w|\d+(?:\.\d+)?x))?", part.strip())
+        if not candidate:
+            raise ValueError("invalid or empty srcset candidate")
+        yield candidate[1]
 
 
 class Page(HTMLParser):
@@ -51,6 +81,8 @@ class Page(HTMLParser):
         self.hashes = {name: {"'self'"} for name in INLINE_DIRECTIVES.values()}
         self.assets = {tag: [] for tag in ASSET_FILES}
         self.resource_urls = []
+        self.canonical = []
+        self.feeds = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(reversed(attrs))
@@ -60,25 +92,33 @@ class Page(HTMLParser):
             raise ValueError(f"inline event or style attribute on <{tag}>")
         if tag in RESOURCE_TAGS:
             self.saw_resource = True
-            if self.lab:
-                self.resource_urls.extend(
-                    attributes[name] for name in ("src", "href", "data", "poster")
-                    if name in attributes
-                )
-                for name in ("srcset", "imagesrcset"):
-                    if name in attributes:
-                        self.resource_urls.extend(
-                            item.split()[0] for item in (attributes[name] or "").split(",")
-                            if item.strip()
-                        )
-                if "srcdoc" in attributes:
-                    raise ValueError("inline frame document")
+            if "srcdoc" in attributes:
+                raise ValueError("inline frame document")
+            for name in ("src", "href", "xlink:href", "data", "poster"):
+                if name not in attributes:
+                    continue
+                url = attributes[name]
+                if tag == "use" and (url or "").startswith("#"):
+                    continue  # A drawing referenced inside the same inline SVG.
+                if tag == "link" and name == "href" and self.in_head:
+                    if attributes.get("rel") == "canonical":
+                        self.canonical.append(url)
+                        continue
+                    if attributes.get("rel") == "alternate" and attributes.get("type") == "application/rss+xml":
+                        self.feeds.append(url)
+                        continue
+                self.resource_urls.append(url)
+            for name in ("srcset", "imagesrcset"):
+                if name in attributes:
+                    self.resource_urls.extend(srcset_urls(attributes[name]))
         if tag == "script" and "src" in attributes:
             self.assets[tag].append((attributes["src"], attributes.get("integrity")))
         if tag == "link" and "stylesheet" in (attributes.get("rel") or "").lower().split():
             self.assets[tag].append((attributes.get("href"), attributes.get("integrity")))
 
         http_equiv = (attributes.get("http-equiv") or "").lower()
+        if tag == "meta" and http_equiv.strip() == "refresh":
+            raise ValueError("automatic redirects are not allowed")
         if tag == "meta" and http_equiv == "content-security-policy":
             if self.policy is not None:
                 raise ValueError("multiple Content-Security-Policy meta tags")
@@ -128,34 +168,59 @@ def asset_metadata():
     return metadata
 
 
-def check_lab_assets(path, page):
-    if not all(page.assets.values()):
-        raise ValueError("lab pages must load a script and a stylesheet")
+def check_tour_version():
+    # Hash the LF form used by Git, including on Windows checkouts with CRLF.
+    tour = (SITE_ROOT / "tour.mjs").read_text(encoding="utf-8")
+    version = hashlib.sha384(tour.encode("utf-8")).hexdigest()[:12]
+    expected = f"./tour.mjs?v={version}"
+    main = (SITE_ROOT / "main.js").read_text(encoding="utf-8")
+    imports = re.findall(r"\bimport\s*\(\s*(.*?)\s*\)", main, flags=re.DOTALL)
+    if imports not in ([f'"{expected}"'], [f"'{expected}'"]):
+        raise ValueError(f'expected one dynamic import: import("{expected}")')
 
-    project = path.resolve().parent
-    shared_stylesheet = (SITE_ROOT / "labs/lab.css").resolve()
+
+def local_asset(path, url):
+    if not url or any(c.isspace() or ord(c) < 32 for c in url):
+        raise ValueError("empty asset URL or unexpected whitespace")
+    parts = urlsplit(url)
+    asset_path = unquote(parts.path, errors="strict")
+    if (parts.scheme or parts.netloc or url.startswith("//") or not asset_path
+            or asset_path.startswith("//") or "\\" in asset_path or ":" in asset_path
+            or any(ord(c) < 32 for c in asset_path)):
+        raise ValueError(f"asset must be local: {url}")
+    base = SITE_ROOT if asset_path.startswith("/") else path.parent
+    asset = (base / asset_path.lstrip("/")).resolve()
+    if not asset.is_relative_to(SITE_ROOT):
+        raise ValueError(f"asset is outside the site: {url}")
+    if any(part.startswith(".") for part in asset.relative_to(SITE_ROOT).parts):
+        raise ValueError(f"hidden asset: {url}")
+    if not asset.is_file():
+        raise ValueError(f"asset is missing: {url}")
+    return asset
+
+
+def check_resources(path, page, lab, follow):
+    canonical = {SITE_ROOT / "index.html": SITE_URL, SITE_ROOT / FOLLOW_PAGE: SITE_URL + "dave/"}
+    if page.canonical and (path not in canonical or page.canonical != [canonical[path]]):
+        raise ValueError("unexpected canonical URL")
+    if page.feeds:
+        if page.feeds != ["./feed.xml" if follow else RSS_FEED]:
+            raise ValueError("expected the local project feed")
+        local_asset(path, page.feeds[0])
+    if lab and not all(page.assets.values()):
+        raise ValueError("lab pages must load a script and a stylesheet")
     for url in page.resource_urls:
-        if not url:
-            raise ValueError("empty lab asset URL")
-        if url.strip().startswith("//") or any(character in url for character in "\t\n\r"):
-            raise ValueError(f"lab asset must be local: {url}")
-        parts = urlsplit(url)
-        asset_path = unquote(parts.path)
-        if parts.scheme or parts.netloc or not asset_path or "\\" in asset_path:
-            raise ValueError(f"lab asset must be local: {url}")
-        asset = (
-            SITE_ROOT / asset_path.lstrip("/") if asset_path.startswith("/")
-            else project / asset_path
-        ).resolve()
-        if not (asset.is_relative_to(project) or asset == shared_stylesheet):
+        asset = local_asset(path, url)
+        if follow and url not in {"./follow.js", "./follow.css", "/assets/favicon.svg"}:
+            raise ValueError(f"unexpected resource on follow page: {url}")
+        if lab and not (asset.is_relative_to(path.parent) or asset == SITE_ROOT / "labs/lab.css"):
             raise ValueError(f"lab asset must belong to its project or be the shared stylesheet: {url}")
-        if not asset.is_file():
-            raise ValueError(f"lab asset is missing: {url}")
 
 
 def check(path, assets):
-    lab = path.resolve() in {SITE_ROOT / name for name in LAB_PAGES}
-    follow = path.resolve() == SITE_ROOT / FOLLOW_PAGE
+    path = path.resolve()
+    lab = path in {SITE_ROOT / name for name in LAB_PAGES}
+    follow = path == SITE_ROOT / FOLLOW_PAGE
     page = Page(lab=lab or follow)
     # read_text normalizes CRLF and CR to LF, as the browser does.
     page.feed(path.read_text(encoding="utf-8"))
@@ -184,19 +249,12 @@ def check(path, assets):
     for name, sources in expected.items():
         if directives[name] != sources:
             raise ValueError(f"{name} must contain exactly: {' '.join(sorted(sources))}")
+    check_resources(path, page, lab, follow)
     if follow:
         if page.assets != {"script": [("./follow.js", None)], "link": [("./follow.css", None)]}:
             raise ValueError("expected local follow.js and follow.css")
-        for url in page.resource_urls:
-            if url == "https://dkupratis-debug.github.io/dave/":
-                continue
-            if url not in {"./follow.js", "./follow.css", "./feed.xml", "/assets/favicon.svg"}:
-                raise ValueError(f"unexpected resource on follow page: {url}")
-            if not (SITE_ROOT / url.lstrip("/") if url.startswith("/") else path.parent / url).is_file():
-                raise ValueError(f"missing follow page resource: {url}")
         return
     if lab:
-        check_lab_assets(path, page)
         return
     for tag, (url, integrity) in assets.items():
         if page.assets[tag] != [(url, integrity)]:
@@ -209,9 +267,12 @@ def main():
     parser.add_argument("pages", type=Path, nargs="*", help="HTML pages to check")
     args = parser.parse_args()
     try:
+        if not args.pages:
+            check_inventory()
+        check_tour_version()
         assets = asset_metadata()
-    except OSError as error:
-        print(f"Could not read site assets: {error}")
+    except (OSError, ValueError) as error:
+        print(f"Site check failed: {error}")
         return 1
     failed = False
     for path in args.pages or [SITE_ROOT / name for name in PAGES + LAB_PAGES]:

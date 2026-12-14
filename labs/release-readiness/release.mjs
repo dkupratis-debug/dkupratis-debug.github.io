@@ -119,6 +119,7 @@ document.querySelector('#reset-release').addEventListener('click', () => {
 
 document.querySelector('#load-retest').addEventListener('click', () => {
   if (!guided) return;
+  actionStatus.textContent = '';
   for (const gate of gates) {
     const evidence = invoiceRetestEvidence(gate.check);
     if (evidence) setGateResult(gate, 'pass', evidence);
@@ -127,6 +128,24 @@ document.querySelector('#load-retest').addEventListener('click', () => {
 });
 
 document.querySelector('#download-handoff').addEventListener('click', () => {
+  // A browser may restore form controls without dispatching input or change.
+  // Never attach evidence to a different result without a review.
+  let changed = false;
+  for (const gate of gates) {
+    const status = gate.select.value;
+    if (status !== gate.check.status) {
+      setGateResult(gate, status, gate.notesByResult.get(status) ?? '');
+      changed = true;
+    } else if (gate.note.value !== gate.check.evidence) {
+      setGateResult(gate, status, gate.note.value);
+      changed = true;
+    }
+  }
+  if (changed) {
+    render();
+    actionStatus.textContent = 'The form changed. Review the updated results and evidence, then download again.';
+    return;
+  }
   const markdown = buildHandoff(release);
   const url = URL.createObjectURL(new Blob([markdown], { type: 'text/markdown;charset=utf-8' }));
   const link = document.createElement('a');
