@@ -2556,3 +2556,47 @@ section.studio-about > figure.mountain {
   .outage-preview small { font-size: .61rem; }
   .access-preview small,.access-preview b { font-size: .71rem; }
 }
+
+.hero-copy .stack-shortcut {
+  display: flex; align-items: center; width: fit-content; flex-wrap: wrap;
+  min-height: 44px; gap: .42rem; margin-block: .65rem 0;
+  color: #f7deaa; font: 600 .91rem/1.4 var(--font); text-decoration: none;
+}
+.stack-shortcut span { margin-inline-start: .35rem; }
+.stack-shortcut:hover span { text-decoration: underline; text-underline-offset: .25em; }
+.stack-shortcut img, .stack-row img {
+  display: block; flex: none; object-fit: contain; padding: 5px; background: #fff; border-radius: .55rem;
+}
+.stack-row img { width: 42px; height: 42px; padding: 6px; border: 1px solid var(--line); }
+.stack-row img[src$="/react.svg"] { background: #163348; }
+.stack-directory { display: grid; gap: 1.3rem; margin-top: 1.6rem; }
+.stack-row { display: grid; gap: .75rem; align-items: center; grid-template-columns: 10rem minmax(0,1fr); }
+.stack-row h3, .support-skills h3 { margin: 0; font: 640 1.02rem/1.3 var(--font); }
+.stack-row ul {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: .58rem;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+}
+.stack-row li { min-width: 0; }
+.stack-row a {
+  display: flex; gap: .68rem; align-items: center; min-height: 5.2rem; height: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: .86rem;
+  padding: .72rem; color: var(--ink); text-decoration: none; font: 670 .93rem/1.32 var(--font);
+}
+.stack-row a:hover, .stack-row a:focus-visible { border-color: var(--accent); background: var(--soft); }
+.stack-row span { overflow-wrap: anywhere; }
+.stack-row small { display: block; margin-top: .26rem; color: var(--muted); font: 440 .78rem/1.35 var(--font); }
+.stack-credit { text-align: right; margin-block: .9rem; font-size: .84rem; }
+.support-skills { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+.support-skills .tags { margin-block: .7rem 0; gap: .4rem; }
+@media(max-width: 81rem) {
+  .stack-row { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width: 68rem) {
+  .stack-row ul { grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+}
+@media(max-width: 33rem) {
+  .stack-row ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .stack-row a { flex-direction: column; align-items: start; gap: .5rem; padding: .72rem; font-size: .86rem; }
+  .hero-copy .stack-shortcut { gap: .29rem; font-size: .8rem; }
+  .stack-shortcut img { width: 28px; height: 28px; padding: 4px; }
+}
