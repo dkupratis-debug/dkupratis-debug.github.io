@@ -113,6 +113,29 @@ export function casePreview(key, revealed) {
   };
 }
 
+const evidence = {
+  tests: "ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md",
+  outage: "dkupratis-debug.github.io/blob/main/labs/signal-replay/model.mjs",
+  access: "access-review-diff/blob/317438106688aff28ede7a1e24e5621bf261cd86/tests/test_published_example.py",
+};
+
+export function caseLink(key, result = false) {
+  if (!Object.hasOwn(evidence, key)) throw new RangeError("Unknown investigation");
+  return "#case-" + key + (result ? "/result" : "");
+}
+
+export function parseCase(hash) {
+  const match = /^#case-(tests|outage|access)(\/result)?$/.exec(hash);
+  return match ? { key: match[1], result: !!match[2] } : null;
+}
+
+export function caseLinks(key, result) {
+  return {
+    share: "https://dkupratis-debug.github.io/" + caseLink(key, result),
+    evidence: "https://github.com/dkupratis-debug/" + evidence[key],
+  };
+}
+
 function mountComparison(byId) {
   const grid = byId("run-grid");
   const note = byId("run-note");
@@ -121,6 +144,10 @@ function mountComparison(byId) {
   const choices = Array.from(group.querySelectorAll("button"));
   const selected = new Set();
   const next = byId("case-next");
+  const copy = byId("copy-case");
+  const fallback = byId("case-url");
+  let notification;
+  let revision = 0;
   let key = "tests";
   function make(type, value, className) {
     const el = document.createElement(type);
@@ -131,6 +158,11 @@ function mountComparison(byId) {
   function draw() {
     const aligned = selected.has(key);
     const view = casePreview(key, aligned);
+    revision++;
+    clearTimeout(notification);
+    fallback.hidden = true;
+    copy.textContent = aligned ? "Copy result" : "Copy case";
+    byId("case-source").href = caseLinks(key, aligned).evidence;
     for (const button of choices) {
       const id = button.dataset.case;
       button.setAttribute("aria-pressed", String(id === key));
@@ -164,7 +196,8 @@ function mountComparison(byId) {
       return line;
     }));
     note.textContent = view.message;
-    compare.textContent = aligned ? view.reset : view.action;
+    compare.textContent = aligned ? "Reset" : view.action;
+    compare.setAttribute("aria-label", aligned ? view.reset : view.action);
     const pending = choices.find(button => !selected.has(button.dataset.case));
     next.hidden = !aligned || !pending;
     next.dataset.next = pending?.dataset.case || "";
@@ -174,19 +207,48 @@ function mountComparison(byId) {
   function choose(id) {
     key = id;
     draw();
+    const hash = caseLink(key, selected.has(key));
+    history.replaceState(history.state, "", location.pathname + location.search + hash);
   }
+  copy.addEventListener("click", async () => {
+    const before = revision;
+    const label = selected.has(key) ? "Copy result" : "Copy case";
+    const url = caseLinks(key, selected.has(key)).share;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (before !== revision) return;
+      copy.textContent = "Copied ✓";
+      clearTimeout(notification);
+      notification = setTimeout(() => { copy.textContent = label; }, 2000);
+    } catch {
+      if (before !== revision) return;
+      fallback.hidden = false;
+      fallback.value = url;
+      fallback.focus();
+      fallback.select();
+    }
+  });
   choices.forEach(button => button.addEventListener("click", () => choose(button.dataset.case)));
   compare.addEventListener("click", () => {
     if (selected.has(key)) selected.delete(key);
     else selected.add(key);
-    draw();
+    choose(key);
   });
   next.addEventListener("click", () => {
     choose(next.dataset.next);
     choices.find(button => button.dataset.case === key).focus({ preventScroll: true });
   });
   draw();
-  group.hidden = compare.hidden = grid.hidden = false;
+  group.hidden = compare.hidden = grid.hidden = copy.hidden = false;
+  return {
+    show({ key: id, result }) {
+      key = id;
+      if (result) selected.add(id);
+      else selected.delete(id);
+      draw();
+    },
+    hash: () => caseLink(key, selected.has(key)),
+  };
 }
 
 export function mountTour() {
@@ -223,17 +285,20 @@ export function mountTour() {
     return tick;
   });
 
-  for (const [name, count] of [["Baseline", diff.before], ["Candidate", diff.after]]) {
-    const line = document.createElement("div");
-    const label = document.createElement("span");
-    label.textContent = name + " · " + count + " passed";
-    line.append(label);
-    for (const row of diff.rows) {
-      const slot = document.createElement("i");
-      if (name === "Candidate") slot.className = "test-" + row.state;
-      line.append(slot);
-    }
-    project.querySelector(".test-bars").append(line);
+  function drawCoverage() {
+    const lines = overviewRows(Boolean(step)).map(({ label, passed, slots }) => {
+      const line = document.createElement("div");
+      const name = document.createElement("span");
+      name.textContent = label + " · " + passed + " passed";
+      line.append(name);
+      for (const present of slots) {
+        const slot = document.createElement("i");
+        if (!present) slot.className = "test-missing";
+        line.append(slot);
+      }
+      return line;
+    });
+    project.querySelector(".test-bars").replaceChildren(...lines);
   }
 
   function updateSample() {
@@ -255,6 +320,7 @@ export function mountTour() {
           : "Detected at " + clock(incident.detected) + ". Started at " + clock(incident.start) + ".";
     }
     if (stop === "coverage") {
+      drawCoverage();
       advance.textContent = step ? "Reset example" : "Compare IDs";
       byId("missing-list").textContent = step
         ? "Missing checkout tests cover completion, first name and postal code."
@@ -297,7 +363,7 @@ export function mountTour() {
     }
     updateSample();
     if (writeUrl) {
-      const url = location.pathname + location.search + stopLink(stop, step);
+      const url = location.pathname + location.search + (home ? comparison.hash() : stopLink(stop, step));
       history.replaceState(history.state, "", url);
     }
   }
@@ -383,7 +449,16 @@ export function mountTour() {
   function restore() {
     setPlaying(false);
     const target = parseStop(location.hash);
-    if (target) {
+    const entry = parseCase(location.hash);
+    if (entry) {
+      render("home", 0, false);
+      comparison.show(entry);
+      if (matchMedia("(max-width: 51rem)").matches) {
+        byId("run-card").scrollIntoView({ block: "start" });
+      } else {
+        showIntro();
+      }
+    } else if (target) {
       render(target.stop, target.step, false);
       showIntro();
     } else if (!location.hash || location.hash === "#top") {
@@ -402,7 +477,7 @@ export function mountTour() {
     const watcher = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) interrupt(); });
     watcher.observe(hero);
   }
-  mountComparison(byId);
+  const comparison = mountComparison(byId);
   nav.hidden = false;
   restore();
 }

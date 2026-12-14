@@ -240,7 +240,7 @@
   }
 
   if (document.getElementById("tour-nav")) {
-    import("./tour.mjs?v=65be8e7af987").then(function (module) { module.mountTour(); }).catch(function () {
+    import("./tour.mjs?v=0e75d648f2b6").then(function (module) { module.mountTour(); }).catch(function () {
       // Existing demo links and the project index work without the optional tour.
     });
     addWeather(document.getElementById("snow"), document.getElementById("yard-motion"));
@@ -269,15 +269,39 @@
     var clear = document.getElementById("finder-clear");
     var results = document.getElementById("matches");
     var count = document.getElementById("match-count");
+
+    function searchText(value) {
+      return value.toLowerCase().replace(/[\s_-]+/g, " ").trim();
+    }
+
+    // Match the actual repository, not a mention of its name in a URL or label.
+    function repository(link) {
+      var match = /^https:\/\/github\.com\/dkupratis-debug\/([\w.-]+)(?:[/?#]|$)/i.exec(link.href);
+      return match ? match[1].toLowerCase() : "";
+    }
+
+    var technologies = new Map();
+    document.querySelectorAll(".stack-directory a[href]").forEach(function (link) {
+      var repo = repository(link);
+      var name = link.querySelector("span")?.firstChild?.textContent.trim();
+      if (!repo || !name) return;
+      if (!technologies.has(repo)) technologies.set(repo, []);
+      technologies.get(repo).push(name);
+    });
+
     var index = Array.from(document.querySelectorAll(
       ".lab-route, .project-card[id], .studio-security-item[id], .studio-archive-item[id]"
     )).map(function (item) {
       var lab = item.matches(".lab-route");
       var group = lab ? "Interactive labs" : item.closest("section[aria-labelledby]").querySelector("h2").textContent.trim();
+      var name = item.querySelector("h3").textContent.trim();
+      var repo = Array.from(item.querySelectorAll("a[href]"), repository).find(Boolean) || "";
+      var stack = technologies.get(repo) || [];
       return {
-        name: item.querySelector("h3").textContent.trim(),
+        name: name,
         group: group,
-        keywords: (group + " " + item.textContent).replace(/\s+/g, " ").toLowerCase(),
+        title: searchText(repo || name),
+        keywords: searchText([group, repo, item.textContent, ...stack].join(" ")),
         url: lab ? item.getAttribute("href") : "#" + item.id
       };
     });
@@ -286,10 +310,23 @@
     });
 
     function search() {
-      var terms = query.value.trim().toLowerCase().split(/\s+/);
-      var filtered = index.filter(function (item) {
+      var phrase = searchText(query.value);
+      var terms = phrase.split(" ");
+      var access = terms.includes("access");
+      var filtered = index.map(function (item) {
+        if (item.url !== "/labs/recovery-review/" || (!access && !terms.includes("restore"))) return item;
+        var name = access ? "Access Review Diff" : "Restore Drill";
+        return {
+          ...item,
+          name: item.name + " · " + name,
+          keywords: item.keywords + " " + searchText(name),
+          url: item.url + (access ? "#access" : "#files")
+        };
+      }).filter(function (item) {
         return (!category.value || item.group === category.value) &&
           terms.every(function (term) { return item.keywords.includes(term); });
+      }).sort(function (a, b) {
+        return Number(b.title === phrase) - Number(a.title === phrase);
       });
       results.replaceChildren();
       filtered.forEach(function (item) {
