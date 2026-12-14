@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Compare a fictional file restore and an access review. Spot changed files and unexpected permissions even when totals match.">
+  <title>Recovery Review | David Kupratis</title>
+  <link rel="alternate" type="application/rss+xml" title="David Kupratis project notes" href="/dave/feed.xml">
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="review.css">
+  <script type="module" src="review.mjs"></script>
+</head>
+<body>
+  <main class="lab-shell">
+    <nav class="lab-nav" aria-label="Portfolio">
+      <a href="/#labs">← Portfolio labs</a>
+      <a class="lab-notes" href="/dave/">Project notes</a>
+      <a class="lab-follow" href="https://github.com/dkupratis-debug">Follow Dave on GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="lead">
+      <p class="lab-kicker">Recovery review &nbsp; / &nbsp; Fictional data</p>
+      <h1>Would you sign off?</h1>
+      <p>Three records before, three after. Compare the details and try correcting the differences.</p>
+    </div>
+    <nav class="cases" aria-label="Choose an investigation">
+      <a href="#files" id="files-link"><span>01</span> Restore Drill</a>
+      <a href="#access" id="access-link"><span>02</span> Access Review Diff</a>
+    </nav>
+    <noscript>Enable JavaScript to run the simulation. You can still inspect the <a href="/assets/examples/restore-drill.json">file report</a> and <a href="/assets/examples/access-review-diff.json">grant report</a>.</noscript>
+    <section id="work" hidden aria-labelledby="verdict">
+      <div class="lab-panel board">
+        <div class="readout">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="lab-kicker" id="mode"></p>
+            <h2 id="verdict"></h2>
+            <p id="advice"></p>
+          </div>
+          <div class="count"><span id="before-title"></span><b id="before"></b></div>
+          <div class="count"><span id="after-title"></span><b id="after"></b></div>
+        </div>
+        <p class="lab-meta">Choose “Use baseline” to simulate a correction. Your changes stay in this page. No files or permissions change.</p>
+        <table>
+          <caption class="sr-only">Baseline and current values for the selected example</caption>
+          <thead><tr><th scope="col" id="what"></th><th scope="col">Baseline</th><th scope="col">Current</th><th scope="col">Review</th><th scope="col">Simulation</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="bar">
+          <button id="reset" class="lab-button" type="button">Reset example</button>
+          <a id="next" href="#access">Try the other case →</a>
+        </div>
+      </div>
+      <div class="evidence">
+        <div>
+          <p class="lab-kicker" id="tool"></p>
+          <p id="method"></p>
+        </div>
+        <div class="links">
+          <a id="source" href="https://github.com/dkupratis-debug">Inspect Python code ↗</a>
+          <a id="report" href="/#security-projects">Original report (JSON)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

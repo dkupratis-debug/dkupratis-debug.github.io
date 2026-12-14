@@ -136,8 +136,8 @@ test("updates have stable public identifiers and newest-first dates", () => {
   }
 });
 
-test("all four labs offer a direct GitHub profile and discoverable project notes", () => {
-  for (const name of ["ci-coverage", "incident-timeline", "release-readiness", "signal-replay"]) {
+test("all five labs offer a direct GitHub profile and discoverable project notes", () => {
+  for (const name of ["ci-coverage", "incident-timeline", "release-readiness", "signal-replay", "recovery-review"]) {
     const page = readFileSync(new URL("../labs/" + name + "/index.html", import.meta.url), "utf8");
     const nav = page.match(/<nav class="lab-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(nav?.includes('href="https://github.com/dkupratis-debug"'), name);
@@ -151,7 +151,7 @@ test("project notes include static fallback links even when scripts are unavaila
   const html = readFileSync(new URL("../dave/index.html", import.meta.url), "utf8");
   const fallback = html.split('id="stories">')[1].split("</div>")[0];
   const targets = [...fallback.matchAll(/href="\/#([^"]+)"/g)].map(m => m[1]);
-  assert.equal(targets.length, 4);
+  assert.equal(targets.length, 5);
   for (const id of targets) assert.ok(home.includes('id="' + id + '"'), id);
   assert.ok(fallback.includes('href="/labs/ci-coverage/"'));
 });

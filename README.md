@@ -25,7 +25,9 @@ The scenery has its own pause button and respects reduced motion. Press `/` or `
 
 ## Dispatch Board
 
-The [guided invoice export walkthrough](labs/incident-timeline/?scenario=invoice-export) links a fictional timeout and successful retry to a review of staging evidence for the proposed patch. The release decision stays blocked until the required checks have passing results and evidence. All four labs run locally in the browser.
+The [guided invoice export walkthrough](labs/incident-timeline/?scenario=invoice-export) links a fictional timeout and successful retry to a review of staging evidence for the proposed patch. The release decision stays blocked until the required checks have passing results and evidence. All five labs run locally in the browser.
+
+- [Recovery Review](labs/recovery-review/) compares three original files with a restored copy, then three approved grants with a current export. Try a correction and undo it. This browser simulation uses readable sample values. [Restore Drill](https://github.com/dkupratis-debug/restore-drill) hashes actual files, and [Access Review Diff](https://github.com/dkupratis-debug/access-review-diff) compares grants by principal, scope and role. The recovery tests check the initial differences against both original JSON reports.
 
 - [Signal Replay](labs/signal-replay/) simulates a five-stop outage or a monitoring gap. Change the failure threshold and inspect the incident timeline, last result and check age. These are fictional events.
 - [CI Coverage Diff](labs/ci-coverage/) compares two test lists from [recorded Chromium runs](https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md). It can also compare two pasted lists of test IDs and export a plain text report. The simulated run illustrates how restoring checkout tests would affect coverage.

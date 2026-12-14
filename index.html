@@ -51,7 +51,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=5ae624b1b55a" integrity="sha384-WuYksbVal7NDjzN+rX9N2BXTxHWsB5VnudabdUEShNwVcA826lLO1z1w/WHgwAIw">
+<link rel="stylesheet" href="/style.css?v=e2a07d53cc4d" integrity="sha384-4qB9U8xNLLp7CtjJhDI2Zuh7pcMJSwCFUnsdCLBK2GjgOg2ytcRAG6uwnnNlrcgi">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -458,7 +458,7 @@
         <p class="labs-tag">Hands-on labs</p>
         <h2 id="labs" tabindex="-1">Dispatch Board</h2>
       </div>
-      <p>Four tools you can try right here. Each opens with sample data and runs in your browser without a login.</p>
+      <p>Try five labs with built-in examples. Each runs in your browser without a login.</p>
     </div>
     <div class="lab-routes" aria-labelledby="labs">
       <a class="lab-route reveal" href="/labs/signal-replay/" aria-labelledby="name-signal-replay action-signal-replay" aria-describedby="summary-signal-replay">
@@ -488,6 +488,12 @@
         <h3 id="name-release-readiness">Release Readiness</h3>
         <p id="summary-release-readiness">Decide whether a patch can ship. Record evidence for each required check and export your decision.</p>
         <span class="lab-route-action" id="action-release-readiness">Review a release <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="lab-route recovery reveal" href="/labs/recovery-review/" aria-labelledby="name-recovery action-recovery" aria-describedby="summary-recovery">
+        <span class="lab-kicker">05 &nbsp;/&nbsp; Defensive security</span>
+        <h3 id="name-recovery">Recovery Review</h3>
+        <p id="summary-recovery">Three records before and three after. Find a changed file and an unexpected owner grant in two fictional cases.</p>
+        <span class="lab-route-action" id="action-recovery">Compare records <span aria-hidden="true">→</span></span>
       </a>
     </div>
     <div class="dispatch-scenario" id="invoice-export-walkthrough" tabindex="-1">
@@ -797,7 +803,7 @@
   <div class="studio-security-frame">
     <div class="section-heading studio-heading">
       <h2 id="security-projects" tabindex="-1">Defensive security</h2>
-      <p class="section-intro">Open a fictional example to see what the tool flags and what a reviewer would check. <a href="/dave/#updates-title">Read the project notes</a>.</p>
+      <p class="section-intro">Would you trust a restore just because the file count matches? <a href="/labs/recovery-review/">Try the two cases</a>. <a href="/dave/#updates-title">Read the project notes</a>.</p>
     </div>
     <div class="studio-security-grid">
         <article class="studio-security-item reveal" id="certificate-renewal-planner" tabindex="-1" aria-labelledby="renewal-heading">
@@ -832,7 +838,7 @@
       </article>
       <article class="studio-security-item reveal" id="restore-drill" tabindex="-1" aria-labelledby="restore-drill-heading">
         <h3 id="restore-drill-heading">Restore Drill</h3>
-        <p>Compare a restored folder with a SHA-256 manifest before relying on the copy.</p>
+        <p>Three files went in and three came back. A SHA-256 comparison reveals a change to the read-only setting.</p>
         <details class="evidence">
           <summary>See what changed<span class="sr"> in Restore Drill</span></summary>
           <ul>
@@ -841,18 +847,22 @@
             <li>Unexpected <code>notes/extra.txt</code></li>
           </ul>
           <p>Reconcile the discrepancies with the backup manifest before accepting the restore.</p>
+          <p><a href="/assets/examples/restore-drill.json">Original JSON report</a> · <a href="https://github.com/dkupratis-debug/restore-drill/blob/main/tests/test_published_example.py">Reproduction test</a></p>
         </details>
-        <a class="studio-report-link" href="/assets/examples/restore-drill.json">View report JSON<span class="sr"> for Restore Drill</span></a>
+        <a class="studio-report-link" href="/labs/recovery-review/#files">Try Restore Drill →</a>
+        <a class="studio-report-link" href="https://github.com/dkupratis-debug/restore-drill">View Python code<span class="sr"> for Restore Drill</span> ↗</a>
       </article>
       <article class="studio-security-item reveal" id="access-review-diff" tabindex="-1" aria-labelledby="access-review-heading">
         <h3 id="access-review-heading">Access Review Diff</h3>
-        <p>Compare approved access with current grants and surface unexpected privileges first.</p>
+        <p>Three grants were approved and three are active. One account has owner access in place of its approved maintainer role.</p>
         <details class="evidence">
           <summary>See which access needs review<span class="sr"> in Access Review Diff</span></summary>
           <p><code>builder-01</code> appears as an owner in <code>staging/payments</code>. The approved grant is maintainer. The report also lists one unapproved viewer grant and two missing approved grants.</p>
           <p>Ask the access owner to verify the owner grant first and document the decision.</p>
+          <p><a href="/assets/examples/access-review-diff.json">Original JSON report</a> · <a href="https://github.com/dkupratis-debug/access-review-diff/blob/main/tests/test_published_example.py">Reproduction test</a></p>
         </details>
-        <a class="studio-report-link" href="/assets/examples/access-review-diff.json">View report JSON<span class="sr"> for Access Review Diff</span></a>
+        <a class="studio-report-link" href="/labs/recovery-review/#access">Try Access Review Diff →</a>
+        <a class="studio-report-link" href="https://github.com/dkupratis-debug/access-review-diff">View Python code<span class="sr"> for Access Review Diff</span> ↗</a>
       </article>
       <article class="studio-security-item reveal" id="incident-timeline" tabindex="-1" aria-labelledby="incident-timeline-heading">
         <h3 id="incident-timeline-heading">Incident Timeline</h3>
@@ -1037,13 +1047,13 @@
     </article>
     <article class="studio-archive-item reveal" id="project-log-watcher" tabindex="-1">
       <h3>Log Watcher</h3>
-      <p>Watches application logs and flags error spikes and repeated error types.</p>
+      <p>Follows a growing log and flags spikes in errors. On Windows it releases the file between reads so the application can rotate it.</p>
       <ul class="tags" aria-label="Technologies">
         <li>Python</li>
         <li>CLI</li>
         <li>pytest</li>
       </ul>
-      <p class="links"><a href="https://github.com/dkupratis-debug/log-watcher">Code<span class="sr"> for log-watcher</span></a></p>
+      <p class="links"><a href="https://github.com/dkupratis-debug/log-watcher">Code<span class="sr"> for log-watcher</span></a> · <a href="https://github.com/dkupratis-debug/log-watcher/pull/14">Windows fix and tests</a></p>
     </article>
     <article class="studio-archive-item reveal" id="project-flaskappenhanced" tabindex="-1">
       <h3>FlaskAppEnhanced</h3>

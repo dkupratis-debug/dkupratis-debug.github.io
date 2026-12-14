@@ -8,6 +8,8 @@ The follow page loads its own RSS file without sending credentials or following 
 
 Keep inputs fictional. Exported reports can include text you entered, including details hidden by filters. The labs process the input in your browser. Editing input invalidates a prepared incident report. Review the current content before saving any download and keep downloaded files out of public issues.
 
+Recovery Review uses fixed fictional examples. Its buttons only change the simulation in memory. It accepts no file uploads, makes no account changes and discards the simulation when the page reloads.
+
 ## Report an issue privately
 
 Use [private vulnerability reporting](https://github.com/dkupratis-debug/dkupratis-debug.github.io/security/advisories/new) for the website. For a linked project, use the reporting instructions in its repository.
