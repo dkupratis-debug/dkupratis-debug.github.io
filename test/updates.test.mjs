@@ -12,7 +12,12 @@ test("the homepage links directly to Follow and offers RSS separately", () => {
   const intro = home.split('id="tour-intro"')[1].split('<section class="run-card"')[0];
   assert.match(intro, /href="https:\/\/github\.com\/dkupratis-debug"[^>]*>Follow on GitHub/);
   assert.match(intro, /id="github-hint">Select <strong>Follow<\/strong> under my photo/);
-  assert.match(intro, /href="\/dave\/">get project notes by RSS/);
+  const notes = readFileSync(new URL("../dave/index.html", import.meta.url), "utf8");
+  assert.match(intro, /href="\/dave\/#updates-title">Project notes/);
+  assert.match(intro, /href="\/dave\/#rss">RSS/);
+  for (const id of ["updates-title", "rss", "copy-feed"]) {
+    assert.ok(notes.includes('id="' + id + '"'), id);
+  }
 });
 
 test("all valid notes appear, and the reader rejects off-site or credentialed links", async () => {

@@ -68,6 +68,47 @@ test("technology searches use exact repository links in the developer stack", ()
   assert.ok(search("GitHub Actions").includes("#status-monitor-project"));
 });
 
+test("every developer stack technology has a match, including the portfolio itself", () => {
+  const { search, enter } = finder();
+  const technologies = [
+    "Python", "TypeScript", "JavaScript", "SQL", "HTML", "CSS", "React", "FastAPI",
+    "Flask", "PostgreSQL", "SQLAlchemy", "pytest", "Playwright", "GitHub Actions", "Docker", "Linux",
+  ];
+  for (const name of technologies) {
+    assert.ok(search(name).length, "Missing search result for " + name);
+  }
+  assert.match(html, /id="portfolio-source"/);
+  for (const name of ["HTML", "CSS"]) {
+    assert.equal(search(name)[0], "#portfolio-source");
+    assert.equal(enter(), "#portfolio-source");
+    assert.deepEqual(search(name, "Interactive labs"), []);
+  }
+});
+
+test("role names and their variants put the recommended project first", () => {
+  const { search, enter } = finder();
+  for (const [role, target] of [
+    ["software engineering", "#ticket-triage"],
+    ["software engineer", "#ticket-triage"],
+    ["QA automation", "#ci-regression-report"],
+    ["quality assurance", "#ci-regression-report"],
+    ["support engineering", "#status-monitor-project"],
+    ["support engineer", "#status-monitor-project"],
+  ]) {
+    assert.equal(search(role)[0], target, role);
+    assert.equal(enter(), target, role);
+  }
+});
+
+test("role searches respect extra terms and category filters", () => {
+  const { search } = finder();
+  const query = "QA automation Playwright";
+  const demo = "#project-playwright-qa-demo";
+  assert.ok(search(query).includes(demo));
+  assert.ok(!search(query, "Interactive labs").includes(demo));
+  assert.deepEqual(search(query + " nonexistent"), []);
+});
+
 test("other owners, lookalike repositories and URL text do not add stack keywords", () => {
   const { search } = finder([
     source("https://github.com/other/ticket-triage-service", "Unrelated"),

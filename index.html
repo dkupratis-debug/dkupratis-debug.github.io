@@ -51,7 +51,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=c87e9bc6ccaa" integrity="sha384-yH6bxsyq9UGESm0ipw0CNyrbTVb8d/8DQO9gGko3hLPOv+3+PrRJngfdMivpivXY">
+<link rel="stylesheet" href="/style.css?v=f3e6b1c4ad4e" integrity="sha384-8+axxK1O7WRl3Jd2j2wlf/khPuy2Ja5DXXuyZTkKE9JbbGC+nkl9HVUvUyGzFb8A">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,8 +128,11 @@
         </a>
         <a class="btn" href="https://github.com/dkupratis-debug" aria-describedby="github-hint">Follow on GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <a class="stack-shortcut" href="#skills" aria-label="Developer stack including Python, TypeScript, JavaScript and SQL"><img src="/assets/stack/python.svg" alt="" width="32" height="32"> <img src="/assets/stack/typescript.svg" alt="" width="32" height="32"> <img src="/assets/stack/javascript.svg" alt="" width="32" height="32"> <img src="/assets/stack/sql.svg" alt="" width="32" height="32"><span>Developer stack ↓</span></a>
-      <p id="github-hint">Select <strong>Follow</strong> under my photo for new demos, or <a href="/dave/">get project notes by RSS</a>.</p>
+      <div class="hero-shortcuts">
+        <a class="stack-shortcut" href="#skills" aria-label="Developer stack including Python, TypeScript, JavaScript and SQL"><img src="/assets/stack/python.svg" alt="" width="32" height="32"> <img src="/assets/stack/typescript.svg" alt="" width="32" height="32"> <img src="/assets/stack/javascript.svg" alt="" width="32" height="32"> <img src="/assets/stack/sql.svg" alt="" width="32" height="32"><span>Developer stack ↓</span></a>
+        <button type="button" id="browse-roles" aria-haspopup="dialog" aria-controls="finder" hidden>Projects by role <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="github-hint">Select <strong>Follow</strong> under my photo for new demos. <a href="/dave/#updates-title">Project notes</a> · <a href="/dave/#rss">RSS</a></p>
     </div>
     <section class="run-card" aria-labelledby="run-question" id="run-card">
       <div class="case-options" id="case-options" role="group" aria-label="Choose an investigation" hidden>
@@ -970,7 +973,7 @@
       </ul>
     </div>
     <div class="stack-row">
-      <h3>Web UI</h3>
+      <h3 id="portfolio-source" tabindex="-1">Web UI</h3>
       <ul>
         <li><a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/index.html"><img src="/assets/stack/html5.svg" alt="" width="32" height="32"><span>HTML<small>Portfolio markup</small></span></a></li>
         <li><a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/style.css"><img src="/assets/stack/css3.svg" alt="" width="32" height="32"><span>CSS<small>Responsive layouts</small></span></a></li>
@@ -1124,13 +1127,33 @@
 
 <dialog class="finder" id="finder" aria-labelledby="finder-title">
   <header><h2 id="finder-title">Find a project</h2><button type="button" class="btn" id="close-finder">Close</button></header>
-  <label for="project-query">Search by name, topic or technology</label>
-  <input type="search" id="project-query" placeholder="Try Docker, access review or ticket-triage-service" autocomplete="off" aria-controls="matches" aria-describedby="finder-keys" autofocus>
+  <label for="project-query">Search by project, role or technology</label>
+  <input type="search" id="project-query" placeholder="Try Docker, support engineer or access review" autocomplete="off" aria-controls="matches" aria-describedby="finder-keys" autofocus>
+  <div class="role-picks" role="group" aria-label="Explore by role">
+    <button type="button" data-role-query="Software engineering" aria-pressed="false">Software engineering</button>
+    <button type="button" data-role-query="QA automation" aria-pressed="false">QA automation</button>
+    <button type="button" data-role-query="Support engineering" aria-pressed="false">Support engineering</button>
+  </div>
   <div class="finder-controls">
     <label for="project-group" class="sr">Project category</label>
     <select id="project-group" aria-controls="matches"><option value="">All categories</option></select>
     <button type="button" id="finder-clear" hidden>Clear filters</button>
   </div>
+  <section class="role-example" data-focus-role="Software engineering" hidden aria-label="Software engineering example">
+    <h3>Ticket Triage Service</h3>
+    <p>In this sample, rerunning triage preserves the agent’s category and priority.</p>
+    <div><a href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Replay a ticket <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Regression test <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <section class="role-example" data-focus-role="QA automation" hidden aria-label="QA automation example">
+    <h3>CI Regression Report</h3>
+    <p>I skipped checkout in the second run. Comparing test IDs exposes the three missing checks.</p>
+    <div><a href="https://dkupratis-debug.github.io/labs/ci-coverage/">Compare the runs <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <section class="role-example" data-focus-role="Support engineering" hidden aria-label="Support engineering example">
+    <h3>Status Monitor</h3>
+    <p>One successful check in a day gives 100% observed uptime with only 0.35% coverage at five-minute intervals.</p>
+    <div><a href="https://dkupratis-debug.github.io/status-monitor/#example">Inspect coverage <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/tests/test_status.py#L225-L242">Coverage test <span aria-hidden="true">↗</span></a></div>
+  </section>
   <div class="finder-summary">
     <p id="match-count" role="status"></p>
     <p id="finder-keys">↑ ↓ Browse · Enter Open · Esc Close</p>
@@ -1147,7 +1170,7 @@
   <a class="preview-original" id="project-preview-original">Open the original image</a>
 </dialog>
 
-<footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>.</p></footer>
-<script src="/main.js?v=94d2918692a3" integrity="sha384-lNKRhpKjcBxVAnovOxCujv3S1Uc+azTxmgPdWcI0jr4QVPTfiiLjRPllxHtENwF0"></script>
+<footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>. <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/SECURITY.md#report-an-issue-privately">Report a security issue privately</a>.</p></footer>
+<script src="/main.js?v=05648920626a" integrity="sha384-BWSJIGJqDueqjpoHD5dAEE/PlaEQ/QwnvoMPJnFAgxnfWVDnQOPoVac1JctCjw1p"></script>
 </body>
 </html>
