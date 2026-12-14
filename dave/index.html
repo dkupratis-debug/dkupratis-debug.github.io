@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f30">
+  <title>David Kupratis · Demos and project updates</title>
+  <meta name="description" content="Try Dave Kupratis’s interactive software demos and follow new work on GitHub, LinkedIn or in your favorite feed reader.">
+  <link rel="canonical" href="https://dkupratis-debug.github.io/dave/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="David Kupratis · Software engineering">
+  <meta property="og:description" content="Explore working demos and follow my projects in monitoring, support tools and test automation.">
+  <meta property="og:url" content="https://dkupratis-debug.github.io/dave/">
+  <meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+  <meta property="og:image:alt" content="David Kupratis · Software engineering, support and QA automation">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="David Kupratis · Project updates" href="./feed.xml">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="./follow.css">
+  <script src="./follow.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><span>DK</span> Full portfolio <span aria-hidden="true">↗</span></a>
+    <div class="sharing">
+      <button id="copy-page" hidden>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3H15V4"/></svg>
+        Copy link
+      </button>
+      <button id="share" hidden>Share</button>
+    </div>
+  </header>
+  <div class="notice" role="status" id="page-notice"></div>
+  <input id="page-url" aria-label="Portfolio link" readonly hidden>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Durango, Colorado</p>
+        <h1 id="name">David Kupratis</h1>
+        <p class="bio">I build Python and TypeScript tools that help support teams trace outages, triage tickets and catch missing tests.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/dkupratis-debug" aria-describedby="follow-hint">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M16 9h6m-3-3v6"/></svg>
+            Follow on GitHub ↗
+          </a>
+          <a href="https://www.linkedin.com/in/davidkupratis">LinkedIn ↗</a>
+        </div>
+        <p id="follow-hint">On my GitHub profile, select <strong>Follow</strong> under my photo.</p>
+      </div>
+    </section>
+    <section class="updates" aria-labelledby="updates-title">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">From the workshop</p>
+          <h2 id="updates-title">Project updates</h2>
+        </div>
+        <a href="./feed.xml" class="rss" aria-label="Open the RSS feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>
+          RSS
+        </a>
+      </div>
+      <div class="columns">
+        <div id="stories">
+          <p>Explore a <a href="/status-monitor/#example">fictional week of checks</a>, try <a href="/#tour-triage/1">ticket triage</a> or <a href="/labs/ci-coverage/">compare test runs</a>.</p>
+        </div>
+        <aside aria-labelledby="subscribe-title">
+          <h3 id="subscribe-title">Follow in your reader</h3>
+          <p>Get new project notes alongside the sites you already read.</p>
+          <a class="reader" href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdkupratis-debug.github.io%2Fdave%2Ffeed.xml">Open in Feedly ↗</a>
+          <button id="copy-feed" hidden>Copy RSS link</button>
+          <input id="feed-url" aria-label="Project feed address" readonly hidden>
+          <p role="status" id="feed-notice"></p>
+          <details>
+            <summary>Use another app</summary>
+            <p>Paste the <a href="./feed.xml">feed address</a> into your reader’s add feed box, or <a href="./david-kupratis.opml" download>import the OPML file</a>.</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><a href="/#projects">Selected projects →</a><a href="/#contact">Get in touch →</a></footer>
+</body>
+</html>

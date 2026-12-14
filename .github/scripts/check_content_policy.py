@@ -9,7 +9,8 @@ from urllib.parse import unquote, urlsplit
 
 
 SITE_ROOT = Path(__file__).resolve().parents[2]
-PAGES = ("index.html", "404.html")
+FOLLOW_PAGE = "dave/index.html"
+PAGES = ("index.html", "404.html", FOLLOW_PAGE)
 LAB_PAGES = (
     "labs/ci-coverage/index.html",
     "labs/signal-replay/index.html",
@@ -154,7 +155,8 @@ def check_lab_assets(path, page):
 
 def check(path, assets):
     lab = path.resolve() in {SITE_ROOT / name for name in LAB_PAGES}
-    page = Page(lab=lab)
+    follow = path.resolve() == SITE_ROOT / FOLLOW_PAGE
+    page = Page(lab=lab or follow)
     # read_text normalizes CRLF and CR to LF, as the browser does.
     page.feed(path.read_text(encoding="utf-8"))
     page.close()
@@ -175,11 +177,24 @@ def check(path, assets):
             directives[name] = set(sources)
 
     expected = LAB_DIRECTIVES if lab else STATIC_DIRECTIVES | page.hashes
+    if follow:
+        expected = LAB_DIRECTIVES | {"connect-src": {"'self'"}}
     if directives.keys() != expected.keys():
         raise ValueError("CSP directives differ from the portfolio policy")
     for name, sources in expected.items():
         if directives[name] != sources:
             raise ValueError(f"{name} must contain exactly: {' '.join(sorted(sources))}")
+    if follow:
+        if page.assets != {"script": [("./follow.js", None)], "link": [("./follow.css", None)]}:
+            raise ValueError("expected local follow.js and follow.css")
+        for url in page.resource_urls:
+            if url == "https://dkupratis-debug.github.io/dave/":
+                continue
+            if url not in {"./follow.js", "./follow.css", "./feed.xml", "/assets/favicon.svg"}:
+                raise ValueError(f"unexpected resource on follow page: {url}")
+            if not (SITE_ROOT / url.lstrip("/") if url.startswith("/") else path.parent / url).is_file():
+                raise ValueError(f"missing follow page resource: {url}")
+        return
     if lab:
         check_lab_assets(path, page)
         return

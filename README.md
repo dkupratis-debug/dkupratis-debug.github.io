@@ -7,6 +7,12 @@ Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupr
 - The homepage uses an original, Colorado-inspired model railroad illustration, a center-cab switcher drawing, and an animated steam train. Both SVGs have a still presentation for reduced motion. The Dispatch Board includes the railroad film and its playback controls. The film does not autoplay under `prefers-reduced-motion`.
 - SEO: title, meta description, canonical URL, Open Graph and Twitter tags, social preview image, JSON-LD `Person`, `robots.txt`, `sitemap.xml`, `404.html`, favicon, and web manifest.
 
+## Follow and share
+
+The [short profile page](https://dkupratis-debug.github.io/dave/) links to GitHub, LinkedIn and Feedly. Readers can copy the [RSS address](dave/feed.xml) or import the [OPML file](dave/david-kupratis.opml). Following happens in the visitor’s chosen app. This site stores no subscriber list.
+
+To publish an update, prepend an item to `dave/feed.xml` with a portfolio link, a stable GUID from the merged pull request, the UTC publication date and a plain text description. Update `lastBuildDate` and run the tests below. The profile page shows the three newest items. The fallback demo links also work with JavaScript off.
+
 ## Homepage tour
 
 Select a stop on the railway or choose **Play tour**. The left and right arrow keys move between stops when a stop has focus. Press Escape to pause. **Copy link** shares the current example and step, omitting query parameters.

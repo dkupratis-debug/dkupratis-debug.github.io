@@ -1,0 +1,84 @@
+"use strict";
+
+const profile = document.querySelector('link[rel="canonical"]').href;
+const feed = new URL("feed.xml", profile).href;
+
+function manualCopy(field, value, notice) {
+  field.value = value;
+  field.hidden = false;
+  field.focus();
+  field.select();
+  notice.textContent = "Select Copy to save the highlighted link.";
+}
+
+function enableCopy(key, value, message) {
+  const button = document.getElementById("copy-" + key);
+  const field = document.getElementById(key + "-url");
+  const notice = document.getElementById(key + "-notice");
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      field.hidden = true;
+      notice.textContent = message;
+    } catch {
+      manualCopy(field, value, notice);
+    }
+  });
+}
+
+enableCopy("page", profile, "Profile link copied.");
+enableCopy("feed", feed, "RSS link copied. Paste it into your reader.");
+
+if (navigator.share) {
+  const button = document.getElementById("share");
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.share({ title: document.title, url: profile });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        manualCopy(document.getElementById("page-url"), profile, document.getElementById("page-notice"));
+      }
+    }
+  });
+}
+
+async function displayUpdates() {
+  const response = await fetch("./feed.xml", { cache: "no-cache" });
+  if (!response.ok) return;
+  const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
+  if (xml.querySelector("parsererror")) return;
+  const posts = document.createDocumentFragment();
+  const format = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+  for (const item of xml.querySelectorAll("channel > item")) {
+    const value = name => item.querySelector(name)?.textContent.trim();
+    let address;
+    try {
+      address = new URL(value("link"));
+    } catch {
+      continue;
+    }
+    const date = new Date(value("pubDate"));
+    if (address.origin !== new URL(profile).origin || !Number.isFinite(date.getTime()) ||
+        !value("title") || !value("description")) continue;
+    const post = document.createElement("article");
+    const time = document.createElement("time");
+    time.dateTime = date.toISOString();
+    time.textContent = format.format(date);
+    const heading = document.createElement("h3");
+    const link = document.createElement("a");
+    link.href = address.href;
+    link.textContent = value("title");
+    heading.append(link);
+    const description = document.createElement("p");
+    description.textContent = value("description");
+    post.append(time, heading, description);
+    posts.append(post);
+    if (posts.childElementCount === 3) break;
+  }
+  if (posts.childElementCount) document.getElementById("stories").replaceChildren(posts);
+}
+
+// The demo links in HTML stay usable if the feed fails to load.
+displayUpdates().catch(() => {});
