@@ -2478,3 +2478,20 @@ section.studio-about > figure.mountain {
   .editorial-hero .hero-copy .btn { padding-inline: .46rem; font-size: .77rem; }
   #github-hint { font-size: .81rem; }
 }
+
+/* Recovery Review ties the two Python examples together. */
+.lab-route.recovery {
+  --signal: #b6eedb;
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: linear-gradient(110deg, #123638, #0f2433 85%);
+}
+.lab-route.recovery .lab-kicker, .lab-route.recovery h3, .lab-route.recovery p { grid-column: 1; }
+.lab-route.recovery .lab-route-action { grid-column: 2; grid-row: 1 / span 3; margin: 0; padding: .8rem; border: 1px solid #88d9bd75; border-radius: .6rem; }
+.lab-route.recovery .lab-route-action span { margin-left: 1rem; }
+.lab-route.recovery p { margin: 0; }
+@media (max-width: 43rem) {
+  .lab-route.recovery { display: flex; align-items: stretch; }
+}

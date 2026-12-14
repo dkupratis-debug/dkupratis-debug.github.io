@@ -16,6 +16,7 @@ SITE_URL = "https://dkupratis-debug.github.io/"
 RSS_FEED = "/dave/feed.xml"
 PAGES = ("index.html", "404.html", FOLLOW_PAGE)
 LAB_PAGES = (
+    "labs/recovery-review/index.html",
     "labs/ci-coverage/index.html",
     "labs/signal-replay/index.html",
     "labs/incident-timeline/index.html",
