@@ -7,6 +7,10 @@ Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupr
 - The homepage uses an original, Colorado-inspired model railroad illustration, a center-cab switcher drawing, and an animated steam train. Both SVGs have a still presentation for reduced motion. The Dispatch Board includes the railroad film and its playback controls. The film does not autoplay under `prefers-reduced-motion`.
 - SEO: title, meta description, canonical URL, Open Graph and Twitter tags, social preview image, JSON-LD `Person`, `robots.txt`, `sitemap.xml`, `404.html`, favicon, and web manifest.
 
+## Homepage investigations
+
+Tests uses the saved Chromium test IDs. Outage uses the fictional five-minute checks in Signal Replay. Access compares the fictional grants in Recovery Review. Each example opens its full lab. The three selections and their results stay in memory until the page reloads. The test comparison has a static link when scripts are unavailable.
+
 ## Follow and share
 
 The [short profile page](https://dkupratis-debug.github.io/dave/) links to GitHub, LinkedIn and Feedly. Readers can copy the [RSS address](dave/feed.xml) or import the [OPML file](dave/david-kupratis.opml). Each lab links to GitHub and the project notes, and advertises the same RSS feed to readers. Following happens in the visitor’s chosen app. This site stores no subscriber list.

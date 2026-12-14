@@ -1,3 +1,4 @@
+import { compare as compareAccess } from "./labs/recovery-review/model.mjs";
 import { replay, clock } from "./labs/signal-replay/model.mjs";
 import { sample, compareIds } from "./labs/ci-coverage/model.mjs";
 
@@ -62,39 +63,130 @@ export function overviewRows(aligned) {
   ];
 }
 
+// The same fixtures and rules power the full labs and these short examples.
+export function casePreview(key, revealed) {
+  if (key === "tests") {
+    return {
+      heading: "Which tests disappeared?",
+      label: "Recorded Chromium runs", summary: "Both passed",
+      action: "Compare test IDs", reset: "Reset comparison",
+      href: "/labs/ci-coverage/",
+      message: revealed
+        ? diff.missing + " checkout tests are missing. They checked order completion, first name and postal code."
+        : "Same commit, fewer tests. I left one group out of Run B. Which part of the store lost coverage?",
+      rows: overviewRows(revealed),
+    };
+  }
+  if (key === "outage") {
+    const incident = trace.find(step => step.signal === "open").incident;
+    return {
+      heading: "When did the outage start?",
+      label: "Simulated checks · UTC", summary: "Every 5 min",
+      action: "Apply the rule", reset: "Reset timeline",
+      href: "/labs/signal-replay/",
+      message: revealed
+        ? "The incident starts at " + clock(incident.start) + ". The second failure confirms it at " + clock(incident.detected) + ", five minutes later."
+        : "The monitor needs two failures in a row. Which check starts the incident and which confirms it?",
+      rows: trace.map(event => ({
+        name: clock(event.time), value: event.result,
+        highlight: !revealed ? "" : event.time === incident.start ? "Start" :
+          event.time === incident.detected ? "Alert" : "",
+      })),
+    };
+  }
+  if (key !== "access") throw new RangeError("Unknown portfolio example");
+  const access = compareAccess("access");
+  const role = access.entries.find(row => row.status === "Role changed");
+  return {
+    heading: "Did access stay the same?",
+    label: "Fictional access review", summary: access.before + " grants each",
+    action: "Compare roles", reset: "Reset roles",
+    href: "/labs/recovery-review/#access",
+    message: revealed
+      ? role.name + " gained " + role.current + " access. Replacing " + role.before + " counts as two of the " + access.count + " grant differences."
+      : "The totals agree. Compare the grants for this account to see what a count alone would miss.",
+    rows: [
+      {name: role.name, value: role.scope},
+      {name: "Approved", value: role.before},
+      {name: "Current", value: revealed ? role.current : "Hidden"},
+    ],
+  };
+}
+
 function mountComparison(byId) {
   const grid = byId("run-grid");
   const note = byId("run-note");
   const compare = byId("compare-runs");
-  let aligned = false;
+  const group = byId("case-options");
+  const choices = Array.from(group.querySelectorAll("button"));
+  const selected = new Set();
+  const next = byId("case-next");
+  let key = "tests";
+  function make(type, value, className) {
+    const el = document.createElement(type);
+    if (className) el.className = className;
+    el.textContent = value;
+    return el;
+  }
   function draw() {
-    const lines = overviewRows(aligned).map(({ label, passed, slots }) => {
+    const aligned = selected.has(key);
+    const view = casePreview(key, aligned);
+    for (const button of choices) {
+      const id = button.dataset.case;
+      button.setAttribute("aria-pressed", String(id === key));
+      button.classList.toggle("inspected", selected.has(id));
+      button.setAttribute("aria-label", button.textContent.trim() + (selected.has(id) ? ", reviewed" : ""));
+    }
+    byId("case-label").textContent = view.label;
+    byId("case-status").textContent = view.summary;
+    byId("run-question").textContent = view.heading;
+    byId("case-lab").href = view.href;
+    byId("run-card").classList.toggle("aligned", aligned);
+    grid.className = "run-grid " + key + "-preview";
+    grid.replaceChildren(...view.rows.map(row => {
       const line = document.createElement("div");
-      const caption = document.createElement("span");
-      caption.textContent = label + " · " + passed;
-      line.append(caption);
-      for (const present of slots) {
-        const cell = document.createElement("span");
-        cell.className = present ? "present" : "absent";
-        cell.setAttribute("aria-hidden", "true");
-        cell.textContent = present ? "✓" : "−";
-        line.append(cell);
+      if (key === "outage") {
+        line.className = row.value;
+        const mark = make("b", row.value === "pass" ? "✓" : "×");
+        mark.setAttribute("aria-hidden", "true");
+        line.append(mark, make("time", row.name), make("small", row.highlight || row.value));
+        if (row.highlight) line.classList.add("marked");
+      } else if (key === "access") {
+        line.append(make("small", row.name), make("b", row.value));
+      } else {
+        line.append(make("span", row.label + " · " + row.passed));
+        for (const present of row.slots) {
+          const cell = make("span", present ? "✓" : "−", present ? "present" : "absent");
+          cell.setAttribute("aria-hidden", "true");
+          line.append(cell);
+        }
       }
       return line;
-    });
-    grid.replaceChildren(...lines);
-    byId("run-card").classList.toggle("aligned", aligned);
-    note.textContent = aligned
-      ? diff.missing + " checkout tests missing — order completion, first name and postal code."
-      : "I left one group of tests out of Run B. See if you can identify it.";
-    compare.textContent = aligned ? "Reset comparison" : "Compare test IDs";
+    }));
+    note.textContent = view.message;
+    compare.textContent = aligned ? view.reset : view.action;
+    const pending = choices.find(button => !selected.has(button.dataset.case));
+    next.hidden = !aligned || !pending;
+    next.dataset.next = pending?.dataset.case || "";
+    next.textContent = pending ? "Next · " + pending.textContent.trim() + " →" : "";
+    byId("case-finish").hidden = !!pending;
   }
+  function choose(id) {
+    key = id;
+    draw();
+  }
+  choices.forEach(button => button.addEventListener("click", () => choose(button.dataset.case)));
   compare.addEventListener("click", () => {
-    aligned = !aligned;
+    if (selected.has(key)) selected.delete(key);
+    else selected.add(key);
     draw();
   });
+  next.addEventListener("click", () => {
+    choose(next.dataset.next);
+    choices.find(button => button.dataset.case === key).focus({ preventScroll: true });
+  });
   draw();
-  compare.hidden = grid.hidden = false;
+  group.hidden = compare.hidden = grid.hidden = false;
 }
 
 export function mountTour() {

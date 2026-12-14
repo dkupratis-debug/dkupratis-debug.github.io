@@ -51,7 +51,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=e2a07d53cc4d" integrity="sha384-4qB9U8xNLLp7CtjJhDI2Zuh7pcMJSwCFUnsdCLBK2GjgOg2ytcRAG6uwnnNlrcgi">
+<link rel="stylesheet" href="/style.css?v=e4431f36ccbb" integrity="sha384-5EMfNsy7PVuhgCew401pfnmbib96NW0LhNYu5GLYqsrHw7xLF3x/zxBie9ds5+pt">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -120,7 +120,7 @@
     <div class="hero-copy" id="tour-intro">
       <p class="hero-meta"><svg width="31" height="17" viewBox="0 0 46 23" aria-hidden="true"><path d="M1 21 17 1l10 11 5-5 13 14H1zM10 10l7 3 5-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg> Software engineering <span aria-hidden="true">/</span> Durango, Colorado</p>
       <h1>I turn bug reports <em>into tests.</em></h1>
-      <p class="hero-intro">I’m Dave Kupratis. I’ve spent 20+ years in IT, from SAP support to cloud operations. I build Python and TypeScript tools for support teams.</p>
+      <p class="hero-intro">I’m Dave Kupratis. I build Python and TypeScript tools for support and QA teams. My 20+ years in IT include SAP support and cloud operations.</p>
       <div class="cta">
         <a class="btn btn-primary" id="start-tour" href="/ticket-triage-service/?walkthrough=1">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5 14 8 3 14.5Z"/></svg>
@@ -128,17 +128,24 @@
         </a>
         <a class="btn" href="https://github.com/dkupratis-debug" aria-describedby="github-hint">Follow on GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <p id="github-hint">Select <strong>Follow</strong> under my photo, or <a href="/dave/">get project notes by RSS</a>.</p>
+      <p id="github-hint">Select <strong>Follow</strong> under my photo for new demos, or <a href="/dave/">get project notes by RSS</a>.</p>
     </div>
     <section class="run-card" aria-labelledby="run-question" id="run-card">
-      <div class="run-caption"><span>Chromium &nbsp; / &nbsp; Saved runs</span><span class="run-pass">✓ Both passed</span></div>
+      <div class="case-options" id="case-options" role="group" aria-label="Choose an investigation" hidden>
+        <button type="button" data-case="tests" aria-pressed="true">Tests</button>
+        <button type="button" data-case="outage" aria-pressed="false">Outage</button>
+        <button type="button" data-case="access" aria-pressed="false">Access</button>
+      </div>
+      <div class="run-caption"><span id="case-label">Recorded Chromium runs</span><span class="run-pass" id="case-status">Both passed</span></div>
       <h2 id="run-question">Which tests disappeared?</h2>
       <div class="run-grid" id="run-grid" hidden></div>
       <p class="run-note" id="run-note" role="status">The same commit ran 12 tests, then 9. Which checks disappeared?</p>
       <div class="run-actions">
         <button class="btn" type="button" id="compare-runs" aria-controls="run-grid run-note" hidden>Compare test IDs</button>
-        <a href="/labs/ci-coverage/">Open lab <span aria-hidden="true">↗</span></a>
+        <a href="/labs/ci-coverage/" id="case-lab">Open lab <span aria-hidden="true">↗</span></a>
+        <button type="button" id="case-next" hidden>Next case</button>
       </div>
+      <p id="case-finish" hidden>All three reviewed. <a href="/dave/">Read how I built these demos</a> or <a href="https://github.com/dkupratis-debug">follow me on GitHub</a>.</p>
     </section>
 
     <section class="tour-story" id="tour-project" aria-labelledby="tour-title" hidden>
@@ -1116,6 +1123,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>.</p></footer>
-<script src="/main.js?v=b710e4467b56" integrity="sha384-txDkRntWst8BY9LWA8+HurMMaww0rmpcVZbgbvc6ga9fxTQARCLxXa0gbihS65Xu"></script>
+<script src="/main.js?v=d5bcc11deacf" integrity="sha384-1bzBHerPnp/+IVU/LKMM7MBexEAFhG2V03ZRYFMjVCCqX64D5SvJUVfHaDyu7hoI"></script>
 </body>
 </html>
