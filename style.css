@@ -2638,3 +2638,68 @@ section.studio-about > figure.mountain {
   .run-actions a, #copy-case { font-size: .74rem; }
   #copy-case::before { display: none; }
 }
+
+/* Keep the role choices inside the existing project finder. */
+.hero-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem 1rem;
+  margin-top: .65rem;
+}
+.hero-shortcuts .stack-shortcut { margin: 0; }
+#browse-roles {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0;
+  font: 600 .91rem/1.4 var(--font);
+  color: var(--hero-accent);
+  border: none;
+  background: transparent;
+}
+#browse-roles:hover { text-decoration: underline; text-underline-offset: .25em; }
+#browse-roles:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.role-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .8rem;
+}
+.role-picks button {
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  padding: .43rem .72rem;
+  font: 600 .83rem/1.35 var(--font);
+  min-height: 2.35rem;
+  cursor: pointer;
+}
+.role-picks button:hover { border-color: var(--accent); }
+.role-picks button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+.role-example {
+  padding: 1rem 1.2rem .8rem;
+  border: 1px solid var(--line);
+  border-inline-start: .25rem solid var(--accent);
+  border-radius: .85rem;
+  background: var(--soft);
+  margin-block: .85rem;
+}
+.role-example h3 { margin: 0; font: 500 1.55rem/1.15 var(--display); }
+.role-example p { margin: .42rem 0 .3rem; color: var(--ink); line-height: 1.5; }
+.role-example div { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; }
+.role-example a { padding: .35rem 0; text-decoration: underline; font-size: .9rem; }
+.role-example a:hover { color: var(--ink); }
+.finder:has(.role-example:not([hidden])) ul { max-height: none; }
+@media (max-height: 52rem) {
+  .finder { padding: 1rem 1.25rem; max-height: 92dvh; }
+  .finder header { margin-bottom: .4rem; }
+  .role-example { padding: .8rem .92rem .5rem; margin-block: .6rem; }
+  .finder #matches a { padding-block: .5rem; }
+}
+@media (max-width: 34rem) {
+  .role-picks button { padding-inline: .55rem; font-size: .8rem; }
+  .role-example { padding: .85rem; }
+  .role-example h3 { font-size: 1.35rem; }
+  #browse-roles { font-size: .86rem; }
+}

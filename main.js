@@ -305,12 +305,45 @@
         url: lab ? item.getAttribute("href") : "#" + item.id
       };
     });
+    // The portfolio itself is the HTML and CSS example in the developer stack.
+    index.push({
+      name: "Portfolio website",
+      group: "Developer stack",
+      title: "portfolio website",
+      keywords: searchText(["portfolio website dkupratis-debug.github.io", ...(technologies.get("dkupratis-debug.github.io") || [])].join(" ")),
+      url: "#portfolio-source"
+    });
+
+    // Each list starts with the example shown in the finder. Search stays local.
+    var roles = [
+      { name: "software engineering", aliases: ["software engineer", "software developer"],
+        projects: ["#ticket-triage", "#invoice-reconciliation", "#status-monitor-project", "#project-flaskappenhanced"] },
+      { name: "qa automation", aliases: ["qa engineer", "quality assurance", "test automation"],
+        projects: ["#ci-regression-report", "#project-playwright-qa-demo", "#project-api-test-suite", "#project-support-qa-toolkit"] },
+      { name: "support engineering", aliases: ["support engineer", "technical support"],
+        projects: ["#status-monitor-project", "#ticket-triage", "#project-log-watcher", "#project-support-qa-toolkit"] }
+    ];
+    var picks = Array.from(document.querySelectorAll("#finder [data-role-query]"));
+    var examples = Array.from(document.querySelectorAll("#finder [data-focus-role]"));
+    function roleFor(phrase) {
+      return roles.find(function (role) {
+        return role.name === phrase || role.aliases.includes(phrase);
+      });
+    }
+    index.forEach(function (item) {
+      roles.forEach(function (role) {
+        if (role.projects.includes(item.url)) {
+          item.keywords += " " + [role.name, ...role.aliases].join(" ");
+        }
+      });
+    });
     new Set(index.map(function (item) { return item.group; })).forEach(function (group) {
       category.add(new Option(group, group));
     });
 
     function search() {
       var phrase = searchText(query.value);
+      var role = roleFor(phrase);
       var terms = phrase.split(" ");
       var access = terms.includes("access");
       var filtered = index.map(function (item) {
@@ -324,9 +357,17 @@
         };
       }).filter(function (item) {
         return (!category.value || item.group === category.value) &&
-          terms.every(function (term) { return item.keywords.includes(term); });
+          (role ? role.projects.includes(item.url) : terms.every(function (term) { return item.keywords.includes(term); }));
       }).sort(function (a, b) {
+        if (role) return role.projects.indexOf(a.url) - role.projects.indexOf(b.url);
         return Number(b.title === phrase) - Number(a.title === phrase);
+      });
+      picks.forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset.roleQuery.toLowerCase() === role?.name));
+      });
+      examples.forEach(function (example) {
+        example.hidden = example.dataset.focusRole.toLowerCase() !== role?.name ||
+          filtered[0]?.url !== role?.projects[0];
       });
       results.replaceChildren();
       filtered.forEach(function (item) {
@@ -355,6 +396,26 @@
       finder.showModal();
     }
 
+    picks.forEach(function (button) {
+      button.addEventListener("click", function () {
+        query.value = button.getAttribute("aria-pressed") === "true" ? "" : button.dataset.roleQuery;
+        search();
+      });
+    });
+    examples.forEach(function (example) {
+      example.addEventListener("click", function (event) {
+        if (event.target.closest("a") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) finder.close();
+      });
+    });
+    var browseRoles = document.getElementById("browse-roles");
+    if (browseRoles) {
+      browseRoles.hidden = false;
+      browseRoles.addEventListener("click", function () {
+        showFinder();
+        picks[0]?.click();
+        picks[0]?.focus();
+      });
+    }
     openFinder.hidden = false;
     openFinder.title = "Find a project (Ctrl or ⌘ + K, or /)";
     openFinder.setAttribute("aria-keyshortcuts", "Control+k Meta+k /");
