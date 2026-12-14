@@ -1,10 +1,63 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 
 const feed = readFileSync(new URL("../dave/feed.xml", import.meta.url), "utf8");
 const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(match => match[1]);
 const channel = feed.split("<item>")[0];
+
+test("the homepage links directly to Follow and offers RSS separately", () => {
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const intro = home.split('id="tour-intro"')[1].split('<section class="run-card"')[0];
+  assert.match(intro, /href="https:\/\/github\.com\/dkupratis-debug"[^>]*>Follow on GitHub/);
+  assert.match(intro, /id="github-hint">Select <strong>Follow<\/strong> under my photo/);
+  assert.match(intro, /href="\/dave\/">get project notes by RSS/);
+});
+
+test("all valid notes appear, and the reader rejects off-site or credentialed links", async () => {
+  const script = readFileSync(new URL("../dave/follow.js", import.meta.url), "utf8");
+  const element = () => ({
+    children: [], addEventListener() {},
+    get childElementCount() { return this.children.length; },
+    append(...children) { this.children.push(...children); },
+    replaceChildren(fragment) { this.children = fragment.children; },
+  });
+  const stories = element();
+  const page = field(channel, "link");
+  const withUser = new URL(page);
+  withUser.username = "fictional";
+  const extra = ["http://dkupratis-debug.github.io/", "https://example.org/",
+    withUser.href, "data:text/plain,fictional"];
+  const rows = [...items, ...extra.map(url => items[0].replace(field(items[0], "link"), url))];
+  const context = {
+    URL, navigator: {},
+    document: {
+      querySelector: () => ({ href: page }),
+      getElementById: id => id === "stories" ? stories : element(),
+      createDocumentFragment: element, createElement: element,
+    },
+    DOMParser: class {
+      parseFromString() {
+        return {
+          querySelector: () => null,
+          querySelectorAll: () => rows.map(item => ({
+            querySelector: tag => ({ textContent: field(item, tag) }),
+          })),
+        };
+      }
+    },
+    fetch: async (url, options) => {
+      assert.equal(url, "./feed.xml");
+      assert.equal(options.redirect, "error");
+      assert.equal(options.credentials, "omit");
+      return { ok: true, text: async () => feed };
+    },
+  };
+  await runInNewContext(script, context);
+  assert.deepEqual(stories.children.map(post => post.children[1].children[0].href),
+    items.map(item => field(item, "link")));
+});
 
 test("the offline demonstrations link to public repos and omit account and asset aliases", () => {
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -61,8 +114,8 @@ test("updates have stable public identifiers and newest-first dates", () => {
     field(item, "title");
     field(item, "description");
     const link = new URL(field(item, "link"));
-    assert.ok(link.origin === "https://dkupratis-debug.github.io" ||
-      (link.origin === "https://github.com" && link.pathname.startsWith("/dkupratis-debug/")));
+    assert.equal(link.origin, "https://dkupratis-debug.github.io");
+    assert.equal(link.username + link.password, "");
     const id = field(item, "guid");
     assert.match(id, /^https:\/\/github\.com\/dkupratis-debug\/[\w.-]+\/pull\/\d+$/);
     assert.ok(!ids.has(id), `Duplicate update ${id}`);

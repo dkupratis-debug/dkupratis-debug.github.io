@@ -1,7 +1,33 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { nextFrame, parseStop, stopLink } from "../tour.mjs";
+import { nextFrame, overviewRows, parseStop, stopLink } from "../tour.mjs";
+import { sample, compareIds } from "../labs/ci-coverage/model.mjs";
 import { replay } from "../labs/signal-replay/model.mjs";
+
+test("overview shows only tests that ran until the user compares IDs", () => {
+  const [a, b] = overviewRows(false);
+  assert.deepEqual([a.passed, b.passed], [12, 9]);
+  for (const row of [a, b]) {
+    assert.equal(row.slots.length, row.passed);
+    assert.ok(row.slots.every(Boolean));
+  }
+});
+
+test("the overview gaps match the three checkout IDs in the full lab", () => {
+  const before = overviewRows(false);
+  const [a, b] = overviewRows(true);
+  const comparison = compareIds(sample.baseline, sample.candidate);
+  assert.equal(a.slots.length, b.slots.length);
+  assert.equal(b.slots.filter(Boolean).length, b.passed);
+  const missing = comparison.rows.filter((_, index) => !b.slots[index]);
+  assert.deepEqual(missing, comparison.rows.filter(row => row.state === "missing"));
+  assert.deepEqual(missing.map(row => row.id.split("::")[1]), [
+    "test_checkout_completes_with_thank_you[chromium]",
+    "test_checkout_requires_first_name[chromium]",
+    "test_checkout_requires_postal_code[chromium]",
+  ]);
+  assert.deepEqual(overviewRows(false), before);
+});
 
 test("the tour visits each example and stops on the last comparison", () => {
   const frames = [
