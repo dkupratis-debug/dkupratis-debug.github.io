@@ -40,6 +40,44 @@ body {
 
 .lab-shell > * { min-width: 0; }
 
+.lab-shell > nav.lab-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.lab-nav .lab-notes { margin-inline-start: auto; }
+.lab-shell > nav .lab-follow {
+  background: var(--lab-accent);
+  border-color: var(--lab-accent);
+  color: var(--lab-accent-ink);
+  gap: .45rem;
+}
+.lab-shell > nav .lab-follow:hover {
+  color: var(--lab-accent-ink);
+  background: #ffe1a9;
+  text-decoration: underline;
+}
+@media (max-width: 48rem) {
+  .lab-shell > nav.lab-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab-shell > nav.lab-nav a {
+    margin: 0;
+    padding-inline: .35rem;
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(.72rem, 3vw, .82rem);
+  }
+  .lab-nav .lab-follow:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 26rem) {
+  .lab-nav .lab-follow { line-height: 1.25; }
+}
+
+
 a { color: var(--lab-accent); text-underline-offset: .23em; }
 .lab-shell > nav a {
   display: inline-flex;

@@ -12,6 +12,7 @@ const skippedPanel = find("skipped-lines");
 const form = find("timeline-form");
 let parsed = { events: [], skipped: [] };
 let visibleEvents = [];
+let builtInput = null;
 
 function renderEvent(event) {
   const row = document.createElement("li");
@@ -35,33 +36,23 @@ function renderEvent(event) {
   return row;
 }
 
-function renderTimeline({ animate = false } = {}) {
+function renderTimeline({ animate = false, notice } = {}) {
   visibleEvents = filterEvents(parsed.events, level.value, source.value);
   list.classList.toggle("timeline-rebuilt", animate);
   list.replaceChildren(...visibleEvents.map(renderEvent));
   const skippedCount = parsed.skipped.length;
   const skippedText = skippedCount === 1 ? "1 line skipped." : `${skippedCount} lines skipped.`;
-  summary.textContent = `Showing ${visibleEvents.length} of ${parsed.events.length} events. ${skippedText}`;
+  summary.textContent = notice ?? `Showing ${visibleEvents.length} of ${parsed.events.length} events. ${skippedText}`;
   find("timeline-empty").hidden = parsed.events.length === 0 || visibleEvents.length !== 0;
   find("timeline-export-actions").hidden = visibleEvents.length === 0;
   if (visibleEvents.length === 0) exportPanel.hidden = true;
-  if (!exportPanel.hidden) writeExport();
+  if (exportPanel.hidden) exportContent.value = "";
+  else writeExport();
 }
 
-function buildTimeline() {
+function replaceTimeline(result, notice) {
+  parsed = result;
   exportPanel.hidden = true;
-  try {
-    parsed = parseLogs(input.value);
-  } catch (error) {
-    if (!(error instanceof RangeError)) throw error;
-    parsed = { events: [], skipped: [] };
-    renderTimeline();
-    summary.textContent = error.message;
-    find("timeline-filters").hidden = true;
-    skippedPanel.hidden = true;
-    return;
-  }
-
   const sources = [...new Set(parsed.events.map((event) => event.source))].sort();
   source.replaceChildren(new Option("Any source", ""), ...sources.map((name) => new Option(name, name)));
   level.value = "";
@@ -74,10 +65,33 @@ function buildTimeline() {
     row.textContent = `Line ${line}: ${reason}`;
     return row;
   }));
-  renderTimeline({ animate: true });
-  if (parsed.events.length === 0 && parsed.skipped.length === 0) {
-    summary.textContent = "Add a log line or load the fictional incident to begin.";
+  renderTimeline({ animate: parsed.events.length > 0, notice });
+}
+
+function buildTimeline() {
+  const text = input.value;
+  let result;
+  try {
+    result = parseLogs(text);
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    builtInput = null;
+    replaceTimeline({ events: [], skipped: [] }, error.message);
+    return;
   }
+  builtInput = text;
+  replaceTimeline(result, text.trim() ? undefined : "Add a log line or load the fictional incident to begin.");
+}
+
+// Check again at export in case the browser restored a field without firing input.
+function isCurrent() {
+  if (builtInput === null) return false;
+  if (input.value !== builtInput) {
+    builtInput = null;
+    replaceTimeline({ events: [], skipped: [] }, "Logs changed. Build the timeline again before exporting.");
+    return false;
+  }
+  return true;
 }
 
 function writeExport() {
@@ -94,14 +108,18 @@ form.addEventListener("submit", (event) => {
   buildTimeline();
 });
 find("load-sample").addEventListener("click", loadSample);
+input.addEventListener("input", isCurrent);
 level.addEventListener("change", () => renderTimeline());
 source.addEventListener("change", () => renderTimeline());
 find("prepare-export").addEventListener("click", () => {
+  if (!isCurrent() || !visibleEvents.length) return;
   writeExport();
   exportPanel.hidden = false;
   exportContent.focus();
 });
 find("download-export").addEventListener("click", () => {
+  if (!isCurrent() || exportPanel.hidden || !visibleEvents.length) return;
+  writeExport();
   const download = document.createElement("a");
   const url = URL.createObjectURL(new Blob([exportContent.value], { type: "text/markdown;charset=utf-8" }));
   download.href = url;

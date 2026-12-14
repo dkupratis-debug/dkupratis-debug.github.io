@@ -45,3 +45,57 @@ test("keeps parsing within the advertised input limits", () => {
   assert.throws(() => parseLogs("x".repeat(120_001)), /120,000 characters/);
   assert.throws(() => parseLogs("x\n".repeat(500)), /500 lines/);
 });
+
+test("editing logs clears the previous timeline and prevents stale downloads until a rebuild", async (t) => {
+  const controls = new Map();
+  function element() {
+    return {
+      value: "", children: [], classList: { toggle() {} }, focus() {}, click() {}, remove() {},
+      addEventListener(type, fn) { this[type] = fn; },
+      append(...items) { this.children.push(...items); },
+      replaceChildren(...items) { this.children = items; },
+    };
+  }
+  function get(id) {
+    if (!controls.has(id)) controls.set(id, element());
+    return controls.get(id);
+  }
+  globalThis.document = { getElementById: get, createElement: element, body: element() };
+  globalThis.window = { location: { search: "" }, setTimeout() {} };
+  globalThis.Option = class { constructor(text, value) { Object.assign(this, { text, value }); } };
+  t.after(() => { delete globalThis.document; delete globalThis.window; delete globalThis.Option; });
+  const download = t.mock.method(URL, "createObjectURL", () => "blob:test");
+  await import("../labs/incident-timeline/timeline.mjs");
+
+  const logs = get("log-input");
+  const preview = get("export-content");
+  get("load-sample").click();
+  get("prepare-export").click();
+  assert.match(preview.value, /Export timed out/);
+  get("level-filter").value = "ERROR";
+  get("level-filter").change();
+  assert.match(preview.value, /Showing 1 of 9/);
+  logs.value = "2026-12-11T18:00:00Z INFO queue New event";
+  logs.input();
+  assert.equal(preview.value, "");
+  assert.equal(get("timeline-export").hidden, true);
+  assert.equal(get("timeline-export-actions").hidden, true);
+  assert.equal(get("timeline-events").children.length, 0);
+  assert.equal(get("skipped-details").children.length, 0);
+  assert.equal(get("source-filter").children.length, 1);
+  assert.match(get("timeline-summary").textContent, /Build the timeline again/);
+  get("prepare-export").click();
+  get("download-export").click();
+  assert.equal(download.mock.callCount(), 0);
+
+  get("timeline-form").submit({ preventDefault() {} });
+  get("prepare-export").click();
+  assert.match(preview.value, /New event/);
+  assert.doesNotMatch(preview.value, /Export timed out/);
+  get("download-export").click();
+  assert.equal(await download.mock.calls[0].arguments[0].text(), preview.value);
+  logs.value = ""; // Simulate a restored field with no input event.
+  get("download-export").click();
+  assert.equal(preview.value, "");
+  assert.equal(download.mock.callCount(), 1);
+});

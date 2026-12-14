@@ -7,14 +7,18 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Compare two lists of test IDs in your browser. Explore how two passing Chromium runs lost three checkout checks.">
   <title>CI Coverage Diff | David Kupratis</title>
+  <link rel="alternate" type="application/rss+xml" title="David Kupratis project notes" href="/dave/feed.xml">
   <link rel="stylesheet" href="../lab.css">
   <link rel="stylesheet" href="coverage.css">
   <script type="module" src="coverage.mjs"></script>
 </head>
 <body>
   <main class="lab-shell">
-    <nav aria-label="Portfolio"><a href="/#labs">← Portfolio labs</a>
+    <nav class="lab-nav" aria-label="Portfolio">
+      <a href="/#labs">← Portfolio labs</a>
       <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs ↗</a>
+      <a class="lab-notes" href="/dave/">Project notes</a>
+      <a class="lab-follow" href="https://github.com/dkupratis-debug">Follow Dave on GitHub <span aria-hidden="true">↗</span></a>
     </nav>
     <header>
       <p class="lab-kicker">QA automation · Playwright</p>
@@ -57,9 +61,10 @@
     <section class="lab-panel" id="editor" aria-labelledby="editor-title" hidden>
       <h2 id="editor-title">Paste two test lists</h2>
       <p id="rules">Use one unique, case-sensitive test ID per line. Blank lines and outer whitespace are ignored. Each list allows up to 1,000 IDs and 120,000 characters. The comparison runs in this tab.</p>
+      <p id="id-privacy" class="lab-meta">Use fictional IDs without account details or credentials. Downloads include every ID, even when shared IDs are hidden.</p>
       <div class="fields">
-        <label>Baseline<textarea id="baseline" aria-describedby="rules error" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
-        <label>Candidate<textarea id="candidate" aria-describedby="rules error" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+        <label>Baseline<textarea id="baseline" aria-describedby="rules id-privacy error" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+        <label>Candidate<textarea id="candidate" aria-describedby="rules id-privacy error" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
       </div>
       <p role="alert" id="error"></p>
       <button type="button" class="lab-button" id="compare">Compare test IDs</button>

@@ -44,6 +44,18 @@ if (navigator.share) {
   });
 }
 
+// A note may cite only a numbered change in one of my public projects.
+function sourceLink(guid) {
+  const match = /^https:\/\/github\.com\/dkupratis-debug\/([a-z0-9][a-z0-9._-]*)\/pull\/([1-9][0-9]*)$/i.exec(guid || "");
+  if (!match) return null;
+  const link = document.createElement("a");
+  link.className = "source-link";
+  link.href = guid;
+  link.textContent = "View changes on GitHub";
+  link.setAttribute("aria-label", link.textContent + " for " + match[1] + " in pull request " + match[2]);
+  return link;
+}
+
 async function displayUpdates() {
   const response = await fetch("./feed.xml", { cache: "no-cache", credentials: "omit", redirect: "error" });
   if (!response.ok) return;
@@ -75,6 +87,8 @@ async function displayUpdates() {
     const description = document.createElement("p");
     description.textContent = value("description");
     post.append(time, heading, description);
+    const source = sourceLink(value("guid"));
+    if (source) post.append(source);
     posts.append(post);
   }
   if (posts.childElementCount) document.getElementById("stories").replaceChildren(posts);

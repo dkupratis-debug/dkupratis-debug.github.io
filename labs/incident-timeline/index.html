@@ -7,13 +7,18 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Turn mixed support logs into a UTC timeline you can filter and export as Markdown.">
   <title>Incident Log Explorer | David Kupratis</title>
+  <link rel="alternate" type="application/rss+xml" title="David Kupratis project notes" href="/dave/feed.xml">
   <link rel="stylesheet" href="../lab.css">
   <link rel="stylesheet" href="./timeline.css">
   <script type="module" src="./timeline.mjs"></script>
 </head>
 <body>
   <main class="lab-shell timeline-shell">
-    <nav aria-label="Portfolio"><a href="../../#labs">← Portfolio labs</a></nav>
+    <nav class="lab-nav" aria-label="Portfolio">
+      <a href="/#labs">← Portfolio labs</a>
+      <a class="lab-notes" href="/dave/">Project notes</a>
+      <a class="lab-follow" href="https://github.com/dkupratis-debug">Follow Dave on GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
     <header class="lab-intro">
       <p class="lab-kicker">Support engineering</p>
       <h1>Incident Log Explorer</h1>
@@ -38,8 +43,8 @@
       <h2 id="input-heading" tabindex="-1">Log input</h2>
       <label for="log-input">Timestamp, level, source, and message</label>
       <p class="lab-meta" id="log-format"><code>2026-12-11T18:12:04Z ERROR worker Export timed out</code></p>
-      <textarea id="log-input" rows="8" aria-describedby="log-format log-privacy" spellcheck="false" autocapitalize="off"></textarea>
-      <p class="lab-meta" id="log-privacy">Timestamps need a time zone. The tool processes logs in this tab.</p>
+      <p class="lab-meta" id="log-privacy">Use fictional logs with a time zone. Leave out credentials and customer details. This tab processes the logs locally. Downloads include the visible messages and sources.</p>
+      <textarea id="log-input" rows="8" aria-describedby="log-format log-privacy" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
       <div class="lab-actions">
         <button class="lab-button" id="load-sample" type="button">Load fictional incident</button>
         <button class="lab-button" type="submit">Build timeline</button>
@@ -78,7 +83,7 @@
     <section class="lab-panel timeline-export" id="timeline-export" aria-labelledby="export-heading" hidden>
       <h2 id="export-heading">Markdown handoff</h2>
       <label for="export-content">Report from the visible timeline</label>
-      <textarea id="export-content" rows="8" readonly spellcheck="false"></textarea>
+      <textarea id="export-content" rows="8" readonly spellcheck="false" autocomplete="off"></textarea>
       <div class="lab-actions">
         <button class="lab-button" type="button" id="download-export">Download Markdown</button>
       </div>

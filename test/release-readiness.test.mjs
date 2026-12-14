@@ -72,3 +72,50 @@ test('the fictional retest does not replace a result with verified evidence alre
     ...idempotency, status: 'pass', evidence: 'Verified manually in staging.',
   }), undefined);
 });
+
+test('restored form values require review before exporting a release handoff', async t => {
+  const controls = new Map();
+  const cards = [];
+  function element() {
+    return {
+      dataset: {}, append() {}, setAttribute() {}, click() {}, remove() {},
+      addEventListener(type, handler) { this[type] = handler; },
+    };
+  }
+  function get(selector) {
+    if (!controls.has(selector)) controls.set(selector, element());
+    return controls.get(selector);
+  }
+  get('#gate-template').content = {
+    cloneNode() {
+      const card = { select: element(), textarea: element() };
+      cards.push(card);
+      return { querySelector: selector => card[selector] ?? element() };
+    },
+  };
+  globalThis.document = { querySelector: get, createElement: element, body: element() };
+  globalThis.window = { location: { search: '' } };
+  t.after(() => { delete globalThis.document; delete globalThis.window; });
+  const download = t.mock.method(URL, 'createObjectURL', () => 'blob:test');
+  t.mock.method(globalThis, 'setTimeout', () => {});
+  await import('../labs/release-readiness/release.mjs');
+
+  // The result changed without an event. Evidence from the old block cannot clear the gate.
+  cards[1].select.value = 'pass';
+  get('#download-handoff').click();
+  assert.equal(download.mock.callCount(), 0);
+  assert.equal(cards[1].textarea.value, '');
+  assert.equal(get('#release-verdict').textContent, 'Waiting for evidence');
+  assert.match(get('#action-status').textContent, /Review the updated results/);
+
+  cards[1].textarea.value = 'Fictional retest passed.';
+  get('#download-handoff').click();
+  assert.equal(download.mock.callCount(), 0);
+  assert.equal(get('#release-progress').value, 3);
+  get('#download-handoff').click();
+  const report = await download.mock.calls[0].arguments[0].text();
+  assert.match(report, /Fictional retest passed/);
+  assert.doesNotMatch(report, /A viewer can see the assignment control/);
+  get('#reset-release').click();
+  assert.equal(get('#release-verdict').textContent, 'Blocked');
+});
