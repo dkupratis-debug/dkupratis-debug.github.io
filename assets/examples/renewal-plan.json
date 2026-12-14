@@ -1,0 +1,47 @@
+{
+  "as_of": "2026-12-13T12:00:00Z",
+  "counts": {
+    "expired": 1,
+    "due": 2,
+    "upcoming": 1,
+    "later": 1
+  },
+  "unassigned": 2,
+  "items": [
+    {
+      "record": 2,
+      "state": "expired",
+      "expires_at": "2026-12-12T06:00:00Z",
+      "renew_at": "2026-11-28T06:00:00Z",
+      "owner_assigned": true
+    },
+    {
+      "record": 6,
+      "state": "due",
+      "expires_at": "2026-12-16T12:00:00Z",
+      "renew_at": "2026-12-06T12:00:00Z",
+      "owner_assigned": false
+    },
+    {
+      "record": 3,
+      "state": "due",
+      "expires_at": "2026-12-20T12:00:00Z",
+      "renew_at": "2026-12-13T12:00:00Z",
+      "owner_assigned": true
+    },
+    {
+      "record": 4,
+      "state": "upcoming",
+      "expires_at": "2027-01-17T12:00:00Z",
+      "renew_at": "2026-12-18T12:00:00Z",
+      "owner_assigned": false
+    },
+    {
+      "record": 5,
+      "state": "later",
+      "expires_at": "2027-03-01T10:00:00Z",
+      "renew_at": "2027-02-15T10:00:00Z",
+      "owner_assigned": true
+    }
+  ]
+}

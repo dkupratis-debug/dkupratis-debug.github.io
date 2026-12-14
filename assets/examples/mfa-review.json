@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-12-13",
+  "enabled": 6,
+  "disabled": 1,
+  "covered": 2,
+  "coverage_percent": 33.33,
+  "admin_uncovered": 1,
+  "counts": {
+    "covered": 2,
+    "gap": 1,
+    "expired": 1,
+    "exception": 1,
+    "unknown": 1
+  },
+  "next_actions": {
+    "check_enforcement": 1,
+    "check_enrollment": 1,
+    "review_exception": 1,
+    "verify_evidence": 1
+  },
+  "record_numbers": {
+    "gap": [
+      3
+    ],
+    "expired": [
+      5
+    ],
+    "exception": [
+      6
+    ],
+    "unknown": [
+      4
+    ]
+  }
+}

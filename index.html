@@ -572,6 +572,26 @@
       <p class="section-intro">Open a fictional example to see what the tool flags and what a reviewer would check.</p>
     </div>
     <div class="studio-security-grid">
+        <article class="studio-security-item reveal" id="certificate-renewal-planner" tabindex="-1" aria-labelledby="renewal-heading">
+          <h3 id="renewal-heading">Certificate Renewal Planner</h3>
+          <p>Sort an offline inventory by expiry date and identify renewals without owners.</p>
+          <details class="evidence">
+            <summary>Read the renewal plan</summary>
+            <p>In this five-record example, one entry expired and two are due. Two entries lack owners. One of them is already due, so counting both groups together would double-count it.</p>
+            <p>The tool reads dates and flags from a CSV. It never needs private keys. <a href="/assets/examples/renewal-plan.json">View the sample JSON</a></p>
+          </details>
+          <a class="studio-report-link" href="https://github.com/dkupratis-debug/certificate-renewal-planner">Get the planner on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="studio-security-item reveal" id="mfa-coverage-review" tabindex="-1" aria-labelledby="mfa-heading">
+          <h3 id="mfa-heading">MFA Coverage Review</h3>
+          <p>Compare enrollment with enforcement and check when an exception expires.</p>
+          <details class="evidence">
+            <summary>Inspect a coverage gap</summary>
+            <p>Only two of six enabled accounts have evidence of both controls. The admin at CSV record 4 needs verification. Moving the review forward one day expires an exception without changing coverage.</p>
+            <p>The report uses row numbers and excludes account aliases. <a href="/assets/examples/mfa-review.json">View the sample JSON</a></p>
+          </details>
+          <a class="studio-report-link" href="https://github.com/dkupratis-debug/mfa-coverage-review">Get the MFA review on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
       <article class="studio-security-item reveal" id="public-release-check" tabindex="-1" aria-labelledby="release-check-heading">
         <h3 id="release-check-heading">Public Release Check</h3>
         <p>Find common disclosures in support samples before sharing them publicly.</p>
