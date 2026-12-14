@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f7f6f1;
+  --surface: #fff;
+  --ink: #10263a;
+  --muted: #506275;
+  --accent: #086754;
+  --line: #ced7d7;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper:#0b131f; --surface:#132133; --ink:#f3f5f6; --muted:#afc1d0; --accent:#8be6cf; --line:#304153; }
+}
+* { box-sizing: border-box; }
+body { width: min(92%, 1050px); margin: auto; }
+h1,h2,h3,p { margin: 0; }
+h1,h2,h3 { line-height: 1.09; letter-spacing: -.05em; }
+a,button { color: var(--accent); font-weight: 650; text-underline-offset: .22em; }
+button,summary { cursor: pointer; }
+button { background: transparent; border: 0; font: inherit; padding: 0; }
+a:hover,button:hover,summary:hover { text-decoration: underline; text-underline-offset: .23em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+header, .brand, .actions, .actions a, .sharing, .sharing button, .heading, .rss, footer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .7rem;
+}
+[hidden] { display: none !important; }
+header,footer,.heading { justify-content: space-between; }
+header,footer { padding: 1.25rem 0; }
+.brand, .actions a, .reader, .rss, article a,footer a { text-decoration: none; }
+.brand { color: var(--ink); font-size: .96rem; }
+.brand span:first-child { padding: .46rem .6rem; background: var(--ink); color: var(--paper); border-radius: .55rem; letter-spacing: -.05em; }
+.sharing button,.rss { min-height: 42px; font-size: .92rem; font-weight: 650; gap: .45rem; }
+.notice:not(:empty), #feed-notice:not(:empty) { margin-bottom: .9rem; font-size: .86rem; color: var(--accent); }
+input { width: 100%; margin-bottom: 1rem; padding: .5rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 22px;
+  background: #101f30 url(/assets/img/colorado-model-railway-1320.jpg) right 50% / auto 116% no-repeat;
+  color: #fffaf0;
+}
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg,#101f30 0%,#101f30 32%,#101f30e6 41%,#101f3070 58%,transparent 79%);
+}
+.hero-copy { padding: clamp(1.5rem,4vw,3.5rem); }
+.eyebrow,time { font: 650 .76rem/1.45 ui-monospace,Consolas,monospace; color: var(--accent); letter-spacing: .09em; text-transform: uppercase; }
+.hero .eyebrow { color: #9ff2d6; }
+.signal { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: currentColor; margin-right: .5rem; }
+h1 { margin: .8rem 0; font: 500 clamp(3rem,6.2vw,4.7rem)/1.06 Georgia,serif; letter-spacing: -.055em; }
+.bio { max-width: 39ch; color: #e2ebf4; font-size: 1.06rem; text-wrap: pretty; }
+.actions { margin: 1.6rem 0 .8rem; }
+.actions a, .reader, aside button { border: 1px solid #ffffff85; font-size: .94rem; font-weight: 680; padding: .7rem 1rem; border-radius: .64rem; }
+.actions a { color: #fff; background: #101f30aa; min-height: 48px; }
+.actions .primary { color: #0c2730; background: #9ff2d6; border-color: transparent; }
+.actions .primary:focus-visible { outline-color: white; }
+#follow-hint { font-size: .82rem; color: #c5d6e6; }
+.updates { margin: 2.25rem 0 1.5rem; }
+.heading { padding-bottom: 1.2rem; }
+h2 { font-size: clamp(1.8rem,4vw,2.35rem); margin-top: .36rem; }
+.rss { align-self: end; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(255px,31%); align-items: start; gap: clamp(1.5rem,5vw,4rem); }
+article { position: relative; padding: 1.15rem 1.5rem 1.3rem 0; border-top: 1px solid var(--line); }
+article a { color: var(--ink); }
+article a::after { content: "↗"; position: absolute; right: 0; color: var(--accent); }
+h3 { font-size: 1.27rem; letter-spacing: -.032em; line-height: 1.24; }
+article h3 { margin: .3rem 0 .42rem; }
+article p, aside p, details { font-size: .93rem; color: var(--muted); }
+aside { background: var(--surface); border: 1px solid var(--line); padding: clamp(1.1rem,2vw,1.5rem); border-radius: 16px; }
+aside p:not(:empty) { margin: .55rem 0 1.1rem; }
+.reader,aside button { display: block; width: 100%; border-color: var(--line); margin-bottom: .65rem; text-align: center; }
+.reader { background: var(--ink); color: var(--paper); }
+.reader:focus-visible { outline-color: var(--ink); }
+summary { color: var(--ink); padding-top: .45rem; }
+details[open] p { margin-bottom: 0; }
+footer { border-top: 1px solid var(--line); font-size: .92rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .signal { animation: ring 2.1s ease-out 2; }
+  @keyframes ring { from { box-shadow: 0 0 0 0 #9ff2d689; } to { box-shadow: 0 0 0 10px #9ff2d600; } }
+}
+@media (max-width: 830px) {
+  .hero::before { background: linear-gradient(90deg,#101f30 0%,#101f30ee 38%,#101f3099 62%,transparent 100%); }
+}
+@media (max-width: 710px) {
+  .columns { grid-template-columns: 1fr; }
+  aside { grid-row: 1; }
+  .hero { background: #101f30 url(/assets/img/colorado-model-railway-720.jpg) center top / 100% auto no-repeat; }
+  .hero::before { background: linear-gradient(0deg, #101f30 0%, transparent 100%) top / 100% 18vw no-repeat; top: 35vw; }
+  .hero-copy { padding: 2rem 1.3rem 1.55rem; margin-top: 52vw; background: #101f30; }
+  .bio { max-width: none; }
+  h1 { font-size: clamp(2.2rem,9.6vw,3.5rem); }
+  .actions a { padding: .6rem .7rem; font-size: .86rem; }
+  .actions { gap: .55rem; margin-top: 1rem; }
+  .updates { margin-top: 1.75rem; }
+  header { padding: .8rem 0; }
+  .sharing { gap: .54rem; }
+  .brand,.sharing button { font-size: .81rem; gap: .38rem; }
+}
+@media (max-width: 380px) {
+  .actions a { width: 100%; justify-content: center; }
+  .sharing svg { display: none; }
+}

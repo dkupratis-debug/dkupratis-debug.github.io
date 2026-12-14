@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>David Kupratis · Project updates</title>
+    <link>https://dkupratis-debug.github.io/dave/</link>
+    <description>New demos and engineering notes from Dave Kupratis on software testing, monitoring and support tools.</description>
+    <language>en-US</language>
+    <atom:link href="https://dkupratis-debug.github.io/dave/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Mon, 14 Dec 2026 01:50:13 GMT</lastBuildDate>
+    <item>
+      <title>When one successful check looks like 100% uptime</title>
+      <link>https://dkupratis-debug.github.io/status-monitor/#example</link>
+      <guid isPermaLink="false">https://github.com/dkupratis-debug/status-monitor/pull/29</guid>
+      <pubDate>Mon, 14 Dec 2026 01:50:13 GMT</pubDate>
+      <description>Three fictional services passed every recorded check in a day. Use the timeline to spot the service checked only once and the one that slowed down.</description>
+    </item>
+    <item>
+      <title>Share an exact step from the ticket triage demo</title>
+      <link>https://dkupratis-debug.github.io/#tour-triage/1</link>
+      <guid isPermaLink="false">https://github.com/dkupratis-debug/dkupratis-debug.github.io/pull/25</guid>
+      <pubDate>Sat, 12 Dec 2026 16:48:37 GMT</pubDate>
+      <description>Open the railway tour at a fictional agent correction. Step through the triage decision, then copy a link that takes a teammate straight to the same example.</description>
+    </item>
+    <item>
+      <title>Two passing test runs, three missing checkout tests</title>
+      <link>https://dkupratis-debug.github.io/labs/ci-coverage/</link>
+      <guid isPermaLink="false">https://github.com/dkupratis-debug/dkupratis-debug.github.io/pull/24</guid>
+      <pubDate>Fri, 11 Dec 2026 22:33:37 GMT</pubDate>
+      <description>Compare the test IDs from two recorded Chromium runs in CI Coverage Diff. Find the missing checkout cases and simulate restoring them, or compare your own lists locally.</description>
+    </item>
+  </channel>
+</rss>
