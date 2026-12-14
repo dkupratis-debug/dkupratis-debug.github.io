@@ -11,7 +11,7 @@ Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupr
 
 The [short profile page](https://dkupratis-debug.github.io/dave/) links to GitHub, LinkedIn and Feedly. Readers can copy the [RSS address](dave/feed.xml) or import the [OPML file](dave/david-kupratis.opml). Following happens in the visitor’s chosen app. This site stores no subscriber list.
 
-To publish an update, prepend an item to `dave/feed.xml` with a portfolio link, a stable GUID from the merged pull request, the UTC publication date and a plain text description. Update `lastBuildDate` and run the tests below. The profile page shows the three newest items. The fallback demo links also work with JavaScript off.
+To publish an update, prepend an item to `dave/feed.xml` with a portfolio link, a stable GUID from the merged pull request, the UTC publication date and a plain text description. Update `lastBuildDate` and run the tests below. The homepage links directly to GitHub. The profile page shows all valid project notes, newest first, and only accepts links to this portfolio over HTTPS. The fallback demo links also work with JavaScript off.
 
 ## Homepage tour
 

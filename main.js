@@ -240,10 +240,24 @@
   }
 
   if (document.getElementById("tour-nav")) {
-    import("./tour.mjs").then(function (module) { module.mountTour(); }).catch(function () {
+    import("./tour.mjs?v=108962181444").then(function (module) { module.mountTour(); }).catch(function () {
       // Existing demo links and the project index work without the optional tour.
     });
     addWeather(document.getElementById("snow"), document.getElementById("yard-motion"));
+    var motion = document.getElementById("train-motion");
+    var train = document.querySelector(".sunset");
+    var stopped = false;
+    function syncTrain() {
+      motion.hidden = reduce.matches;
+      train.classList.toggle("running", !reduce.matches && !document.hidden && !stopped);
+      motion.title = stopped ? "Resume train" : "Pause train";
+      motion.setAttribute("aria-label", motion.title);
+      motion.querySelector("path").setAttribute("d", stopped ? "M4 2 14 8 4 14Z" : "M4 2h3v12H4zm5 0h3v12H9z");
+    }
+    motion.addEventListener("click", function () { stopped = !stopped; syncTrain(); });
+    if (reduce.addEventListener) reduce.addEventListener("change", syncTrain);
+    document.addEventListener("visibilitychange", syncTrain);
+    syncTrain();
   }
 
   // Build the index from the visible work so a new project never needs a second listing.

@@ -53,6 +53,50 @@ export function nextFrame(stop, step) {
   return stop === "coverage" ? null : [stops[stops.indexOf(stop) + 1], 0];
 }
 
+// Start in run order, then line up the same IDs. A gap means unobserved, not failed.
+export function overviewRows(aligned) {
+  const checks = diff.rows.map(row => row.state !== "missing");
+  return [
+    { label: "Run A", passed: diff.before, slots: diff.rows.map(row => row.state !== "added") },
+    { label: "Run B", passed: diff.after, slots: aligned ? checks : checks.filter(Boolean) },
+  ];
+}
+
+function mountComparison(byId) {
+  const grid = byId("run-grid");
+  const note = byId("run-note");
+  const compare = byId("compare-runs");
+  let aligned = false;
+  function draw() {
+    const lines = overviewRows(aligned).map(({ label, passed, slots }) => {
+      const line = document.createElement("div");
+      const caption = document.createElement("span");
+      caption.textContent = label + " · " + passed;
+      line.append(caption);
+      for (const present of slots) {
+        const cell = document.createElement("span");
+        cell.className = present ? "present" : "absent";
+        cell.setAttribute("aria-hidden", "true");
+        cell.textContent = present ? "✓" : "−";
+        line.append(cell);
+      }
+      return line;
+    });
+    grid.replaceChildren(...lines);
+    byId("run-card").classList.toggle("aligned", aligned);
+    note.textContent = aligned
+      ? diff.missing + " checkout tests missing — order completion, first name and postal code."
+      : "I left one group of tests out of Run B. See if you can identify it.";
+    compare.textContent = aligned ? "Reset comparison" : "Compare test IDs";
+  }
+  compare.addEventListener("click", () => {
+    aligned = !aligned;
+    draw();
+  });
+  draw();
+  compare.hidden = grid.hidden = false;
+}
+
 export function mountTour() {
   const byId = id => document.getElementById(id);
   const hero = byId("top");
@@ -136,7 +180,7 @@ export function mountTour() {
     hero.dataset.view = stop;
     hero.classList.toggle("has-outcome", step > 0);
     byId("tour-intro").hidden = !home;
-    byId("mountain").hidden = !home;
+    byId("run-card").hidden = !home;
     project.hidden = home;
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.stop === stop)));
     clearTimeout(copyTimer);
@@ -266,6 +310,7 @@ export function mountTour() {
     const watcher = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) interrupt(); });
     watcher.observe(hero);
   }
+  mountComparison(byId);
   nav.hidden = false;
   restore();
 }

@@ -45,7 +45,7 @@ if (navigator.share) {
 }
 
 async function displayUpdates() {
-  const response = await fetch("./feed.xml", { cache: "no-cache" });
+  const response = await fetch("./feed.xml", { cache: "no-cache", credentials: "omit", redirect: "error" });
   if (!response.ok) return;
   const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
   if (xml.querySelector("parsererror")) return;
@@ -60,7 +60,8 @@ async function displayUpdates() {
       continue;
     }
     const date = new Date(value("pubDate"));
-    if (address.origin !== new URL(profile).origin || !Number.isFinite(date.getTime()) ||
+    if (address.protocol !== "https:" || address.origin !== new URL(profile).origin ||
+        address.username || address.password || !Number.isFinite(date.getTime()) ||
         !value("title") || !value("description")) continue;
     const post = document.createElement("article");
     const time = document.createElement("time");
@@ -75,7 +76,6 @@ async function displayUpdates() {
     description.textContent = value("description");
     post.append(time, heading, description);
     posts.append(post);
-    if (posts.childElementCount === 3) break;
   }
   if (posts.childElementCount) document.getElementById("stories").replaceChildren(posts);
 }
