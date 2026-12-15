@@ -2557,14 +2557,7 @@ section.studio-about > figure.mountain {
   .access-preview small,.access-preview b { font-size: .71rem; }
 }
 
-.hero-copy .stack-shortcut {
-  display: flex; align-items: center; width: fit-content; flex-wrap: wrap;
-  min-height: 44px; gap: .42rem; margin-block: .65rem 0;
-  color: #f7deaa; font: 600 .91rem/1.4 var(--font); text-decoration: none;
-}
-.stack-shortcut span { margin-inline-start: .35rem; }
-.stack-shortcut:hover span { text-decoration: underline; text-underline-offset: .25em; }
-.stack-shortcut img, .stack-row img {
+.stack-row img {
   display: block; flex: none; object-fit: contain; padding: 5px; background: #fff; border-radius: .55rem;
 }
 .stack-row img { width: 42px; height: 42px; padding: 6px; border: 1px solid var(--line); }
@@ -2597,8 +2590,6 @@ section.studio-about > figure.mountain {
 @media(max-width: 33rem) {
   .stack-row ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .stack-row a { flex-direction: column; align-items: start; gap: .5rem; padding: .72rem; font-size: .86rem; }
-  .hero-copy .stack-shortcut { gap: .29rem; font-size: .8rem; }
-  .stack-shortcut img { width: 28px; height: 28px; padding: 4px; }
 }
 
 /* Each link opens only the selected example or its result. */
@@ -2647,7 +2638,43 @@ section.studio-about > figure.mountain {
   gap: .3rem 1rem;
   margin-top: .65rem;
 }
-.hero-shortcuts .stack-shortcut { margin: 0; }
+.language-badges {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .42rem;
+}
+.hero-copy .language-badges a {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  min-height: 40px;
+  padding: .32rem .58rem .32rem .35rem;
+  font: 650 .87rem/1.3 var(--font);
+  border: 1px solid #678099;
+  border-radius: .68rem;
+  background: #0c1e32;
+  color: #f6fbff;
+  text-decoration: none;
+}
+.language-badges img { width: 25px; height: 25px; padding: 3px; border-radius: .35rem; background: white; }
+.hero-copy .language-badges a:is(:hover,:focus-visible) { border-color: var(--brass); background: #233952; }
+.hero-copy .all-tools { display: inline-flex; align-items: center; color: #f7deaa; min-height: 40px; font: 600 .91rem/1.4 var(--font); text-decoration: none; }
+.hero-copy .all-tools:hover { text-decoration: underline; }
+.hero-copy #github-hint { margin-top: 0; }
+.site-nav .journal-link { color: var(--accent); font-weight: 750; }
+#copy-role { color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: .5rem; cursor: pointer; min-height: 2.35rem; margin-bottom: .45rem; font: 600 .87rem var(--font); padding: .38rem .7rem; }
+#copy-role:hover { background: var(--soft); }
+#role-url { margin-bottom: .6rem; }
+@media (max-width: 31rem) {
+  .hero-copy .language-badges { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-copy .language-badges a { min-height: 44px; }
+  .hero-copy .all-tools { font-size: .86rem; }
+  .site-nav a { padding-inline: .08rem; }
+}
+@media (max-width: 24rem) {
+  .site-nav a { font-size: .69rem; }
+}
 #browse-roles {
   cursor: pointer;
   min-height: 44px;

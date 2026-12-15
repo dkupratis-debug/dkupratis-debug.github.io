@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The log reader that got in the way · Dave Kupratis</title>
+<meta name="description" content="My Python log watcher could block the file replacement it was supposed to detect on Windows. The fix came down to what I kept between reads.">
+<link rel="canonical" href="https://dkupratis-debug.github.io/journal/windows-log-rotation/">
+<link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/journal/journal.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dkupratis-debug.github.io/journal/windows-log-rotation/">
+<meta property="og:title" content="The log reader that got in the way · Dave Kupratis">
+<meta property="og:description" content="My Python log watcher could block the file replacement it was supposed to detect on Windows. The fix came down to what I kept between reads.">
+<meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="David Kupratis">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="/"><span>DK</span> Dave Kupratis</a>
+<nav aria-label="Primary"><a href="/">Portfolio</a><a href="/journal/">Blog</a><a href="/dave/#rss">RSS</a><a class="follow" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap article">
+<article>
+<a class="back" href="/journal/">← Engineering journal</a>
+<p class="tag">Python on Windows <span>·</span> <time datetime="2026-12-14">Dec 14, 2026</time></p>
+<h1>The log reader that got in the way</h1>
+<p class="standfirst">My Python log watcher could block the file replacement it was supposed to detect on Windows. The fix came down to what I kept between reads.</p>
+<p class="byline">By Dave Kupratis</p>
+<figure><div class="chart log" role="img" aria-label="Each polling cycle opens and reads app.log, saves the byte offset and closes the file before the wait. During the wait the writer can replace the file."><div aria-hidden="true"><div class="legend"><span>Windows</span><span>app.log</span></div><div class="sequence"><span>Open</span> → <span>Read</span> → <span>Close</span></div><div class="finding"><b>Wait</b> File can rotate</div></div></div><figcaption>The reader keeps its place in memory. The test replaces the file during the pause.</figcaption></figure>
+<div class="body">
+<p>A log watcher spends most of its time waiting. What it holds on to while it waits can matter more than the code that reads the next line.</p>
+<p>In <a href="https://github.com/dkupratis-debug/log-watcher/blob/88ffbed929e13016069fdf7df1490ad8352649ac/src/logwatcher/follow.py#L74-L102">the earlier version of Log Watcher</a>, the reader kept a file handle open between polls. That made the next read straightforward. On Windows, an open handle can prevent another process from replacing the file. The reader could interfere with the very operation it needed to observe.</p>
+<h2>Give the writer a turn</h2>
+<p>I changed the reader to open the path at the start of each poll and close the handle before waiting. The part I needed to keep was the stream state. Here’s a shortened version of the <a href="https://github.com/dkupratis-debug/log-watcher/blob/04dabd532353bacada09d005bf255448a746ad17/src/logwatcher/follow.py#L81-L103">actual polling code</a>.</p>
+<pre><code>with opened:
+    self._sync(opened)
+    chunk = opened.read()
+    self._position = opened.tell()</code></pre>
+<p>The <code>with</code> block ends before the next wait. The reader retains a byte offset, a UTF-8 decoder and any unfinished line. A character can span two reads, and a line can arrive in pieces.</p>
+<h2>The name can stay the same</h2>
+<p>Imagine the last few characters in an old file are <code>ER</code>. The next file starts with <code>ROR</code>. Joining those fragments would manufacture a word that neither file contained.</p>
+<p>The <a href="https://github.com/dkupratis-debug/log-watcher/blob/04dabd532353bacada09d005bf255448a746ad17/src/logwatcher/follow.py#L127-L155">stream checks</a> look for changes in file identity, length and the saved prefix. When the stream changes, the old partial line and decoder state have to go, too.</p>
+<details><summary>What can polling still miss?</summary><p>A file that appears and disappears entirely between polls may never be seen. Releasing the handle gives the writer room to rotate. It does not guarantee delivery of every event.</p></details>
+<h2>Test the moment between reads</h2>
+<p>The <a href="https://github.com/dkupratis-debug/log-watcher/blob/04dabd532353bacada09d005bf255448a746ad17/tests/test_follow.py#L163-L185">replacement test</a> starts with an existing log containing “old”. During a simulated pause it replaces the file with one containing “rotated”. The test requires the new entry to appear and the old one to stay out of the output.</p>
+<p>I like this test because it controls the exact moment of replacement. It also exercises the filesystem. The <a href="https://github.com/dkupratis-debug/log-watcher/actions/runs/49368889264">CI run for the fix</a> covers Python 3.11 and 3.12 on both Windows and Ubuntu.</p>
+<div class="actions"><a class="btn" href="https://github.com/dkupratis-debug/log-watcher/pull/14">Read the patch and tests →</a><a href="/journal/">All articles</a></div>
+</div>
+</article>
+<nav aria-label="More reading" class="next"><span class="eyebrow">Read next</span><a href="/journal/missing-tests/">Both runs passed. Where did checkout go? →</a></nav>
+</main>
+<aside class="wrap subscribe" aria-label="Follow Dave">
+<div><h2>More from my workbench</h2><p>Follow me on GitHub for new demos. Get articles and project updates in your RSS reader.</p></div>
+<div class="actions"><a class="btn" href="https://github.com/dkupratis-debug">Follow Dave ↗</a><a href="/dave/#rss">Subscribe by RSS</a></div>
+</aside>
+<footer class="wrap"><span>David Kupratis · Durango, Colorado</span><a href="/">Portfolio</a><a href="/journal/">All articles</a><a href="/dave/feed.xml">RSS feed</a></footer>
+</body>
+</html>
