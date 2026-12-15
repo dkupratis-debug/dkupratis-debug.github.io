@@ -38,7 +38,13 @@
 <p class="eyebrow">David Kupratis &nbsp; / &nbsp; Durango, Colorado</p>
 <h1>Defensive <em>cybersecurity</em></h1>
 <p class="lead">I write Python tools that compare approved access with actual grants. This fictional review starts with a reassuring number. The total stayed the same.</p>
-<div class="actions"><a class="button" href="/labs/recovery-review/#access">Review the grants →</a><a href="https://github.com/dkupratis-debug/access-review-diff">View source ↗</a></div>
+<div class="actions role-actions">
+<a class="button" href="/labs/recovery-review/#access">Review the grants →</a>
+<div class="resources">
+<a href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf" type="application/pdf">Project brief (PDF)</a>
+<a href="https://github.com/dkupratis-debug/access-review-diff">View source <span aria-hidden="true">↗</span></a>
+</div>
+</div>
 </div>
 <section class="record" aria-label="Access Review Diff">
 <p class="label">Access Review Diff <span>Fictional export</span></p>
@@ -66,6 +72,15 @@
 <ul class="stack">
 <li><img src="/assets/stack/python.svg" width="23" height="23" alt="">Python</li>
 </ul>
+<section class="evidence" aria-labelledby="evidence-title">
+<p class="eyebrow">Security in practice</p>
+<h2 id="evidence-title">What if a row is incomplete?</h2>
+<p>One missing role stops the review. The test checks that the error report contains neither a partial list of privileged grants nor the invalid account ID.</p>
+<div class="resources">
+<a href="https://github.com/dkupratis-debug/access-review-diff/blob/317438106688aff28ede7a1e24e5621bf261cd86/access_review_diff/__main__.py#L38-L48">CSV handling</a>
+<a href="https://github.com/dkupratis-debug/access-review-diff/blob/317438106688aff28ede7a1e24e5621bf261cd86/tests/test_published_example.py#L30-L39">Invalid row test</a>
+</div>
+</section>
 <h2>Go deeper</h2>
 
 <ul class="read">

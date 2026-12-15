@@ -51,7 +51,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=3164d429988b" integrity="sha384-MWTUKZiLt9kSm9qxFp9H6tH95pD+DGD7KajIt88Zqxtgln8DIaR208xZaoNls4Ds">
+<link rel="stylesheet" href="/style.css?v=2b3e2ff54b7b" integrity="sha384-Kz4v9Ut71ST/RYqQYHMBEeMUjyeS1xb7mJmxyoTXxCBAAyIF8ifWXS5L1ZDLYEA7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -139,7 +139,7 @@
         <a class="all-tools" href="#skills">Developer stack ↓</a>
         <button type="button" id="browse-roles" aria-haspopup="dialog" aria-controls="finder" hidden>Projects by role <span aria-hidden="true">→</span></button>
       </div>
-      <p id="github-hint">Select <strong>Follow</strong> under my photo for new demos. <a href="/dave/#updates-title">Project notes</a> · <a href="/dave/#rss">RSS</a></p>
+      <p id="github-hint">Select <strong>Follow</strong> under my photo for demos and tests you can reuse. <a href="/dave/#updates-title">Project notes</a> · <a href="/dave/#rss">RSS</a></p>
     </div>
     <section class="run-card" aria-labelledby="run-question" id="run-card">
       <div class="case-options" id="case-options" role="group" aria-label="Choose an investigation" hidden>
@@ -573,7 +573,7 @@
 <section class="section portfolio-projects" aria-labelledby="projects">
   <div class="section-heading portfolio-section-heading">
     <h2 id="projects" tabindex="-1">Selected work</h2>
-    <p class="section-intro">Try the tools and trace each result back to a test.</p>
+    <p class="section-intro">Try a demo and see which test protects the data.</p>
   </div>
   <nav aria-label="Project walkthroughs by role" class="guide-links">
       <span>Walkthroughs</span>
@@ -606,6 +606,10 @@
 </dl>
 </section>
 <p class="project-stack">FastAPI &middot; PostgreSQL &middot; React &middot; TypeScript</p>
+<div class="project-check">
+<a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/56b37d4a32be4ee8fc4bab2e173f425792c71fba/tests/test_auth.py#L122-L171"><span class="check-mark" aria-hidden="true">✓</span>Permissions test<span class="sr"> for Ticket Triage Service</span> <span aria-hidden="true">↗</span></a>
+<p>Agents can open a ticket. Only an admin can close it.</p>
+</div>
 <p class="links">
 <a href="https://dkupratis-debug.github.io/ticket-triage-service/">Sign in to live demo</a>
 <a href="#case-ticket-triage">Case study<span class="sr"> for Ticket Triage Service</span></a>
@@ -638,6 +642,10 @@
 <h3 id="invoice-reconciliation-heading">Invoice Reconciliation</h3>
 <p>Compare two invoice exports in the browser. The sample finds <strong>2 matches and 5 invoices to review</strong>, including duplicate rows and amount or currency differences.</p>
 <p class="project-stack">JavaScript &middot; CSV &middot; Integer-cent arithmetic</p>
+<div class="project-check">
+<a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/afbbb35e857acd5ae41daf9bfdb8cda5fd59909d/reconcile.test.mjs#L52-L65"><span class="check-mark" aria-hidden="true">✓</span>CSV validation test<span class="sr"> for Invoice Reconciliation</span> <span aria-hidden="true">↗</span></a>
+<p>An invalid row produces a line number without repeating the row in the error.</p>
+</div>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/invoice-reconciliation/">Try the demo<span class="sr"> for Invoice Reconciliation</span></a>
 <a href="#case-invoice-reconciliation">Case study<span class="sr"> for Invoice Reconciliation</span></a>
@@ -659,6 +667,10 @@
 <h3 id="ci-regression-heading">CI Regression Report</h3>
 <p>Compare CI results by test ID to catch new failures, skipped checks, and lost coverage. Both recorded Chromium runs passed, and the report found <strong>3 missing checkout tests</strong> in the candidate run.</p>
 <p class="project-stack">Python &middot; JSON &middot; CI test reports</p>
+<div class="project-check">
+<a href="https://github.com/dkupratis-debug/ci-regression-report/blob/0cea83679d4a8d9724ce233a7760949c4a817bd7/tests/test_ci_regression_report.py#L116-L128"><span class="check-mark" aria-hidden="true">✓</span>Invalid input test<span class="sr"> for CI Regression Report</span> <span aria-hidden="true">↗</span></a>
+<p>An unknown test status stops the report. The error leaves out the test ID.</p>
+</div>
 <p class="links"><a class="demo-link" href="/labs/ci-coverage/">Compare runs in the browser</a> <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs and reproduction steps</a> <a href="/journal/missing-tests/">Why three tests disappeared</a> <a href="/assets/examples/ci-regression-report.txt">Read the example report</a> <a href="https://github.com/dkupratis-debug/ci-regression-report">Code<span class="sr"> for CI Regression Report</span></a></p>
 </div>
 </article>
@@ -672,6 +684,10 @@
 <h3 id="status-monitor-project-heading">Status Monitor</h3>
 <p>Compare <strong>24-hour and 7-day uptime</strong>, see when a service was last checked, and spot overdue results on the public dashboard.</p>
 <p class="project-stack">FastAPI &middot; PostgreSQL &middot; React &middot; TypeScript</p>
+<div class="project-check">
+<a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/tests/test_internal.py#L106-L131"><span class="check-mark" aria-hidden="true">✓</span>Limited output test<span class="sr"> for Status Monitor</span> <span aria-hidden="true">↗</span></a>
+<p>The scheduled check returns three counts and leaves out the monitored URLs.</p>
+</div>
 <p class="links">
 <a class="demo-link" href="/status-monitor/#example">Explore a fictional week<span class="sr"> in Status Monitor</span></a>
 <a href="/status-monitor/#simulate?scenario=outage&amp;step=2&amp;threshold=2">Compare incident rules</a>
@@ -1145,11 +1161,12 @@
 <dialog class="finder" id="finder" aria-labelledby="finder-title">
   <header><h2 id="finder-title">Find a project</h2><button type="button" class="btn" id="close-finder">Close</button></header>
   <label for="project-query">Search by project, role or technology</label>
-  <input type="search" id="project-query" placeholder="Try Docker, support engineer or access review" autocomplete="off" aria-controls="matches" aria-describedby="finder-keys" autofocus>
+  <input type="search" id="project-query" placeholder="Try API testing, SDET or cybersecurity" autocomplete="off" aria-controls="matches" aria-describedby="finder-keys" autofocus>
   <div class="role-picks" role="group" aria-label="Explore by role">
     <button type="button" data-role-query="Software engineering" aria-pressed="false">Software engineering</button>
     <button type="button" data-role-query="QA automation" aria-pressed="false">QA automation</button>
     <button type="button" data-role-query="Support engineering" aria-pressed="false">Support engineering</button>
+    <button type="button" data-role-query="Defensive security" aria-pressed="false">Defensive security</button>
   </div>
   <div class="finder-controls">
     <label for="project-group" class="sr">Project category</label>
@@ -1159,17 +1176,22 @@
   <section class="role-example" data-focus-role="Software engineering" hidden aria-label="Software engineering example">
     <h3>Ticket Triage Service</h3>
     <p>In this sample, rerunning triage preserves the agent’s category and priority.</p>
-    <div><a href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Replay a ticket <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Regression test <span aria-hidden="true">↗</span></a></div>
+    <div><a href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Replay a ticket <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Regression test <span aria-hidden="true">↗</span></a><a href="/software-engineer/">Read the walkthrough <span aria-hidden="true">→</span></a></div>
   </section>
   <section class="role-example" data-focus-role="QA automation" hidden aria-label="QA automation example">
     <h3>CI Regression Report</h3>
     <p>I skipped checkout in the second run. Comparing test IDs exposes the three missing checks.</p>
-    <div><a href="https://dkupratis-debug.github.io/labs/ci-coverage/">Compare the runs <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs <span aria-hidden="true">↗</span></a></div>
+    <div><a href="https://dkupratis-debug.github.io/labs/ci-coverage/">Compare the runs <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs <span aria-hidden="true">↗</span></a><a href="/qa-automation/">Read the walkthrough <span aria-hidden="true">→</span></a></div>
   </section>
   <section class="role-example" data-focus-role="Support engineering" hidden aria-label="Support engineering example">
     <h3>Status Monitor</h3>
     <p>One successful check in a day gives 100% observed uptime with only 0.35% coverage at five-minute intervals.</p>
-    <div><a href="https://dkupratis-debug.github.io/status-monitor/#example">Inspect coverage <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/tests/test_status.py#L225-L242">Coverage test <span aria-hidden="true">↗</span></a></div>
+    <div><a href="https://dkupratis-debug.github.io/status-monitor/#example">Inspect coverage <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/tests/test_status.py#L225-L242">Coverage test <span aria-hidden="true">↗</span></a><a href="/support-engineer/">Read the walkthrough <span aria-hidden="true">→</span></a></div>
+  </section>
+  <section class="role-example" data-focus-role="Defensive security" hidden aria-label="Defensive security example">
+    <h3>Access Review Diff</h3>
+    <p>Three grants were approved and three are active. In this fictional export, one account gained owner access.</p>
+    <div><a href="/labs/recovery-review/#access">Review access <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/access-review-diff/blob/317438106688aff28ede7a1e24e5621bf261cd86/tests/test_published_example.py#L21-L28">Reproduction test <span aria-hidden="true">↗</span></a><a href="/cybersecurity/">Read the walkthrough <span aria-hidden="true">→</span></a></div>
   </section>
   <button type="button" id="copy-role" aria-live="polite" hidden>Copy role link</button>
   <input type="text" id="role-url" aria-label="Select and copy this role link" readonly hidden>
@@ -1190,6 +1212,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>. <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/SECURITY.md#report-an-issue-privately">Report a security issue privately</a>.</p></footer>
-<script src="/main.js?v=152bba3e1d8f" integrity="sha384-FSu6Ph2P5v8yL51/I8iYYhFnNH0UFjbxEQMFzAxTFd8bfFf32bl+08Eze44ECVj/"></script>
+<script src="/main.js?v=d7161d970471" integrity="sha384-1xYdlwRxwl/eyTZuOg8IWQD+uDceah2RU4+Xyg9lvtHnFws9qagIjlk3FuizcRIO"></script>
 </body>
 </html>

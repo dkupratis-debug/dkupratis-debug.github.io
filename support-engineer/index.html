@@ -38,7 +38,13 @@
 <p class="eyebrow">David Kupratis &nbsp; / &nbsp; Durango, Colorado</p>
 <h1>Support <em>engineering</em></h1>
 <p class="lead">I’ve handled SAP escalations and cloud incidents. When a customer reports downtime and the dashboard says 100% uptime, my first question is how often we checked.</p>
-<div class="actions"><a class="button" href="/status-monitor/#example">Inspect the dashboard →</a><a href="https://github.com/dkupratis-debug/status-monitor">View source ↗</a></div>
+<div class="actions role-actions">
+<a class="button" href="/status-monitor/#example">Inspect the dashboard →</a>
+<div class="resources">
+<a href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf" type="application/pdf">Project brief (PDF)</a>
+<a href="https://github.com/dkupratis-debug/status-monitor">View source <span aria-hidden="true">↗</span></a>
+</div>
+</div>
 </div>
 <section class="record" aria-label="Status Monitor">
 <p class="label">Status Monitor <span>Fictional service</span></p>
@@ -68,6 +74,15 @@
 <li><img src="/assets/stack/fastapi.svg" width="23" height="23" alt="">FastAPI</li>
 <li><img src="/assets/stack/typescript.svg" width="23" height="23" alt="">TypeScript</li>
 </ul>
+<section class="evidence" aria-labelledby="evidence-title">
+<p class="eyebrow">Security in practice</p>
+<h2 id="evidence-title">What leaves the monitor?</h2>
+<p>The scheduled check returns just three counts. The test simulates one success and one failure, then checks the entire response for extra fields.</p>
+<div class="resources">
+<a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/src/status_monitor/internal.py#L52-L54">Response code</a>
+<a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/tests/test_internal.py#L106-L131">Response test</a>
+</div>
+</section>
 <h2>Go deeper</h2>
 
 <ul class="read">

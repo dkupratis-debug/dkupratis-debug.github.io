@@ -36,6 +36,9 @@ p { text-wrap: pretty }
 .eyebrow { margin-bottom: .82rem }
 .lead { max-width: 45ch; color: var(--sub); font-size: clamp(1.05rem, 1.5vw, 1.2rem); margin: 1.3rem 0 1.65rem }
 .actions { font-weight: 700 }
+.role-actions { gap: .45rem 1.2rem }
+.resources { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.1rem; font-size: .94rem; font-weight: 650 }
+.resources a { display: inline-flex; align-items: center; gap: .22em; min-height: 2.75rem }
 .button { padding: .78rem 1.22rem; border-radius: 2rem; background: var(--green); color: white; text-decoration: none }
 .record { border-radius: 1.2rem; background: radial-gradient(ellipse at top left, #23415a, transparent 80%), #0c2034; color: var(--paper); padding: clamp(1.4rem, 3vw, 2.65rem) }
 .label, dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline }
@@ -65,6 +68,11 @@ ul { padding: 0; list-style: none }
 .stack { gap: .7rem 1.1rem; font-size: .94rem; font-weight: 630 }
 .stack li { display: flex; gap: .42rem; align-items: center }
 aside h2 { font-size: 1.75rem; margin: 1.75rem 0 .65rem }
+.guide .evidence { border-top: 1px solid var(--line); margin-top: 1.35rem; padding-top: 1.35rem; font-size: .97rem }
+.evidence .eyebrow { margin-bottom: .48rem }
+.evidence h2 { font-size: 1.52rem; margin: 0 }
+.evidence .resources { margin-top: .35rem }
+.evidence + h2 { margin-top: 1rem }
 .read { margin-top: 1rem; font-weight: 600 }
 .read li { border-top: 1px solid var(--line) }
 .read a { display: block; padding-block: .78rem }

@@ -8,25 +8,25 @@
     <atom:link href="https://dkupratis-debug.github.io/dave/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 15 Dec 2026 00:57:00 GMT</lastBuildDate>
     <item>
-      <title>Both runs passed. Where did checkout go?</title>
+      <title>How to Detect Missing Playwright Tests in CI</title>
       <link>https://dkupratis-debug.github.io/journal/missing-tests/</link>
       <guid isPermaLink="true">https://dkupratis-debug.github.io/journal/missing-tests/</guid>
       <pubDate>Tue, 15 Dec 2026 00:57:00 GMT</pubDate>
-      <description>I left one file out of a Chromium run. The suite finished 6.66 seconds faster and still passed. Comparing test IDs showed exactly what I lost.</description>
+      <description>Two Chromium runs passed. The second finished 6.66 seconds faster because I excluded checkout. Compare test IDs in Python to see what the green build missed.</description>
     </item>
     <item>
-      <title>One check, 100% uptime and 287 blind spots</title>
+      <title>How to Measure Uptime When Checks Go Missing</title>
       <link>https://dkupratis-debug.github.io/journal/uptime-gaps/</link>
       <guid isPermaLink="true">https://dkupratis-debug.github.io/journal/uptime-gaps/</guid>
       <pubDate>Tue, 15 Dec 2026 00:57:00 GMT</pubDate>
-      <description>One successful request can earn a perfect uptime score. Here’s the second number I want before I tell someone a service was healthy.</description>
+      <description>One successful check shows 100% observed uptime and only 0.35% coverage. Use a short Python example to find the missing five-minute periods.</description>
     </item>
     <item>
-      <title>The log reader that got in the way</title>
+      <title>How to Read Rotating Log Files on Windows with Python</title>
       <link>https://dkupratis-debug.github.io/journal/windows-log-rotation/</link>
       <guid isPermaLink="true">https://dkupratis-debug.github.io/journal/windows-log-rotation/</guid>
       <pubDate>Tue, 15 Dec 2026 00:57:00 GMT</pubDate>
-      <description>My Python log watcher could block the file replacement it was supposed to detect on Windows. The fix came down to what I kept between reads.</description>
+      <description>My Python log reader could block rotation on Windows. Try replacing a log between reads, then see how the watcher keeps its place without holding the file open.</description>
     </item>
     <item>
       <title>Three files went in. Three came back. What changed?</title>

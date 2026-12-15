@@ -5,22 +5,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Both runs passed. Where did checkout go? · Dave Kupratis</title>
-<meta name="description" content="I left one file out of a Chromium run. The suite finished 6.66 seconds faster and still passed. Comparing test IDs showed exactly what I lost.">
+<title>How to Detect Missing Playwright Tests in CI · Dave Kupratis</title>
+<meta name="description" content="Two Chromium runs passed. The second finished 6.66 seconds faster because I excluded checkout. Compare test IDs in Python to see what the green build missed.">
 <link rel="canonical" href="https://dkupratis-debug.github.io/journal/missing-tests/">
 <link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/journal/journal.css">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://dkupratis-debug.github.io/journal/missing-tests/">
-<meta property="og:title" content="Both runs passed. Where did checkout go? · Dave Kupratis">
-<meta property="og:description" content="I left one file out of a Chromium run. The suite finished 6.66 seconds faster and still passed. Comparing test IDs showed exactly what I lost.">
+<meta property="og:title" content="How to Detect Missing Playwright Tests in CI · Dave Kupratis">
+<meta property="og:description" content="Two Chromium runs passed. The second finished 6.66 seconds faster because I excluded checkout. Compare test IDs in Python to see what the green build missed.">
 <meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-missing-tests.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two passing Chromium runs. The first ran 12 tests and the second ran 9, with three checkout tests missing.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Detect Missing Playwright Tests in CI · Dave Kupratis">
+<meta name="twitter:description" content="Two Chromium runs passed. The second finished 6.66 seconds faster because I excluded checkout. Compare test IDs in Python to see what the green build missed.">
 <meta name="twitter:image" content="https://dkupratis-debug.github.io/assets/og-missing-tests.png">
 <meta name="twitter:image:alt" content="Two passing Chromium runs. The first ran 12 tests and the second ran 9, with three checkout tests missing.">
 <meta name="author" content="David Kupratis">
@@ -35,9 +37,9 @@
 <article>
 <a class="back" href="/journal/">← Engineering journal</a>
 <p class="tag">QA automation <span>·</span> <time datetime="2026-12-14">Dec 14, 2026</time></p>
-<h1>Both runs passed. Where did checkout go?</h1>
-<p class="standfirst">I left one file out of a Chromium run. The suite finished 6.66 seconds faster and still passed. Comparing test IDs showed exactly what I lost.</p>
-<p class="byline">By Dave Kupratis</p>
+<h1>How to Detect Missing Playwright Tests in CI</h1>
+<p class="standfirst">Two Chromium runs passed. The second finished 6.66 seconds faster because I excluded checkout. Compare test IDs in Python to see what the green build missed.</p>
+<p class="byline">By <a href="/about-david-kupratis/">Dave Kupratis</a> <span aria-hidden="true">·</span> <a href="#example">Jump to the Python example ↓</a></p>
 <figure><div class="chart tests" role="img" aria-label="Recorded Playwright runs on the same commit. All 12 tests passed in the first run. Nine passed in the second and three checkout tests were absent."><div aria-hidden="true"><div class="legend"><span>Chromium</span><span>Both passed</span></div><div class="row"><b>12 / 12</b><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div><div class="row"><b>9 / 9</b><i>✓</i><i>✓</i><i class="gap">−</i><i class="gap">−</i><i class="gap">−</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div><div class="finding"><b>3</b> checkout tests missing</div></div></div><figcaption>Recorded Chromium runs, December 7, 2026. I deliberately excluded the checkout file in Run B.</figcaption></figure>
 <div class="body">
 <p>Given a choice between a green build that took 15.72 seconds and another that took 9.06, I’d want to know how the second one got faster. In this experiment the answer fit in one command-line option.</p>
@@ -48,7 +50,22 @@
 <p>I converted the two JUnit reports into lists of test IDs and outcomes. Then I took the IDs in the first list and looked for the ones absent from the second. The difference named three specific behaviors.</p>
 <ul><li>Completing a purchase reaches the thank-you page.</li><li>Checkout requires a first name.</li><li>Checkout requires a postal code.</li></ul>
 <p>All three passed in the baseline. None has a result in the second run. A skipped test can still leave an entry in a report. These three disappeared from the report altogether.</p>
-<h2>Try to fool the count</h2>
+<section class="recipe" id="example" aria-labelledby="example-title">
+<p class="eyebrow">Python 3 &nbsp; / &nbsp; Standard library</p>
+<h2 id="example-title">Find the missing test IDs</h2>
+<p>Take the IDs from two runs and compare them before comparing pass rates. This small example uses shortened names and swaps one checkout test for a cart test. Both lists still contain two tests.</p>
+<pre><code class="language-python">def missing_ids(before, after):
+    return sorted(set(before) - set(after))
+
+
+before = ["login", "checkout"]
+after = ["login", "cart"]
+print(missing_ids(before, after))</code></pre>
+<p class="eyebrow">Expected output</p>
+<pre class="output"><code>['checkout']</code></pre>
+<p>Add <code>"checkout"</code> to the second list and run it again. You should see an empty list. For a real report, use the full test IDs, including parameters and browser names. This check ignores duplicates and outcomes. A test can appear in both lists and still fail or skip.</p>
+</section>
+<h2>Why test counts can hide a gap</h2>
 <p>Imagine adding three new cart tests to Run B. The total would climb back to twelve. The three checkout questions would still be unanswered.</p>
 <details><summary>How would I review that change?</summary><p>I’d compare IDs in both directions, then check for renamed tests, changes to the filter and any intentional removals. A renamed test can appear as one removal and one addition. The comparison tells me where to look. The change history tells me why.</p></details>
 <h2>Make the gap reviewable</h2>
@@ -57,10 +74,10 @@
 <div class="actions"><a class="btn" href="/labs/ci-coverage/">Compare the recorded runs →</a><a href="/journal/">All articles</a></div>
 </div>
 </article>
-<nav aria-label="More reading" class="next"><span class="eyebrow">Read next</span><a href="/journal/uptime-gaps/">One check, 100% uptime and 287 blind spots →</a></nav>
+<nav aria-label="More reading" class="next"><span class="eyebrow">Read next</span><a href="/journal/uptime-gaps/">How to Measure Uptime When Checks Go Missing →</a></nav>
 </main>
 <aside class="wrap subscribe" aria-label="Follow Dave">
-<div><h2>More from my workbench</h2><p>Follow me on GitHub for new demos. Get articles and project updates in your RSS reader.</p></div>
+<div><h2>More from my workbench</h2><p>Follow me on GitHub for test comparisons you can reproduce. RSS brings the write-ups and new demos to your reader.</p></div>
 <div class="actions"><a class="btn" href="https://github.com/dkupratis-debug">Follow Dave ↗</a><a href="/dave/#rss">Subscribe by RSS</a></div>
 </aside>
 <footer class="wrap"><a href="/qa-automation/">QA automation</a><a href="/">Portfolio</a><a href="/journal/">All articles</a><a href="/dave/feed.xml">RSS feed</a></footer>

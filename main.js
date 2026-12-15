@@ -271,7 +271,9 @@
     var count = document.getElementById("match-count");
 
     function searchText(value) {
-      return value.toLowerCase().replace(/[\s_-]+/g, " ").trim();
+      return value.toLowerCase().replace(/[\s_-]+/g, " ").trim()
+        .replace(/\bcyber security\b/g, "cybersecurity")
+        .replace(/\bback end\b/g, "backend");
     }
 
     // Match the actual repository, not a mention of its name in a URL or label.
@@ -289,6 +291,13 @@
       technologies.get(repo).push(name);
     });
 
+    // Keep job-search terminology tied to projects that demonstrate it.
+    var projectTerms = new Map([
+      ["api-test-suite", "api testing api tests contract testing"],
+      ["ticket-triage-service", "backend"],
+      ["status-monitor", "backend"],
+      ["flaskappenhanced", "backend"]
+    ]);
     var index = Array.from(document.querySelectorAll(
       ".lab-route, .project-card[id], .studio-security-item[id], .studio-archive-item[id]"
     )).map(function (item) {
@@ -301,7 +310,7 @@
         name: name,
         group: group,
         title: searchText(repo || name),
-        keywords: searchText([group, repo, item.textContent, ...stack].join(" ")),
+        keywords: searchText([group, repo, item.textContent, ...stack, projectTerms.get(repo)].join(" ")),
         url: lab ? item.getAttribute("href") : "#" + item.id
       };
     });
@@ -318,10 +327,14 @@
     var roles = [
       { name: "software engineering", hash: "#role-software", aliases: ["software engineer", "software developer"],
         projects: ["#ticket-triage", "#invoice-reconciliation", "#status-monitor-project", "#project-flaskappenhanced"] },
-      { name: "qa automation", hash: "#role-qa", aliases: ["qa engineer", "quality assurance", "test automation"],
+      { name: "qa automation", hash: "#role-qa", aliases: ["qa engineer", "quality assurance", "test automation", "sdet"],
         projects: ["#ci-regression-report", "#project-playwright-qa-demo", "#project-api-test-suite", "#project-support-qa-toolkit"] },
       { name: "support engineering", hash: "#role-support", aliases: ["support engineer", "technical support"],
-        projects: ["#status-monitor-project", "#ticket-triage", "#project-log-watcher", "#project-support-qa-toolkit"] }
+        projects: ["#status-monitor-project", "#ticket-triage", "#project-log-watcher", "#project-support-qa-toolkit"] },
+      { name: "defensive security", hash: "#role-security", aliases: ["cybersecurity", "security", "security engineer", "cybersecurity analyst"],
+        projects: ["#access-review-diff", "/labs/recovery-review/", ...index.filter(function (item) {
+          return item.group === "Defensive security" && item.url !== "#access-review-diff";
+        }).map(function (item) { return item.url; })] }
     ];
     var picks = Array.from(document.querySelectorAll("#finder [data-role-query]"));
     var examples = Array.from(document.querySelectorAll("#finder [data-focus-role]"));
@@ -381,6 +394,7 @@
       var phrase = searchText(query.value);
       var role = roleFor(phrase);
       var terms = phrase.split(" ");
+      var apiTesting = phrase === "api testing" || phrase === "api tests";
       var access = terms.includes("access");
       var filtered = index.map(function (item) {
         if (item.url !== "/labs/recovery-review/" || (!access && !terms.includes("restore"))) return item;
@@ -396,6 +410,7 @@
           (role ? role.projects.includes(item.url) : terms.every(function (term) { return item.keywords.includes(term); }));
       }).sort(function (a, b) {
         if (role) return role.projects.indexOf(a.url) - role.projects.indexOf(b.url);
+        if (apiTesting) return Number(b.url === "#project-api-test-suite") - Number(a.url === "#project-api-test-suite");
         return Number(b.title === phrase) - Number(a.title === phrase);
       });
       picks.forEach(function (button) {

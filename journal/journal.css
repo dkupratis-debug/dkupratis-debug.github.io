@@ -98,6 +98,20 @@ blockquote, details { margin: 1.6rem 0; padding: 1rem 1.4rem; background: var(--
 summary { cursor: pointer; color: var(--green); font: 650 1.02rem/1.55 system-ui,sans-serif }
 details p { margin-bottom: 0 }
 .body .actions { font: 1rem system-ui, sans-serif; margin: 2rem 0 }
+.byline span { padding-inline: .35rem }
+.byline a:last-child { display: inline-block; font-weight: 650 }
+.recipe { margin: 2rem 0; padding: clamp(.85rem, 3vw, 1.7rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--card); scroll-margin-top: 1rem }
+.recipe h2 { margin-top: .55rem }
+.recipe .eyebrow, .recipe p:last-child { margin: 0 }
+.recipe pre { font-size: 1rem; line-height: 1.55; padding: 1rem; tab-size: 4 }
+.recipe pre code { font-size: clamp(.81rem, 2vw, .96rem); line-height: inherit }
+.recipe .output { background: transparent; color: var(--green); padding: .35rem 0; margin: 0 0 1rem; border-bottom: 1px solid var(--line) }
+@media (max-width: 33rem) {
+  .byline span { display: none }
+  .byline a:last-child { display: block; padding-block: .45rem }
+  .recipe pre:not(.output) { margin-inline: -.6rem; padding: .8rem .6rem; line-height: 1.45 }
+  .recipe pre code { font-size: .81rem }
+}
 .next { border-top: 1px solid var(--line); padding-top: 1.75rem; align-items: start; flex-direction: column; gap: .6rem }
 .next a { color: var(--ink); font: 1.65rem/1.3 var(--serif) }
 @media(max-width: 48rem) {
