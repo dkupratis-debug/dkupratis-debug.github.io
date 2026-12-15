@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Both runs passed. Where did checkout go? · Dave Kupratis</title>
+<meta name="description" content="I left one file out of a Chromium run. The suite finished 6.66 seconds faster and still passed. Comparing test IDs showed exactly what I lost.">
+<link rel="canonical" href="https://dkupratis-debug.github.io/journal/missing-tests/">
+<link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/journal/journal.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dkupratis-debug.github.io/journal/missing-tests/">
+<meta property="og:title" content="Both runs passed. Where did checkout go? · Dave Kupratis">
+<meta property="og:description" content="I left one file out of a Chromium run. The suite finished 6.66 seconds faster and still passed. Comparing test IDs showed exactly what I lost.">
+<meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="David Kupratis">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="/"><span>DK</span> Dave Kupratis</a>
+<nav aria-label="Primary"><a href="/">Portfolio</a><a href="/journal/">Blog</a><a href="/dave/#rss">RSS</a><a class="follow" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap article">
+<article>
+<a class="back" href="/journal/">← Engineering journal</a>
+<p class="tag">QA automation <span>·</span> <time datetime="2026-12-14">Dec 14, 2026</time></p>
+<h1>Both runs passed. Where did checkout go?</h1>
+<p class="standfirst">I left one file out of a Chromium run. The suite finished 6.66 seconds faster and still passed. Comparing test IDs showed exactly what I lost.</p>
+<p class="byline">By Dave Kupratis</p>
+<figure><div class="chart tests" role="img" aria-label="Recorded Playwright runs on the same commit. All 12 tests passed in the first run. Nine passed in the second and three checkout tests were absent."><div aria-hidden="true"><div class="legend"><span>Chromium</span><span>Both passed</span></div><div class="row"><b>12 / 12</b><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div><div class="row"><b>9 / 9</b><i>✓</i><i>✓</i><i class="gap">−</i><i class="gap">−</i><i class="gap">−</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div><div class="finding"><b>3</b> checkout tests missing</div></div></div><figcaption>Recorded Chromium runs, December 7, 2026. I deliberately excluded the checkout file in Run B.</figcaption></figure>
+<div class="body">
+<p>Given a choice between a green build that took 15.72 seconds and another that took 9.06, I’d want to know how the second one got faster. In this experiment the answer fit in one command-line option.</p>
+<pre><code>--ignore=tests/test_checkout.py</code></pre>
+<p>I ran my Playwright suite against the same demo storefront, on the <a href="https://github.com/dkupratis-debug/playwright-qa-demo/tree/2bc10331dbb5084d280331838ef5af502be4007a">same source revision</a>, with Chromium both times. I used that option on the second run to simulate a filter dropping part of the suite. Every test that ran passed.</p>
+<h2>What passed? What ran?</h2>
+<p>In support, the first question after a checkout complaint might be “Did the checkout tests pass?” A green build makes it tempting to say yes. Run B gives me no evidence either way.</p>
+<p>I converted the two JUnit reports into lists of test IDs and outcomes. Then I took the IDs in the first list and looked for the ones absent from the second. The difference named three specific behaviors.</p>
+<ul><li>Completing a purchase reaches the thank-you page.</li><li>Checkout requires a first name.</li><li>Checkout requires a postal code.</li></ul>
+<p>All three passed in the baseline. None has a result in the second run. A skipped test can still leave an entry in a report. These three disappeared from the report altogether.</p>
+<h2>Try to fool the count</h2>
+<p>Imagine adding three new cart tests to Run B. The total would climb back to twelve. The three checkout questions would still be unanswered.</p>
+<details><summary>How would I review that change?</summary><p>I’d compare IDs in both directions, then check for renamed tests, changes to the filter and any intentional removals. A renamed test can appear as one removal and one addition. The comparison tells me where to look. The change history tells me why.</p></details>
+<h2>Make the gap reviewable</h2>
+<p>My comparison returns exit code <code>1</code> for this example and prints the missing IDs. It gives the reviewer a reason to stop and check the test selection before drawing a conclusion about checkout.</p>
+<p>The <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">recorded results and reproduction commands</a> show how I ran both suites. The browser demo uses saved IDs, so you can inspect the difference without running a store or installing Playwright.</p>
+<div class="actions"><a class="btn" href="/labs/ci-coverage/">Compare the recorded runs →</a><a href="/journal/">All articles</a></div>
+</div>
+</article>
+<nav aria-label="More reading" class="next"><span class="eyebrow">Read next</span><a href="/journal/uptime-gaps/">One check, 100% uptime and 287 blind spots →</a></nav>
+</main>
+<aside class="wrap subscribe" aria-label="Follow Dave">
+<div><h2>More from my workbench</h2><p>Follow me on GitHub for new demos. Get articles and project updates in your RSS reader.</p></div>
+<div class="actions"><a class="btn" href="https://github.com/dkupratis-debug">Follow Dave ↗</a><a href="/dave/#rss">Subscribe by RSS</a></div>
+</aside>
+<footer class="wrap"><span>David Kupratis · Durango, Colorado</span><a href="/">Portfolio</a><a href="/journal/">All articles</a><a href="/dave/feed.xml">RSS feed</a></footer>
+</body>
+</html>

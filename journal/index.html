@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering journal · Dave Kupratis</title>
+<meta name="description" content="Hands-on stories from Dave Kupratis about testing, support engineering and Python, with runnable demos and links to the code.">
+<link rel="canonical" href="https://dkupratis-debug.github.io/journal/">
+<link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/journal/journal.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dkupratis-debug.github.io/journal/">
+<meta property="og:title" content="Engineering journal · Dave Kupratis">
+<meta property="og:description" content="Hands-on stories from Dave Kupratis about testing, support engineering and Python, with runnable demos and links to the code.">
+<meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta property="og:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="David Kupratis">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="/"><span>DK</span> Dave Kupratis</a>
+<nav aria-label="Primary"><a href="/">Portfolio</a><a aria-current="page" href="/journal/">Blog</a><a href="/dave/#rss">RSS</a><a class="follow" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a></nav>
+</div></header>
+<main class="wrap" id="content">
+<div class="intro">
+<p class="eyebrow">Dave Kupratis &nbsp; / &nbsp; Durango, Colorado</p>
+<h1>Engineering <em>journal</em></h1>
+<p>I write about the bugs I chase and the tests I build. Try the examples and check my work.</p>
+</div>
+<article class="feature">
+<div class="chart tests" role="img" aria-label="Recorded Playwright runs on the same commit. All 12 tests passed in the first run. Nine passed in the second and three checkout tests were absent."><div aria-hidden="true"><div class="legend"><span>Chromium</span><span>Both passed</span></div><div class="row"><b>12 / 12</b><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div><div class="row"><b>9 / 9</b><i>✓</i><i>✓</i><i class="gap">−</i><i class="gap">−</i><i class="gap">−</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div><div class="finding"><b>3</b> checkout tests missing</div></div></div>
+<div><p class="tag">QA automation <span>·</span> <time datetime="2026-12-14">Dec 14, 2026</time></p><h2><a href="/journal/missing-tests/">Both runs passed. Where did checkout go?</a></h2>
+<p>I left one file out of a Chromium run. The suite finished 6.66 seconds faster and still passed. Comparing test IDs showed exactly what I lost.</p><span class="read" aria-hidden="true">Read article →</span></div></article>
+<div class="more">
+<article class="story">
+<div class="chart coverage" role="img" aria-label="One of 288 five-minute periods has an observation. The rest are unknown. Observed uptime is 100 percent and coverage is 0.35 percent."><div aria-hidden="true"><div class="legend"><span>24 hours</span><span>100% uptime</span></div><div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="finding"><b>1 / 288</b> periods covered</div></div></div>
+<div><p class="tag">Support engineering <span>·</span> <time datetime="2026-12-14">Dec 14, 2026</time></p><h2><a href="/journal/uptime-gaps/">One check, 100% uptime and 287 blind spots</a></h2>
+<p>One successful request can earn a perfect uptime score. Here’s the second number I want before I tell someone a service was healthy.</p><span class="read" aria-hidden="true">Read article →</span></div></article>
+<article class="story">
+<div class="chart log" role="img" aria-label="Each polling cycle opens and reads app.log, saves the byte offset and closes the file before the wait. During the wait the writer can replace the file."><div aria-hidden="true"><div class="legend"><span>Windows</span><span>app.log</span></div><div class="sequence"><span>Open</span> → <span>Read</span> → <span>Close</span></div><div class="finding"><b>Wait</b> File can rotate</div></div></div>
+<div><p class="tag">Python on Windows <span>·</span> <time datetime="2026-12-14">Dec 14, 2026</time></p><h2><a href="/journal/windows-log-rotation/">The log reader that got in the way</a></h2>
+<p>My Python log watcher could block the file replacement it was supposed to detect on Windows. The fix came down to what I kept between reads.</p><span class="read" aria-hidden="true">Read article →</span></div></article>
+</div>
+</main>
+<aside class="wrap subscribe" aria-label="Follow Dave">
+<div><h2>More from my workbench</h2><p>Follow me on GitHub for new demos. Get articles and project updates in your RSS reader.</p></div>
+<div class="actions"><a class="btn" href="https://github.com/dkupratis-debug">Follow Dave ↗</a><a href="/dave/#rss">Subscribe by RSS</a></div>
+</aside>
+<footer class="wrap"><span>David Kupratis · Durango, Colorado</span><a href="/">Portfolio</a><a href="/journal/">All articles</a><a href="/dave/feed.xml">RSS feed</a></footer>
+</body>
+</html>

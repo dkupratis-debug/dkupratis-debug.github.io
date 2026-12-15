@@ -14,7 +14,14 @@ SITE_ROOT = Path(__file__).resolve().parents[2]
 FOLLOW_PAGE = "dave/index.html"
 SITE_URL = "https://dkupratis-debug.github.io/"
 RSS_FEED = "/dave/feed.xml"
-PAGES = ("index.html", "404.html", FOLLOW_PAGE)
+JOURNAL_PAGES = (
+    "journal/index.html",
+    "journal/missing-tests/index.html",
+    "journal/uptime-gaps/index.html",
+    "journal/windows-log-rotation/index.html",
+)
+JOURNAL_CSS = "/journal/journal.css"
+PAGES = ("index.html", "404.html", FOLLOW_PAGE) + JOURNAL_PAGES
 LAB_PAGES = (
     "labs/recovery-review/index.html",
     "labs/ci-coverage/index.html",
@@ -37,6 +44,10 @@ LAB_DIRECTIVES = {
     name: STATIC_DIRECTIVES[name]
     for name in ("default-src", "img-src", "base-uri", "form-action")
 } | {"script-src": {"'self'"}, "style-src": {"'self'"}}
+JOURNAL_DIRECTIVES = {
+    name: LAB_DIRECTIVES[name]
+    for name in ("default-src", "img-src", "style-src", "base-uri", "form-action")
+}
 RESOURCE_TAGS = {
     "audio", "base", "embed", "iframe", "image", "img", "input", "link",
     "object", "script", "source", "style", "track", "use", "video",
@@ -160,6 +171,24 @@ class Page(HTMLParser):
             self.active_block = None
 
 
+class JournalPage(Page):
+    """Articles use one local stylesheet and no scripts, including inline blocks."""
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(reversed(attrs))
+        if tag == "link":
+            rel = attributes.get("rel")
+            if not self.in_head or rel not in {"canonical", "alternate", "stylesheet", "icon"}:
+                raise ValueError("unexpected journal link")
+            if rel == "icon" and attributes.get("href") != "/assets/favicon.svg":
+                raise ValueError("unexpected journal icon")
+            if rel == "alternate" and attributes.get("type") != "application/rss+xml":
+                raise ValueError("expected RSS alternate link")
+        elif tag in RESOURCE_TAGS and tag not in {"img", "image", "use"}:
+            raise ValueError(f"unexpected journal element <{tag}>")
+        super().handle_starttag(tag, attrs)
+
+
 def asset_metadata():
     metadata = {}
     for tag, filename in ASSET_FILES.items():
@@ -200,6 +229,23 @@ def local_asset(path, url):
     return asset
 
 
+def check_journal_resources(path, page):
+    slug = path.relative_to(SITE_ROOT).parent.as_posix()
+    if page.canonical != [f"{SITE_URL}{slug}/"]:
+        raise ValueError("expected the journal page's canonical URL")
+    if page.feeds != [RSS_FEED]:
+        raise ValueError("expected the local project feed")
+    local_asset(path, RSS_FEED)
+    if page.assets != {"script": [], "link": [(JOURNAL_CSS, None)]}:
+        raise ValueError("expected one journal stylesheet and no scripts")
+    for url in page.resource_urls:
+        asset = local_asset(path, url)
+        if url in {JOURNAL_CSS, "/assets/favicon.svg"}:
+            continue
+        if not any(asset.is_relative_to(SITE_ROOT / "assets" / folder) for folder in ("img", "stack")):
+            raise ValueError(f"unexpected journal asset: {url}")
+
+
 def check_resources(path, page, lab, follow):
     canonical = {SITE_ROOT / "index.html": SITE_URL, SITE_ROOT / FOLLOW_PAGE: SITE_URL + "dave/"}
     if page.canonical and (path not in canonical or page.canonical != [canonical[path]]):
@@ -222,7 +268,8 @@ def check(path, assets):
     path = path.resolve()
     lab = path in {SITE_ROOT / name for name in LAB_PAGES}
     follow = path == SITE_ROOT / FOLLOW_PAGE
-    page = Page(lab=lab or follow)
+    journal = path in {SITE_ROOT / name for name in JOURNAL_PAGES}
+    page = JournalPage() if journal else Page(lab=lab or follow)
     # read_text normalizes CRLF and CR to LF, as the browser does.
     page.feed(path.read_text(encoding="utf-8"))
     page.close()
@@ -243,13 +290,18 @@ def check(path, assets):
             directives[name] = set(sources)
 
     expected = LAB_DIRECTIVES if lab else STATIC_DIRECTIVES | page.hashes
-    if follow:
+    if journal:
+        expected = JOURNAL_DIRECTIVES
+    elif follow:
         expected = LAB_DIRECTIVES | {"connect-src": {"'self'"}}
     if directives.keys() != expected.keys():
         raise ValueError("CSP directives differ from the portfolio policy")
     for name, sources in expected.items():
         if directives[name] != sources:
             raise ValueError(f"{name} must contain exactly: {' '.join(sorted(sources))}")
+    if journal:
+        check_journal_resources(path, page)
+        return
     check_resources(path, page, lab, follow)
     if follow:
         if page.assets != {"script": [("./follow.js", None)], "link": [("./follow.css", None)]}:

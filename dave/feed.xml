@@ -6,7 +6,28 @@
     <description>Demos and engineering notes from Dave Kupratis on test automation, incident response and defensive security.</description>
     <language>en-US</language>
     <atom:link href="https://dkupratis-debug.github.io/dave/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 14 Dec 2026 19:40:05 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:57:00 GMT</lastBuildDate>
+    <item>
+      <title>Both runs passed. Where did checkout go?</title>
+      <link>https://dkupratis-debug.github.io/journal/missing-tests/</link>
+      <guid isPermaLink="true">https://dkupratis-debug.github.io/journal/missing-tests/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:57:00 GMT</pubDate>
+      <description>I left one file out of a Chromium run. The suite finished 6.66 seconds faster and still passed. Comparing test IDs showed exactly what I lost.</description>
+    </item>
+    <item>
+      <title>One check, 100% uptime and 287 blind spots</title>
+      <link>https://dkupratis-debug.github.io/journal/uptime-gaps/</link>
+      <guid isPermaLink="true">https://dkupratis-debug.github.io/journal/uptime-gaps/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:57:00 GMT</pubDate>
+      <description>One successful request can earn a perfect uptime score. Here’s the second number I want before I tell someone a service was healthy.</description>
+    </item>
+    <item>
+      <title>The log reader that got in the way</title>
+      <link>https://dkupratis-debug.github.io/journal/windows-log-rotation/</link>
+      <guid isPermaLink="true">https://dkupratis-debug.github.io/journal/windows-log-rotation/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:57:00 GMT</pubDate>
+      <description>My Python log watcher could block the file replacement it was supposed to detect on Windows. The fix came down to what I kept between reads.</description>
+    </item>
     <item>
       <title>Three files went in. Three came back. What changed?</title>
       <link>https://dkupratis-debug.github.io/labs/recovery-review/</link>

@@ -62,8 +62,8 @@ test("all valid notes appear, and the reader rejects off-site or credentialed li
   await runInNewContext(script, context);
   assert.deepEqual(stories.children.map(post => post.children[1].children[0].href),
     items.map(item => field(item, "link")));
-  assert.deepEqual(stories.children.map(post => post.children[3].href),
-    items.map(item => field(item, "guid")));
+  assert.deepEqual(stories.children.map(post => post.children[3]?.href),
+    items.map(item => item.includes('isPermaLink="true"') ? undefined : field(item, "guid")));
   for (const bad of ["https://github.com/other/project/pull/1",
     "https://github.com/dkupratis-debug/../pull/1",
     "https://github.com/dkupratis-debug/demo/pull/1?next=elsewhere",
@@ -131,7 +131,13 @@ test("updates have stable public identifiers and newest-first dates", () => {
     assert.equal(link.origin, "https://dkupratis-debug.github.io");
     assert.equal(link.username + link.password, "");
     const id = field(item, "guid");
-    assert.match(id, /^https:\/\/github\.com\/dkupratis-debug\/[\w.-]+\/pull\/\d+$/);
+    if (item.includes('<guid isPermaLink="true">')) {
+      assert.equal(id, link.href);
+      assert.match(link.pathname, /^\/journal\/[a-z0-9-]+\/$/);
+      assert.equal(link.search + link.hash, "");
+    } else {
+      assert.match(id, /^https:\/\/github\.com\/dkupratis-debug\/[\w.-]+\/pull\/\d+$/);
+    }
     assert.ok(!ids.has(id), `Duplicate update ${id}`);
     ids.add(id);
     const date = field(item, "pubDate");

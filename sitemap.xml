@@ -10,4 +10,8 @@
   <url><loc>https://dkupratis-debug.github.io/labs/incident-timeline/</loc></url>
   <url><loc>https://dkupratis-debug.github.io/labs/release-readiness/</loc></url>
   <url><loc>https://dkupratis-debug.github.io/labs/recovery-review/</loc></url>
+  <url><loc>https://dkupratis-debug.github.io/journal/</loc></url>
+  <url><loc>https://dkupratis-debug.github.io/journal/missing-tests/</loc></url>
+  <url><loc>https://dkupratis-debug.github.io/journal/uptime-gaps/</loc></url>
+  <url><loc>https://dkupratis-debug.github.io/journal/windows-log-rotation/</loc></url>
 </urlset>

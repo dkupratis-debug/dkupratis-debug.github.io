@@ -11,11 +11,17 @@ Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupr
 
 Tests uses the saved Chromium test IDs. Outage uses the fictional five-minute checks in Signal Replay. Access compares the fictional grants in Recovery Review. Each example opens its full lab. The three selections and their results stay in memory until the page reloads. The test comparison has a static link when scripts are unavailable.
 
+## Engineering blog
+
+The [journal](https://dkupratis-debug.github.io/journal/) is static HTML and CSS. A reader can follow the project feed without a separate subscription. The article pages do not execute scripts. For a new article, copy a page to a new folder under `journal/`, change its title, description, canonical and social links, and link to the exact evidence. List it on the journal index and in `JOURNAL_PAGES` in the content policy check. Add the URL to `sitemap.xml` and `dave/feed.xml` with the canonical article URL as its permanent GUID. Keep older IDs intact and update the feed date. Run the tests and content policy check before merging.
+
+The role finder accepts [software engineering](https://dkupratis-debug.github.io/#role-software), [QA automation](https://dkupratis-debug.github.io/#role-qa) and [support engineering](https://dkupratis-debug.github.io/#role-support) links. The copy button shares only the selected role.
+
 ## Follow and share
 
 The [short profile page](https://dkupratis-debug.github.io/dave/) links to GitHub, LinkedIn and Feedly. Readers can copy the [RSS address](dave/feed.xml) or import the [OPML file](dave/david-kupratis.opml). Each lab links to GitHub and the project notes, and advertises the same RSS feed to readers. Following happens in the visitor’s chosen app. This site stores no subscriber list.
 
-To publish an update, prepend an item to `dave/feed.xml` with a portfolio link, a stable GUID from the merged pull request, the UTC publication date and a plain text description. Update `lastBuildDate` and run the tests below. The homepage links directly to GitHub. The profile page shows all valid project notes, newest first, and only accepts links to this portfolio over HTTPS. The fallback demo links also work with JavaScript off.
+To publish a project update, prepend an item to `dave/feed.xml` with a portfolio link, a stable GUID from the merged pull request, the UTC publication date and a plain text description. Update `lastBuildDate` and run the tests below. The homepage links directly to GitHub. The profile page shows all valid project notes, newest first, and only accepts links to this portfolio over HTTPS. The fallback demo links also work with JavaScript off.
 
 ## Homepage tour
 

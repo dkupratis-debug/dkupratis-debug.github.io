@@ -51,7 +51,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=f3e6b1c4ad4e" integrity="sha384-8+axxK1O7WRl3Jd2j2wlf/khPuy2Ja5DXXuyZTkKE9JbbGC+nkl9HVUvUyGzFb8A">
+<link rel="stylesheet" href="/style.css?v=8b7adee311d9" integrity="sha384-i3re4xHZAhWwIRXe7OvvNYdNCdFgLjCBsTwp0jToNJEsDk3vUcgRYTfGEXCXzUqY">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,6 +90,7 @@
   <div class="wrap site-bar-inner">
     <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">DK</span> David Kupratis</a>
     <nav class="site-nav" aria-label="Portfolio">
+      <a class="journal-link" href="/journal/">Blog</a>
       <a href="#labs">Labs</a>
       <a href="#projects">Work</a>
       <a href="#case-studies">Case studies</a>
@@ -129,7 +130,13 @@
         <a class="btn" href="https://github.com/dkupratis-debug" aria-describedby="github-hint">Follow on GitHub <span aria-hidden="true">↗</span></a>
       </div>
       <div class="hero-shortcuts">
-        <a class="stack-shortcut" href="#skills" aria-label="Developer stack including Python, TypeScript, JavaScript and SQL"><img src="/assets/stack/python.svg" alt="" width="32" height="32"> <img src="/assets/stack/typescript.svg" alt="" width="32" height="32"> <img src="/assets/stack/javascript.svg" alt="" width="32" height="32"> <img src="/assets/stack/sql.svg" alt="" width="32" height="32"><span>Developer stack ↓</span></a>
+        <div class="language-badges" role="group" aria-label="Languages and code examples">
+          <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36" title="Ticket Triage API"><img src="/assets/stack/python.svg" width="24" height="24" alt="">Python</a>
+          <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/api.ts#L1-L20" title="Typed API client"><img src="/assets/stack/typescript.svg" width="24" height="24" alt="">TypeScript</a>
+          <a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/main/reconcile.mjs#L66" title="Invoice matching"><img src="/assets/stack/javascript.svg" width="24" height="24" alt="">JavaScript</a>
+          <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/tools/dashboard/collector.py#L222-L284" title="Dashboard queries"><img src="/assets/stack/sql.svg" width="24" height="24" alt="">SQL</a>
+        </div>
+        <a class="all-tools" href="#skills">Developer stack ↓</a>
         <button type="button" id="browse-roles" aria-haspopup="dialog" aria-controls="finder" hidden>Projects by role <span aria-hidden="true">→</span></button>
       </div>
       <p id="github-hint">Select <strong>Follow</strong> under my photo for new demos. <a href="/dave/#updates-title">Project notes</a> · <a href="/dave/#rss">RSS</a></p>
@@ -645,7 +652,7 @@
 <h3 id="ci-regression-heading">CI Regression Report</h3>
 <p>Compare CI results by test ID to catch new failures, skipped checks, and lost coverage. Both recorded Chromium runs passed, and the report found <strong>3 missing checkout tests</strong> in the candidate run.</p>
 <p class="project-stack">Python &middot; JSON &middot; CI test reports</p>
-<p class="links"><a class="demo-link" href="/labs/ci-coverage/">Compare runs in the browser</a> <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs and reproduction steps</a> <a href="/assets/examples/ci-regression-report.txt">Read the example report</a> <a href="https://github.com/dkupratis-debug/ci-regression-report">Code<span class="sr"> for CI Regression Report</span></a></p>
+<p class="links"><a class="demo-link" href="/labs/ci-coverage/">Compare runs in the browser</a> <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs and reproduction steps</a> <a href="/journal/missing-tests/">Why three tests disappeared</a> <a href="/assets/examples/ci-regression-report.txt">Read the example report</a> <a href="https://github.com/dkupratis-debug/ci-regression-report">Code<span class="sr"> for CI Regression Report</span></a></p>
 </div>
 </article>
 
@@ -795,6 +802,7 @@
 <a href="https://github.com/dkupratis-debug/status-monitor/actions/runs/48201055512">01:00 UTC run</a>
 <a href="https://github.com/dkupratis-debug/status-monitor/actions/runs/48302734166">12:32 UTC run</a>
 <a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/src/status_monitor/checker.py#L225-L240">How workers avoid duplicate checks</a>
+<a href="/journal/uptime-gaps/">What 100% uptime can hide</a>
 <a href="https://github.com/dkupratis-debug/status-monitor#how-missed-checks-recover">Recovery design</a>
 </p>
 </section>
@@ -1088,7 +1096,7 @@
         <li>CLI</li>
         <li>pytest</li>
       </ul>
-      <p class="links"><a href="https://github.com/dkupratis-debug/log-watcher">Code<span class="sr"> for log-watcher</span></a> · <a href="https://github.com/dkupratis-debug/log-watcher/pull/14">Windows fix and tests</a></p>
+      <p class="links"><a href="https://github.com/dkupratis-debug/log-watcher">Code<span class="sr"> for log-watcher</span></a> · <a href="https://github.com/dkupratis-debug/log-watcher/pull/14">Windows fix and tests</a> · <a href="/journal/windows-log-rotation/">Why log rotation failed</a></p>
     </article>
     <article class="studio-archive-item reveal" id="project-flaskappenhanced" tabindex="-1">
       <h3>FlaskAppEnhanced</h3>
@@ -1120,6 +1128,7 @@
     <li><a href="https://www.linkedin.com/in/davidkupratis">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
     <li><a href="https://github.com/dkupratis-debug">Follow on GitHub <span aria-hidden="true">&nearr;</span></a></li>
     <li><a href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf">Project brief (PDF) <span aria-hidden="true">&nearr;</span></a></li>
+    <li><a href="/journal/">Engineering blog <span aria-hidden="true">&nearr;</span></a></li>
     <li><a href="/dave/">Project notes &amp; RSS <span aria-hidden="true">&nearr;</span></a></li>
   </ul>
 </section>
@@ -1154,6 +1163,8 @@
     <p>One successful check in a day gives 100% observed uptime with only 0.35% coverage at five-minute intervals.</p>
     <div><a href="https://dkupratis-debug.github.io/status-monitor/#example">Inspect coverage <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/tests/test_status.py#L225-L242">Coverage test <span aria-hidden="true">↗</span></a></div>
   </section>
+  <button type="button" id="copy-role" aria-live="polite" hidden>Copy role link</button>
+  <input type="text" id="role-url" aria-label="Select and copy this role link" readonly hidden>
   <div class="finder-summary">
     <p id="match-count" role="status"></p>
     <p id="finder-keys">↑ ↓ Browse · Enter Open · Esc Close</p>
@@ -1171,6 +1182,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>. <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/SECURITY.md#report-an-issue-privately">Report a security issue privately</a>.</p></footer>
-<script src="/main.js?v=05648920626a" integrity="sha384-BWSJIGJqDueqjpoHD5dAEE/PlaEQ/QwnvoMPJnFAgxnfWVDnQOPoVac1JctCjw1p"></script>
+<script src="/main.js?v=152bba3e1d8f" integrity="sha384-FSu6Ph2P5v8yL51/I8iYYhFnNH0UFjbxEQMFzAxTFd8bfFf32bl+08Eze44ECVj/"></script>
 </body>
 </html>

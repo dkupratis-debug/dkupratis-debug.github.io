@@ -316,20 +316,56 @@
 
     // Each list starts with the example shown in the finder. Search stays local.
     var roles = [
-      { name: "software engineering", aliases: ["software engineer", "software developer"],
+      { name: "software engineering", hash: "#role-software", aliases: ["software engineer", "software developer"],
         projects: ["#ticket-triage", "#invoice-reconciliation", "#status-monitor-project", "#project-flaskappenhanced"] },
-      { name: "qa automation", aliases: ["qa engineer", "quality assurance", "test automation"],
+      { name: "qa automation", hash: "#role-qa", aliases: ["qa engineer", "quality assurance", "test automation"],
         projects: ["#ci-regression-report", "#project-playwright-qa-demo", "#project-api-test-suite", "#project-support-qa-toolkit"] },
-      { name: "support engineering", aliases: ["support engineer", "technical support"],
+      { name: "support engineering", hash: "#role-support", aliases: ["support engineer", "technical support"],
         projects: ["#status-monitor-project", "#ticket-triage", "#project-log-watcher", "#project-support-qa-toolkit"] }
     ];
     var picks = Array.from(document.querySelectorAll("#finder [data-role-query]"));
     var examples = Array.from(document.querySelectorAll("#finder [data-focus-role]"));
+    var copyRole = document.getElementById("copy-role");
+    var roleUrl = document.getElementById("role-url");
+    var shareableRole;
+    var copyRevision = 0;
+    var copyTimer;
     function roleFor(phrase) {
       return roles.find(function (role) {
         return role.name === phrase || role.aliases.includes(phrase);
       });
     }
+    function linkedRole() {
+      return roles.find(function (role) { return role.hash === location.hash; });
+    }
+    function setRoleLink(role) {
+      shareableRole = role;
+      copyRevision++;
+      clearTimeout(copyTimer);
+      roleUrl.hidden = true;
+      copyRole.hidden = !role;
+      copyRole.textContent = "Copy role link";
+    }
+    copyRole.addEventListener("click", async function () {
+      if (!shareableRole) return;
+      var revision = ++copyRevision;
+      var url = "https://dkupratis-debug.github.io/" + shareableRole.hash;
+      clearTimeout(copyTimer);
+      roleUrl.hidden = true;
+      copyRole.textContent = "Copy role link";
+      try {
+        await navigator.clipboard.writeText(url);
+        if (revision !== copyRevision) return;
+        copyRole.textContent = "Copied ✓";
+        copyTimer = setTimeout(function () { copyRole.textContent = "Copy role link"; }, 2000);
+      } catch {
+        if (revision !== copyRevision) return;
+        roleUrl.value = url;
+        roleUrl.hidden = false;
+        roleUrl.focus();
+        roleUrl.select();
+      }
+    });
     index.forEach(function (item) {
       roles.forEach(function (role) {
         if (role.projects.includes(item.url)) {
@@ -369,6 +405,11 @@
         example.hidden = example.dataset.focusRole.toLowerCase() !== role?.name ||
           filtered[0]?.url !== role?.projects[0];
       });
+      // A forwarded link opens the complete list for a role, without private search text.
+      setRoleLink(!category.value && examples.some(function (example) { return !example.hidden; }) ? role : null);
+      if (role && linkedRole() && location.hash !== role.hash) {
+        history.replaceState(history.state, "", role.hash);
+      }
       results.replaceChildren();
       filtered.forEach(function (item) {
         var li = document.createElement("li");
@@ -395,6 +436,29 @@
       resetSearch();
       finder.showModal();
     }
+
+    function restoreRole() {
+      var role = linkedRole();
+      if (!role) {
+        if (finder.open) finder.close();
+        return;
+      }
+      var pick = picks.find(function (button) { return button.dataset.roleQuery.toLowerCase() === role.name; });
+      category.value = "";
+      query.value = pick?.dataset.roleQuery || role.name;
+      search();
+      if (!finder.open) finder.showModal();
+      finder.scrollTop = 0;
+      pick?.focus({ preventScroll: true });
+    }
+    window.addEventListener("hashchange", restoreRole);
+    finder.addEventListener("close", function () {
+      // The close event can arrive after navigation to another page fragment.
+      if (finder.open) return;
+      setRoleLink(null);
+      if (linkedRole()) history.replaceState(history.state, "", location.pathname + location.search);
+    });
+    restoreRole();
 
     picks.forEach(function (button) {
       button.addEventListener("click", function () {
