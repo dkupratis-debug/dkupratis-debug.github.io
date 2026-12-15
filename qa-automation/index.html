@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Automation Portfolio · Playwright and pytest · David Kupratis</title>
+<meta name="description" content="Compare two passing Playwright runs with David Kupratis. See how a Python tool finds missing checkout tests by matching test IDs across reports.">
+<meta name="author" content="David Kupratis">
+<link rel="canonical" href="https://dkupratis-debug.github.io/qa-automation/">
+<link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/pathways.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dkupratis-debug.github.io/qa-automation/">
+<meta property="og:title" content="QA Automation Portfolio · Playwright and pytest · David Kupratis">
+<meta property="og:description" content="Compare two passing Playwright runs with David Kupratis. See how a Python tool finds missing checkout tests by matching test IDs across reports.">
+<meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QA Automation Portfolio · Playwright and pytest · David Kupratis">
+<meta name="twitter:description" content="Compare two passing Playwright runs with David Kupratis. See how a Python tool finds missing checkout tests by matching test IDs across reports.">
+<meta name="twitter:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="/"><span>DK</span> Dave Kupratis</a>
+<nav aria-label="Primary"><a href="/">Portfolio</a><a href="/journal/">Blog</a><a href="/dave/#rss">RSS</a><a class="follow" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a></nav>
+</div></header>
+<main class="wrap" id="content">
+<div class="hero">
+<div>
+<p class="eyebrow">David Kupratis &nbsp; / &nbsp; Durango, Colorado</p>
+<h1>QA <em>automation</em></h1>
+<p class="lead">My Playwright suite ran faster, and every test passed. I had deliberately left out the entire checkout file. Here’s how I found the gap in two saved Chromium runs.</p>
+<div class="actions"><a class="button" href="/labs/ci-coverage/">Compare the runs →</a><a href="https://github.com/dkupratis-debug/ci-regression-report">View source ↗</a></div>
+</div>
+<section class="record" aria-label="CI Regression Report">
+<p class="label">CI Regression Report <span>Recorded runs</span></p>
+<h2>Same commit. Two green builds.</h2>
+<dl>
+<div><dt>Run A</dt><dd>12 of 12 passed</dd></div>
+<div><dt>Run B</dt><dd>9 of 9 passed</dd></div>
+<div><dt>Absent from B</dt><dd>3 checkout tests</dd></div>
+</dl>
+</section>
+</div>
+<div class="guide">
+<section aria-labelledby="question">
+<p class="eyebrow">Regression testing</p>
+<h2 id="question">Did checkout actually run?</h2>
+<ol>
+<li><h3>Hold the code constant.</h3><p>I ran Chromium twice on the <a href="https://github.com/dkupratis-debug/playwright-qa-demo/tree/2bc10331dbb5084d280331838ef5af502be4007a">same revision</a>. For Run B I added <code>--ignore=tests/test_checkout.py</code> to simulate a test selection mistake.</p></li>
+<li><h3>Compare test IDs.</h3><p>Look for the IDs from A that have no result in B. The difference covers order completion, a missing first name and a missing postal code. Nothing in B tells me whether those paths still work.</p></li>
+<li><h3>Check the cause.</h3><p>Before treating a missing ID as lost coverage, check for a rename, an intentional removal or a filter. The <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">commands and recorded reports</a> explain the missing IDs in this case.</p></li>
+</ol>
+<details><summary>What if both runs had twelve tests?</summary><p>Adding three cart tests to Run B would restore the count and still leave checkout untested. Comparing in both directions would show three additions alongside the three missing IDs.</p></details>
+</section>
+<aside aria-label="Related work">
+<p class="eyebrow">Tools in this project</p>
+<ul class="stack">
+<li><img src="/assets/stack/playwright.svg" width="23" height="23" alt="">Playwright</li>
+<li><img src="/assets/stack/pytest.svg" width="23" height="23" alt="">pytest</li>
+<li><img src="/assets/stack/python.svg" width="23" height="23" alt="">Python</li>
+</ul>
+<h2>Go deeper</h2>
+
+<ul class="read">
+<li><a href="/journal/missing-tests/">Read the Playwright experiment →</a></li>
+<li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/main/tests/test_checkout.py#L5-L40">Inspect the checkout tests →</a></li>
+<li><a href="https://github.com/dkupratis-debug/api-test-suite">Explore the API contract tests →</a></li>
+</ul>
+</aside>
+</div>
+<nav class="roles" aria-label="Portfolio by focus">
+<a href="/software-engineer/">Software engineering</a>
+<a aria-current="page" href="/qa-automation/">QA automation</a>
+<a href="/support-engineer/">Support engineering</a>
+<a href="/cybersecurity/">Cybersecurity</a>
+<a href="/about-david-kupratis/">About Dave</a>
+</nav>
+</main>
+<footer><div class="wrap end">
+<div><strong>David Kupratis</strong><p>Follow me for new demos and engineering notes.</p></div>
+<div class="actions"><a class="button" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a><a href="/dave/feed.xml">RSS feed</a><a href="https://www.linkedin.com/in/davidkupratis">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

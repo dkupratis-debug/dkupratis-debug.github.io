@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defensive Cybersecurity Portfolio · Python Access Reviews · David Kupratis</title>
+<meta name="description" content="Follow David Kupratis’s defensive cybersecurity walkthrough. Compare access grants in a fictional export and check file integrity in a simulated restore.">
+<meta name="author" content="David Kupratis">
+<link rel="canonical" href="https://dkupratis-debug.github.io/cybersecurity/">
+<link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/pathways.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dkupratis-debug.github.io/cybersecurity/">
+<meta property="og:title" content="Defensive Cybersecurity Portfolio · Python Access Reviews · David Kupratis">
+<meta property="og:description" content="Follow David Kupratis’s defensive cybersecurity walkthrough. Compare access grants in a fictional export and check file integrity in a simulated restore.">
+<meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Defensive Cybersecurity Portfolio · Python Access Reviews · David Kupratis">
+<meta name="twitter:description" content="Follow David Kupratis’s defensive cybersecurity walkthrough. Compare access grants in a fictional export and check file integrity in a simulated restore.">
+<meta name="twitter:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="/"><span>DK</span> Dave Kupratis</a>
+<nav aria-label="Primary"><a href="/">Portfolio</a><a href="/journal/">Blog</a><a href="/dave/#rss">RSS</a><a class="follow" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a></nav>
+</div></header>
+<main class="wrap" id="content">
+<div class="hero">
+<div>
+<p class="eyebrow">David Kupratis &nbsp; / &nbsp; Durango, Colorado</p>
+<h1>Defensive <em>cybersecurity</em></h1>
+<p class="lead">I write Python tools that compare approved access with actual grants. This fictional review starts with a reassuring number. The total stayed the same.</p>
+<div class="actions"><a class="button" href="/labs/recovery-review/#access">Review the grants →</a><a href="https://github.com/dkupratis-debug/access-review-diff">View source ↗</a></div>
+</div>
+<section class="record" aria-label="Access Review Diff">
+<p class="label">Access Review Diff <span>Fictional export</span></p>
+<h2>Who gained owner access?</h2>
+<dl>
+<div><dt>Account</dt><dd>builder-01</dd></div>
+<div><dt>Approved</dt><dd>maintainer</dd></div>
+<div><dt>Observed</dt><dd>owner</dd></div>
+</dl>
+</section>
+</div>
+<div class="guide">
+<section aria-labelledby="question">
+<p class="eyebrow">Access control</p>
+<h2 id="question">How can one change count twice?</h2>
+<ol>
+<li><h3>Match the account and scope.</h3><p>In the example, find <code>builder-01</code> under <code>staging/payments</code>. Checking the account name alone would make the approved and observed records look identical.</p></li>
+<li><h3>Include the role.</h3><p>The approved maintainer grant is missing. An unexpected owner grant takes its place. That single role change explains two of the four differences in the <a href="/assets/examples/access-review-diff.json">sample report</a>.</p></li>
+<li><h3>Verify before taking action.</h3><p>I’d check the approval history with the access owner. The <a href="https://github.com/dkupratis-debug/access-review-diff/blob/317438106688aff28ede7a1e24e5621bf261cd86/tests/test_published_example.py#L21-L28">reproduction test</a> checks the differences. The browser simulation leaves real permissions untouched.</p></li>
+</ol>
+<details><summary>Can file counts hide the same problem?</summary><p>Yes. In my <a href="/labs/recovery-review/#files">restore drill</a>, three files go in and three come back. Comparing paths reveals a missing file and an extra one. Comparing SHA-256 hashes catches a changed configuration file.</p></details>
+</section>
+<aside aria-label="Related work">
+<p class="eyebrow">Tools in this project</p>
+<ul class="stack">
+<li><img src="/assets/stack/python.svg" width="23" height="23" alt="">Python</li>
+</ul>
+<h2>Go deeper</h2>
+
+<ul class="read">
+<li><a href="https://github.com/dkupratis-debug/restore-drill/blob/main/tests/test_published_example.py">Reproduce the restore drill →</a></li>
+<li><a href="https://github.com/dkupratis-debug/mfa-coverage-review/blob/main/test_review.py">Review MFA coverage decisions →</a></li>
+<li><a href="https://github.com/dkupratis-debug/certificate-renewal-planner">Check certificate renewal dates →</a></li>
+</ul>
+</aside>
+</div>
+<nav class="roles" aria-label="Portfolio by focus">
+<a href="/software-engineer/">Software engineering</a>
+<a href="/qa-automation/">QA automation</a>
+<a href="/support-engineer/">Support engineering</a>
+<a aria-current="page" href="/cybersecurity/">Cybersecurity</a>
+<a href="/about-david-kupratis/">About Dave</a>
+</nav>
+</main>
+<footer><div class="wrap end">
+<div><strong>David Kupratis</strong><p>Follow me for new demos and engineering notes.</p></div>
+<div class="actions"><a class="button" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a><a href="/dave/feed.xml">RSS feed</a><a href="https://www.linkedin.com/in/davidkupratis">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About David Kupratis · Software Engineering in Durango, Colorado</title>
+<meta name="description" content="Meet David Kupratis in Durango, Colorado. Explore his IT background, engineering projects and a hands-on exercise connecting support, software testing and release decisions.">
+<meta name="author" content="David Kupratis">
+<link rel="canonical" href="https://dkupratis-debug.github.io/about-david-kupratis/">
+<link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/pathways.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dkupratis-debug.github.io/about-david-kupratis/">
+<meta property="og:title" content="About David Kupratis · Software Engineering in Durango, Colorado">
+<meta property="og:description" content="Meet David Kupratis in Durango, Colorado. Explore his IT background, engineering projects and a hands-on exercise connecting support, software testing and release decisions.">
+<meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About David Kupratis · Software Engineering in Durango, Colorado">
+<meta name="twitter:description" content="Meet David Kupratis in Durango, Colorado. Explore his IT background, engineering projects and a hands-on exercise connecting support, software testing and release decisions.">
+<meta name="twitter:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="/"><span>DK</span> Dave Kupratis</a>
+<nav aria-label="Primary"><a href="/">Portfolio</a><a href="/journal/">Blog</a><a href="/dave/#rss">RSS</a><a class="follow" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a></nav>
+</div></header>
+<main class="wrap" id="content">
+<div class="hero">
+<div>
+<p class="eyebrow">About me &nbsp; / &nbsp; Durango, Colorado</p>
+<h1>David <em>Kupratis</em></h1>
+<p class="lead">I’m Dave, based in Durango, Colorado. I’ve spent 20+ years in IT, from SAP support to cloud operations and NetSuite. I build Python and TypeScript tools to turn support questions into tests.</p>
+<div class="actions"><a class="button" href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf">Project brief (PDF) →</a><a href="https://www.linkedin.com/in/davidkupratis">LinkedIn ↗</a></div>
+</div>
+<figure>
+<img src="/assets/img/colorado-model-railway-1320.jpg" srcset="/assets/img/colorado-model-railway-720.jpg 720w, /assets/img/colorado-model-railway-1320.jpg 1320w" sizes="(min-width: 64rem) 30rem, 92vw" width="1320" height="777" alt="A model locomotive in a Colorado mountain rail yard at dusk">
+<figcaption><a href="/#rail-yard">My model railway artwork →</a></figcaption>
+</figure>
+</div>
+<div class="guide">
+<section aria-labelledby="question">
+<p class="eyebrow">Fictional incident</p>
+<h2 id="question">The retry worked. Would I ship the fix?</h2>
+<ol>
+<li><h3>Put the logs in order.</h3><p>In the <a href="/labs/incident-timeline/?scenario=invoice-export">invoice export timeline</a>, the first line says the file is available. Sort by UTC and the sequence changes. The worker timed out at 18:12:04.200 UTC. The API confirmed the retry at 18:13:06 UTC.</p></li>
+<li><h3>Check the proposed fix.</h3><p>Open the <a href="/labs/release-readiness/?scenario=invoice-export">release review</a>. A retry after a forced timeout succeeded in staging. But replaying the same request also produced a duplicate file.</p></li>
+<li><h3>Make a decision.</h3><p>I’d hold the release, ask engineering to prevent duplicate exports and have QA verify that only the requesting account can download the result. I’d tell the customer that this export recovered while we continue testing the fix.</p></li>
+</ol>
+<details><summary>Where did the railway theme come from?</summary><p>I work on model locomotives in Durango. On my workbench and in software, I like to change one thing at a time and see if I can reproduce the symptom. <a href="/#rail-yard">Visit the model railway</a>.</p></details>
+</section>
+<aside aria-label="Related work">
+<p class="eyebrow">Languages</p>
+<ul class="stack">
+<li><img src="/assets/stack/python.svg" width="23" height="23" alt="">Python</li>
+<li><img src="/assets/stack/typescript.svg" width="23" height="23" alt="">TypeScript</li>
+<li><img src="/assets/stack/javascript.svg" width="23" height="23" alt="">JavaScript</li>
+<li><img src="/assets/stack/sql.svg" width="23" height="23" alt="">SQL</li>
+</ul>
+<h2>My background</h2>
+<p>At SAP I worked on escalations. At Medidata I monitored cloud systems and responded to incidents. I later led NetSuite support at Open Society Foundations.</p>
+<p>Today I work in customer support at SoundTraxx. I’m open to software engineering, QA automation and support engineering roles, including contract work.</p>
+<ul class="read">
+<li><a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/labs/release-readiness/model.mjs#L12-L21">Read the scenario in the source →</a></li>
+<li><a href="https://github.com/dkupratis-debug/dkupratis-debug#experience">See my experience on GitHub →</a></li>
+<li><a href="/journal/">Read my engineering journal →</a></li>
+</ul>
+</aside>
+</div>
+<nav class="roles" aria-label="Portfolio by focus">
+<a href="/software-engineer/">Software engineering</a>
+<a href="/qa-automation/">QA automation</a>
+<a href="/support-engineer/">Support engineering</a>
+<a href="/cybersecurity/">Cybersecurity</a>
+<a aria-current="page" href="/about-david-kupratis/">About Dave</a>
+</nav>
+</main>
+<footer><div class="wrap end">
+<div><strong>David Kupratis</strong><p>Follow me for new demos and engineering notes.</p></div>
+<div class="actions"><a class="button" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a><a href="/dave/feed.xml">RSS feed</a><a href="https://www.linkedin.com/in/davidkupratis">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

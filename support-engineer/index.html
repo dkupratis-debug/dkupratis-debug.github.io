@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Engineer Portfolio · Monitoring and Incident Response · David Kupratis</title>
+<meta name="description" content="Explore David Kupratis’s support engineering projects. Investigate a monitoring gap, compare incident thresholds and trace a retry across time zones.">
+<meta name="author" content="David Kupratis">
+<link rel="canonical" href="https://dkupratis-debug.github.io/support-engineer/">
+<link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/pathways.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dkupratis-debug.github.io/support-engineer/">
+<meta property="og:title" content="Support Engineer Portfolio · Monitoring and Incident Response · David Kupratis">
+<meta property="og:description" content="Explore David Kupratis’s support engineering projects. Investigate a monitoring gap, compare incident thresholds and trace a retry across time zones.">
+<meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Support Engineer Portfolio · Monitoring and Incident Response · David Kupratis">
+<meta name="twitter:description" content="Explore David Kupratis’s support engineering projects. Investigate a monitoring gap, compare incident thresholds and trace a retry across time zones.">
+<meta name="twitter:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="/"><span>DK</span> Dave Kupratis</a>
+<nav aria-label="Primary"><a href="/">Portfolio</a><a href="/journal/">Blog</a><a href="/dave/#rss">RSS</a><a class="follow" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a></nav>
+</div></header>
+<main class="wrap" id="content">
+<div class="hero">
+<div>
+<p class="eyebrow">David Kupratis &nbsp; / &nbsp; Durango, Colorado</p>
+<h1>Support <em>engineering</em></h1>
+<p class="lead">I’ve handled SAP escalations and cloud incidents. When a customer reports downtime and the dashboard says 100% uptime, my first question is how often we checked.</p>
+<div class="actions"><a class="button" href="/status-monitor/#example">Inspect the dashboard →</a><a href="https://github.com/dkupratis-debug/status-monitor">View source ↗</a></div>
+</div>
+<section class="record" aria-label="Status Monitor">
+<p class="label">Status Monitor <span>Fictional service</span></p>
+<h2>One successful check in 24 hours.</h2>
+<dl>
+<div><dt>Observed uptime</dt><dd>100%</dd></div>
+<div><dt>Covered periods</dt><dd>1 of 288</dd></div>
+<div><dt>Coverage</dt><dd>0.35%</dd></div>
+</dl>
+</section>
+</div>
+<div class="guide">
+<section aria-labelledby="question">
+<p class="eyebrow">Incident investigation</p>
+<h2 id="question">What can I tell the customer?</h2>
+<ol>
+<li><h3>Find the measurement window.</h3><p>Open the example and select <strong>Coverage</strong>. Look at the service with a single successful check in the last 24 hours. One success out of one check explains the 100% figure.</p></li>
+<li><h3>Count the gaps.</h3><p>Divide the day into 288 five-minute periods. Only one contains a check. Even five retries in that same period would leave 287 periods unknown. My <a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/tests/test_status.py#L225-L242">database test</a> checks how the query groups observations.</p></li>
+<li><h3>Write the update.</h3><p>I’d say, “Our check succeeded once. We have no readings for the rest of that day. What time and time zone did you see the error?” I’d then compare that window with the service logs.</p></li>
+</ol>
+<details><summary>Do missing checks mean the monitor failed?</summary><p>The dashboard counts a full rolling day. If the monitor was added this morning, some of those gaps predate it. I’d check the creation time and the schedule before investigating the worker.</p></details>
+</section>
+<aside aria-label="Related work">
+<p class="eyebrow">Tools in this project</p>
+<ul class="stack">
+<li><img src="/assets/stack/postgresql.svg" width="23" height="23" alt="">PostgreSQL</li>
+<li><img src="/assets/stack/fastapi.svg" width="23" height="23" alt="">FastAPI</li>
+<li><img src="/assets/stack/typescript.svg" width="23" height="23" alt="">TypeScript</li>
+</ul>
+<h2>Go deeper</h2>
+
+<ul class="read">
+<li><a href="/journal/uptime-gaps/">Read about uptime gaps →</a></li>
+<li><a href="/labs/signal-replay/">Compare outage thresholds →</a></li>
+<li><a href="/labs/incident-timeline/?scenario=invoice-export">Trace a retry across time zones →</a></li>
+<li><a href="/journal/windows-log-rotation/">Investigate Windows log rotation →</a></li>
+</ul>
+</aside>
+</div>
+<nav class="roles" aria-label="Portfolio by focus">
+<a href="/software-engineer/">Software engineering</a>
+<a href="/qa-automation/">QA automation</a>
+<a aria-current="page" href="/support-engineer/">Support engineering</a>
+<a href="/cybersecurity/">Cybersecurity</a>
+<a href="/about-david-kupratis/">About Dave</a>
+</nav>
+</main>
+<footer><div class="wrap end">
+<div><strong>David Kupratis</strong><p>Follow me for new demos and engineering notes.</p></div>
+<div class="actions"><a class="button" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a><a href="/dave/feed.xml">RSS feed</a><a href="https://www.linkedin.com/in/davidkupratis">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

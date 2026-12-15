@@ -20,8 +20,18 @@ JOURNAL_PAGES = (
     "journal/uptime-gaps/index.html",
     "journal/windows-log-rotation/index.html",
 )
-JOURNAL_CSS = "/journal/journal.css"
-PAGES = ("index.html", "404.html", FOLLOW_PAGE) + JOURNAL_PAGES
+PATHWAY_PAGES = (
+    "software-engineer/index.html",
+    "qa-automation/index.html",
+    "support-engineer/index.html",
+    "cybersecurity/index.html",
+    "about-david-kupratis/index.html",
+)
+SCRIPTLESS_CSS = {
+    **dict.fromkeys(JOURNAL_PAGES, "/journal/journal.css"),
+    **dict.fromkeys(PATHWAY_PAGES, "/pathways.css"),
+}
+PAGES = ("index.html", "404.html", FOLLOW_PAGE) + tuple(SCRIPTLESS_CSS)
 LAB_PAGES = (
     "labs/recovery-review/index.html",
     "labs/ci-coverage/index.html",
@@ -44,7 +54,7 @@ LAB_DIRECTIVES = {
     name: STATIC_DIRECTIVES[name]
     for name in ("default-src", "img-src", "base-uri", "form-action")
 } | {"script-src": {"'self'"}, "style-src": {"'self'"}}
-JOURNAL_DIRECTIVES = {
+SCRIPTLESS_DIRECTIVES = {
     name: LAB_DIRECTIVES[name]
     for name in ("default-src", "img-src", "style-src", "base-uri", "form-action")
 }
@@ -171,21 +181,21 @@ class Page(HTMLParser):
             self.active_block = None
 
 
-class JournalPage(Page):
-    """Articles use one local stylesheet and no scripts, including inline blocks."""
+class ScriptlessPage(Page):
+    """Articles and landing pages use one local stylesheet and no scripts."""
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(reversed(attrs))
         if tag == "link":
             rel = attributes.get("rel")
             if not self.in_head or rel not in {"canonical", "alternate", "stylesheet", "icon"}:
-                raise ValueError("unexpected journal link")
+                raise ValueError("unexpected link on a scriptless page")
             if rel == "icon" and attributes.get("href") != "/assets/favicon.svg":
-                raise ValueError("unexpected journal icon")
+                raise ValueError("unexpected icon on a scriptless page")
             if rel == "alternate" and attributes.get("type") != "application/rss+xml":
                 raise ValueError("expected RSS alternate link")
         elif tag in RESOURCE_TAGS and tag not in {"img", "image", "use"}:
-            raise ValueError(f"unexpected journal element <{tag}>")
+            raise ValueError(f"unexpected element <{tag}> on a scriptless page")
         super().handle_starttag(tag, attrs)
 
 
@@ -229,21 +239,21 @@ def local_asset(path, url):
     return asset
 
 
-def check_journal_resources(path, page):
+def check_scriptless_resources(path, page, stylesheet):
     slug = path.relative_to(SITE_ROOT).parent.as_posix()
     if page.canonical != [f"{SITE_URL}{slug}/"]:
-        raise ValueError("expected the journal page's canonical URL")
+        raise ValueError("expected the page's own canonical URL")
     if page.feeds != [RSS_FEED]:
         raise ValueError("expected the local project feed")
     local_asset(path, RSS_FEED)
-    if page.assets != {"script": [], "link": [(JOURNAL_CSS, None)]}:
-        raise ValueError("expected one journal stylesheet and no scripts")
+    if page.assets != {"script": [], "link": [(stylesheet, None)]}:
+        raise ValueError(f"expected one stylesheet ({stylesheet}) and no scripts")
     for url in page.resource_urls:
         asset = local_asset(path, url)
-        if url in {JOURNAL_CSS, "/assets/favicon.svg"}:
+        if url in {stylesheet, "/assets/favicon.svg"}:
             continue
         if not any(asset.is_relative_to(SITE_ROOT / "assets" / folder) for folder in ("img", "stack")):
-            raise ValueError(f"unexpected journal asset: {url}")
+            raise ValueError(f"unexpected asset on a scriptless page: {url}")
 
 
 def check_resources(path, page, lab, follow):
@@ -268,8 +278,8 @@ def check(path, assets):
     path = path.resolve()
     lab = path in {SITE_ROOT / name for name in LAB_PAGES}
     follow = path == SITE_ROOT / FOLLOW_PAGE
-    journal = path in {SITE_ROOT / name for name in JOURNAL_PAGES}
-    page = JournalPage() if journal else Page(lab=lab or follow)
+    stylesheet = SCRIPTLESS_CSS.get(path.relative_to(SITE_ROOT).as_posix())
+    page = ScriptlessPage() if stylesheet else Page(lab=lab or follow)
     # read_text normalizes CRLF and CR to LF, as the browser does.
     page.feed(path.read_text(encoding="utf-8"))
     page.close()
@@ -290,8 +300,8 @@ def check(path, assets):
             directives[name] = set(sources)
 
     expected = LAB_DIRECTIVES if lab else STATIC_DIRECTIVES | page.hashes
-    if journal:
-        expected = JOURNAL_DIRECTIVES
+    if stylesheet:
+        expected = SCRIPTLESS_DIRECTIVES
     elif follow:
         expected = LAB_DIRECTIVES | {"connect-src": {"'self'"}}
     if directives.keys() != expected.keys():
@@ -299,8 +309,8 @@ def check(path, assets):
     for name, sources in expected.items():
         if directives[name] != sources:
             raise ValueError(f"{name} must contain exactly: {' '.join(sorted(sources))}")
-    if journal:
-        check_journal_resources(path, page)
+    if stylesheet:
+        check_scriptless_resources(path, page, stylesheet)
         return
     check_resources(path, page, lab, follow)
     if follow:
