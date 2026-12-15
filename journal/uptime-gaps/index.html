@@ -5,22 +5,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One check, 100% uptime and 287 blind spots · Dave Kupratis</title>
-<meta name="description" content="One successful request can earn a perfect uptime score. Here’s the second number I want before I tell someone a service was healthy.">
+<title>How to Measure Uptime When Checks Go Missing · Dave Kupratis</title>
+<meta name="description" content="One successful check shows 100% observed uptime and only 0.35% coverage. Use a short Python example to find the missing five-minute periods.">
 <link rel="canonical" href="https://dkupratis-debug.github.io/journal/uptime-gaps/">
 <link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/journal/journal.css">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://dkupratis-debug.github.io/journal/uptime-gaps/">
-<meta property="og:title" content="One check, 100% uptime and 287 blind spots · Dave Kupratis">
-<meta property="og:description" content="One successful request can earn a perfect uptime score. Here’s the second number I want before I tell someone a service was healthy.">
+<meta property="og:title" content="How to Measure Uptime When Checks Go Missing · Dave Kupratis">
+<meta property="og:description" content="One successful check shows 100% observed uptime and only 0.35% coverage. Use a short Python example to find the missing five-minute periods.">
 <meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-uptime-gaps.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example day with one successful check across 288 five-minute periods. Observed uptime is 100% and coverage is 0.35%.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Measure Uptime When Checks Go Missing · Dave Kupratis">
+<meta name="twitter:description" content="One successful check shows 100% observed uptime and only 0.35% coverage. Use a short Python example to find the missing five-minute periods.">
 <meta name="twitter:image" content="https://dkupratis-debug.github.io/assets/og-uptime-gaps.png">
 <meta name="twitter:image:alt" content="Example day with one successful check across 288 five-minute periods. Observed uptime is 100% and coverage is 0.35%.">
 <meta name="author" content="David Kupratis">
@@ -35,9 +37,9 @@
 <article>
 <a class="back" href="/journal/">← Engineering journal</a>
 <p class="tag">Support engineering <span>·</span> <time datetime="2026-12-14">Dec 14, 2026</time></p>
-<h1>One check, 100% uptime and 287 blind spots</h1>
-<p class="standfirst">One successful request can earn a perfect uptime score. Here’s the second number I want before I tell someone a service was healthy.</p>
-<p class="byline">By Dave Kupratis</p>
+<h1>How to Measure Uptime When Checks Go Missing</h1>
+<p class="standfirst">One successful check shows 100% observed uptime and only 0.35% coverage. Use a short Python example to find the missing five-minute periods.</p>
+<p class="byline">By <a href="/about-david-kupratis/">Dave Kupratis</a> <span aria-hidden="true">·</span> <a href="#example">Jump to the Python example ↓</a></p>
 <figure><div class="chart coverage" role="img" aria-label="One of 288 five-minute periods has an observation. The rest are unknown. Observed uptime is 100 percent and coverage is 0.35 percent."><div aria-hidden="true"><div class="legend"><span>24 hours</span><span>100% uptime</span></div><div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="finding"><b>1 / 288</b> periods covered</div></div></div><figcaption>Fictional 24-hour example. Each square represents five minutes. The single recorded check succeeded.</figcaption></figure>
 <div class="body">
 <p>“Was the service up all day?” I’d hesitate to answer that from a dashboard showing 100%. My next question would be “How many times did we look?”</p>
@@ -50,16 +52,35 @@
 <p>Suppose the monitor retries five times inside the same five minutes. Even if every retry succeeds, they all describe one short part of the day. Counting each one toward coverage would reward a burst of checks while leaving the rest of the timeline empty.</p>
 <p>My <a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/tests/test_status.py#L225-L242">database test</a> puts several observations close together and others at the window boundaries. It expects six checks across just three covered periods in the 24-hour window. A failed check also counts toward coverage. It is still an observation.</p>
 <details><summary>What if the monitor was added at noon?</summary><p>The dashboard uses the whole rolling day as the denominator, including time before a new monitor existed. I’d check its creation time before treating low coverage as evidence of a scheduler problem.</p></details>
+<section class="recipe" id="example" aria-labelledby="example-title">
+<p class="eyebrow">Python 3 &nbsp; / &nbsp; Standard library</p>
+<h2 id="example-title">Calculate both numbers from a list of checks</h2>
+<p>Each pair gives the minute since the start of a 24-hour window and whether the check succeeded. Divide by five and keep each period once. The final minute in the window is 1439.</p>
+<pre><code class="language-python">def measure(checks):
+    day = [(m, ok) for m, ok in checks
+           if 0 &lt;= m &lt; 1440]
+    periods = {m // 5 for m, ok in day}
+    passed = sum(ok for m, ok in day)
+    uptime = passed / len(day) if day else None
+    return uptime, len(periods) / 288
+
+
+uptime, coverage = measure([(2, True)])
+print(f"{uptime:.0%} uptime, {coverage:.2%} coverage")</code></pre>
+<p class="eyebrow">Expected output</p>
+<pre class="output"><code>100% uptime, 0.35% coverage</code></pre>
+<p>Try <code>[(2, True), (4, False)]</code>. Uptime drops to 50% while coverage stays at 0.35%. Move that failure to minute 5 and coverage rises to 0.69%. With no checks, <code>measure([])</code> returns <code>(None, 0.0)</code>. Display that uptime as unknown before formatting any percentage.</p>
+</section>
 <h2>What I’d say in a support update</h2>
 <blockquote>Our one recorded check succeeded. We have no observations for the other 287 five-minute periods. I’m checking the monitoring schedule before drawing conclusions about availability.</blockquote>
 <p>When a worker wakes up late, the <a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/src/status_monitor/checker.py#L225-L240">due-check logic</a> lets it record a current result. Filling earlier gaps with that success would create a history I never measured.</p>
 <div class="actions"><a class="btn" href="/status-monitor/#example">Open the monitoring example →</a><a href="/journal/">All articles</a></div>
 </div>
 </article>
-<nav aria-label="More reading" class="next"><span class="eyebrow">Read next</span><a href="/journal/windows-log-rotation/">The log reader that got in the way →</a></nav>
+<nav aria-label="More reading" class="next"><span class="eyebrow">Read next</span><a href="/journal/windows-log-rotation/">How to Read Rotating Log Files on Windows with Python →</a></nav>
 </main>
 <aside class="wrap subscribe" aria-label="Follow Dave">
-<div><h2>More from my workbench</h2><p>Follow me on GitHub for new demos. Get articles and project updates in your RSS reader.</p></div>
+<div><h2>More from my workbench</h2><p>Follow me on GitHub for monitoring examples and the tests behind them. Subscribe by RSS for the next incident walkthrough.</p></div>
 <div class="actions"><a class="btn" href="https://github.com/dkupratis-debug">Follow Dave ↗</a><a href="/dave/#rss">Subscribe by RSS</a></div>
 </aside>
 <footer class="wrap"><a href="/support-engineer/">Support engineering</a><a href="/">Portfolio</a><a href="/journal/">All articles</a><a href="/dave/feed.xml">RSS feed</a></footer>

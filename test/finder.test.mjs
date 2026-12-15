@@ -20,7 +20,10 @@ function finder(extraSources = [], hash = "", clipboard) {
     getAttribute: () => card.match(/href="([^"]+)"/)[1],
     querySelector: () => ({ textContent: card.match(/<h3[^>]*>([^<]+)/)[1] }),
     querySelectorAll: () => Array.from(card.matchAll(/<a href="([^"]+)"/g), ([, href]) => ({ href })),
-    closest: () => ({ querySelector: () => ({ textContent: "Projects" }) }),
+    closest: () => ({ querySelector: () => ({
+      textContent: card.includes("studio-security-item") ? "Defensive security" :
+        card.includes("studio-archive-item") ? "More projects" : "Selected work",
+    }) }),
   }));
   let opened;
   let focused;
@@ -89,6 +92,7 @@ test("direct role links open the right recommendations and share only canonical 
     ["#role-software", "Software engineering", "#ticket-triage"],
     ["#role-qa", "QA automation", "#ci-regression-report"],
     ["#role-support", "Support engineering", "#status-monitor-project"],
+    ["#role-security", "Defensive security", "#access-review-diff"],
   ]) {
     const view = finder([], hash, { writeText: async url => copied.push(url) });
     assert.equal(view.controls.get("finder").open, true);
@@ -101,6 +105,21 @@ test("direct role links open the right recommendations and share only canonical 
     assert.equal(copy.textContent, "Copied ✓");
     assert.equal(view.enter(), first);
   }
+});
+
+test("each role links to its standalone guide and still offers the interactive demo", () => {
+  const paths = ["software-engineer", "qa-automation", "support-engineer", "cybersecurity"];
+  const view = finder();
+  assert.equal(view.picks.length, paths.length);
+  view.picks.forEach((button, i) => {
+    button.click();
+    const name = button.dataset.roleQuery;
+    assert.deepEqual(view.current(), [name]);
+    const section = html.split('data-focus-role="' + name + '"')[1].split("</section>")[0];
+    assert.ok(section.includes('href="/' + paths[i] + '/"'), name);
+    assert.ok(section.includes("https://github.com/dkupratis-debug/"), name);
+    assert.ok(section.includes(i === 3 ? 'href="/labs/recovery-review/#access"' : 'href="https://dkupratis-debug.github.io/'));
+  });
 });
 
 test("hash changes select a role, leave other sections alone and clear the deep link on Escape", () => {
@@ -200,6 +219,39 @@ test("role names and their variants put the recommended project first", () => {
     assert.equal(search(role)[0], target, role);
     assert.equal(enter(), target, role);
   }
+});
+
+test("security variants surface the same cards, respect the filter and retain access-specific links", () => {
+  const { search, enter } = finder();
+  const all = search("Defensive security");
+  assert.equal(all[0], "#access-review-diff");
+  assert.equal(enter(), "#access-review-diff");
+  const cards = search("cybersecurity", "Defensive security");
+  assert.equal(cards.length, 8);
+  assert.ok(cards.includes("#mfa-coverage-review"));
+  assert.equal(new Set(all).size, cards.length + 1);
+  for (const word of ["security", "CYBER SECURITY", "cyber-security", "cybersecurity analyst"]) {
+    assert.deepEqual(search(word), all, word);
+  }
+  assert.deepEqual(search("cybersecurity access", "Interactive labs"), ["/labs/recovery-review/#access"]);
+  assert.deepEqual(search("cybersecurity", "More projects"), []);
+  assert.deepEqual(search("cybersecurity nonexistent"), []);
+});
+
+test("API testing, SDET and backend queries point to relevant work", () => {
+  const { search, enter } = finder();
+  for (const phrase of ["api testing", "API tests", "API-testing pytest", "contract testing"]) {
+    assert.equal(search(phrase)[0], "#project-api-test-suite", phrase);
+    assert.equal(enter(), "#project-api-test-suite");
+  }
+  assert.deepEqual(search("SDET"), search("QA automation"));
+  assert.ok(search("SDET Playwright").includes("#project-playwright-qa-demo"));
+  for (const phrase of ["backend", "Back-End", "back end developer"]) {
+    assert.deepEqual(search(phrase), ["#ticket-triage", "#status-monitor-project", "#project-flaskappenhanced"]);
+  }
+  assert.deepEqual(search("backend", "Interactive labs"), []);
+  assert.deepEqual(search("backend Flask"), ["#project-flaskappenhanced"]);
+  assert.deepEqual(search("API testing", "Defensive security"), []);
 });
 
 test("role searches respect extra terms and category filters", () => {

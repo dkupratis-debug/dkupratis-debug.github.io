@@ -38,7 +38,13 @@
 <p class="eyebrow">David Kupratis &nbsp; / &nbsp; Durango, Colorado</p>
 <h1>QA <em>automation</em></h1>
 <p class="lead">My Playwright suite ran faster, and every test passed. I had deliberately left out the entire checkout file. Here’s how I found the gap in two saved Chromium runs.</p>
-<div class="actions"><a class="button" href="/labs/ci-coverage/">Compare the runs →</a><a href="https://github.com/dkupratis-debug/ci-regression-report">View source ↗</a></div>
+<div class="actions role-actions">
+<a class="button" href="/labs/ci-coverage/">Compare the runs →</a>
+<div class="resources">
+<a href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf" type="application/pdf">Project brief (PDF)</a>
+<a href="https://github.com/dkupratis-debug/ci-regression-report">View source <span aria-hidden="true">↗</span></a>
+</div>
+</div>
 </div>
 <section class="record" aria-label="CI Regression Report">
 <p class="label">CI Regression Report <span>Recorded runs</span></p>
@@ -68,6 +74,15 @@
 <li><img src="/assets/stack/pytest.svg" width="23" height="23" alt="">pytest</li>
 <li><img src="/assets/stack/python.svg" width="23" height="23" alt="">Python</li>
 </ul>
+<section class="evidence" aria-labelledby="evidence-title">
+<p class="eyebrow">Security in practice</p>
+<h2 id="evidence-title">What reaches the CI log?</h2>
+<p>A bad test status stops the comparison. The test checks that the command prints no report and keeps the invalid test ID out of the error message.</p>
+<div class="resources">
+<a href="https://github.com/dkupratis-debug/ci-regression-report/blob/0cea83679d4a8d9724ce233a7760949c4a817bd7/ci_regression_report.py#L126-L135">Input handling</a>
+<a href="https://github.com/dkupratis-debug/ci-regression-report/blob/0cea83679d4a8d9724ce233a7760949c4a817bd7/tests/test_ci_regression_report.py#L116-L128">Output test</a>
+</div>
+</section>
 <h2>Go deeper</h2>
 
 <ul class="read">
