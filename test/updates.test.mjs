@@ -14,15 +14,16 @@ test("selected work leads with the pinned repos, ahead of the labs", () => {
   assert.match(header, /a software engineer/i);
   assert.match(header, /Python and TypeScript, APIs, testing and QA, and automation/);
   assert.match(header, /About 22 years in IT/);
-  assert.doesNotMatch(header, /id="run-card"/);
+  assert.match(header, /id="run-card"/);
+  assert.ok(header.indexOf('id="run-card"') < header.indexOf('class="sunset"'));
+  assert.doesNotMatch(header.slice(0, header.indexOf('id="run-card"')), /<details/);
+  assert.doesNotMatch(home, /class="case-pocket"/);
   assert.match(home, /"jobTitle": "Software Engineer"/);
   const main = home.split("<main")[1].split("</main>")[0];
   const projectsAt = main.indexOf('id="projects"');
-  const caseAt = main.indexOf('id="run-card"');
   const labsAt = main.indexOf('id="labs"');
-  assert.ok(projectsAt > 0 && projectsAt < caseAt && caseAt < labsAt);
-  assert.match(main, /<details class="case-pocket">\s*<summary>Which tests disappeared\?<\/summary>[\s\S]*id="run-card"/);
-  const selected = main.slice(main.indexOf('class="section portfolio-projects"'), main.indexOf('class="case-pocket"'));
+  assert.ok(projectsAt > 0 && projectsAt < labsAt);
+  const selected = main.slice(main.indexOf('class="section portfolio-projects"'), main.indexOf('class="section labs-section"'));
   const pins = ["ticket-triage", "invoice-reconciliation", "status-monitor-project", "project-playwright-qa-demo", "ci-regression-report", "project-flaskappenhanced"];
   let cursor = -1;
   for (const id of pins) {
