@@ -8,6 +8,13 @@ const paths = ["/software-engineer/", "/qa-automation/", "/support-engineer/",
   "/cybersecurity/", "/about-david-kupratis/"];
 const links = html => [...html.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/gi)].map(match => match[1]);
 
+test("the live demos appear once in the sitemap", () => {
+  const locations = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  for (const path of ["/ticket-triage-service/", "/status-monitor/", "/invoice-reconciliation/"]) {
+    assert.equal(locations.filter(url => url === origin + path).length, 1, path);
+  }
+});
+
 test("the homepage links directly to every guide and each appears once in the sitemap", () => {
   const home = links(read("index.html"));
   const locations = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);

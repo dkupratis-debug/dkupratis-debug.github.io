@@ -7,9 +7,40 @@ const feed = readFileSync(new URL("../dave/feed.xml", import.meta.url), "utf8");
 const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(match => match[1]);
 const channel = feed.split("<item>")[0];
 
+test("selected work leads with the pinned repos, ahead of the labs", () => {
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const header = home.split("<header")[1].split("</header>")[0];
+  assert.match(header, /href="#projects">View projects</);
+  assert.match(header, /a software engineer/i);
+  assert.match(header, /Python and TypeScript, APIs, testing and QA, and automation/);
+  assert.match(header, /About 22 years in IT/);
+  assert.doesNotMatch(header, /id="run-card"/);
+  assert.match(home, /"jobTitle": "Software Engineer"/);
+  const main = home.split("<main")[1].split("</main>")[0];
+  const projectsAt = main.indexOf('id="projects"');
+  const caseAt = main.indexOf('id="run-card"');
+  const labsAt = main.indexOf('id="labs"');
+  assert.ok(projectsAt > 0 && projectsAt < caseAt && caseAt < labsAt);
+  assert.match(main, /<details class="case-pocket">\s*<summary>Which tests disappeared\?<\/summary>[\s\S]*id="run-card"/);
+  const selected = main.slice(main.indexOf('class="section portfolio-projects"'), main.indexOf('class="case-pocket"'));
+  const pins = ["ticket-triage", "invoice-reconciliation", "status-monitor-project", "project-playwright-qa-demo", "ci-regression-report", "project-flaskappenhanced"];
+  let cursor = -1;
+  for (const id of pins) {
+    const at = selected.indexOf('id="' + id + '"');
+    assert.ok(at > cursor, id);
+    cursor = at;
+  }
+  const archive = main.slice(main.indexOf('id="more-projects"'));
+  assert.equal(archive.includes("project-playwright-qa-demo"), false);
+  assert.equal(archive.includes("project-flaskappenhanced"), false);
+  assert.match(home, /releases\/tag\/v1/);
+  assert.match(home, /The free host can take about a minute to wake up\./);
+  assert.doesNotMatch(home, /In progress\. A GitHub Action/);
+});
+
 test("the homepage links directly to Follow and offers RSS separately", () => {
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const intro = home.split('id="tour-intro"')[1].split('<section class="run-card"')[0];
+  const intro = home.split('id="tour-intro"')[1].split("</header>")[0];
   assert.match(intro, /href="https:\/\/github\.com\/dkupratis-debug"[^>]*>Follow on GitHub/);
   assert.match(intro, /id="github-hint">Select <strong>Follow<\/strong> under my photo/);
   const notes = readFileSync(new URL("../dave/index.html", import.meta.url), "utf8");

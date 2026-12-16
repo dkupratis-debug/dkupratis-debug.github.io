@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Update the policy hashes when editing an inline block. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-hY5g41OKASjcMv/YmvISfGgCPtcaVJJFdvukxl+WqO0='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-RtLLWEoSvN7jcZX4s96zN7k2yduSbc45vZ3TRQsgfHM='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Kupratis | Software Engineer · Python, TypeScript &amp; QA Automation</title>
@@ -51,7 +51,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=2b3e2ff54b7b" integrity="sha384-Kz4v9Ut71ST/RYqQYHMBEeMUjyeS1xb7mJmxyoTXxCBAAyIF8ifWXS5L1ZDLYEA7">
+<link rel="stylesheet" href="/style.css?v=f9e0bc6b34bc" integrity="sha384-+eC8azS8Mp5kzxQutp1qbFOf+O3VZEoc8//96odvnZd3dfe9bbh/o7DyV3ACucFB">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,7 +59,7 @@
   "name": "David Kupratis",
   "alternateName": "Dave Kupratis",
   "url": "https://dkupratis-debug.github.io/",
-  "jobTitle": "Customer Support",
+  "jobTitle": "Software Engineer",
   "description": "About 22 years in IT. Python, TypeScript, APIs, testing/QA, automation and support engineering.",
   "address": {
     "@type": "PostalAddress",
@@ -121,9 +121,10 @@
     <div class="hero-copy" id="tour-intro">
       <p class="hero-meta"><svg width="31" height="17" viewBox="0 0 46 23" aria-hidden="true"><path d="M1 21 17 1l10 11 5-5 13 14H1zM10 10l7 3 5-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg> Software engineering <span aria-hidden="true">/</span> Durango, Colorado</p>
       <h1>I turn bug reports <em>into tests.</em></h1>
-      <p class="hero-intro">I’m <a href="/about-david-kupratis/">Dave Kupratis</a>. I build Python APIs and TypeScript tools for QA automation and support. My 20+ years in IT include SAP support and cloud operations.</p>
+      <p class="hero-intro">I’m <a href="/about-david-kupratis/">Dave Kupratis</a>, a software engineer. I work in Python and TypeScript, APIs, testing and QA, and automation. About 22 years in IT.</p>
       <div class="cta">
-        <a class="btn btn-primary" id="start-tour" href="/ticket-triage-service/?walkthrough=1">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn" id="start-tour" href="/ticket-triage-service/?walkthrough=1">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5 14 8 3 14.5Z"/></svg>
           <span>Replay a ticket</span>
         </a>
@@ -141,40 +142,6 @@
       </div>
       <p id="github-hint">Select <strong>Follow</strong> under my photo for demos and tests you can reuse. <a href="/dave/#updates-title">Project notes</a> · <a href="/dave/#rss">RSS</a></p>
     </div>
-    <section class="run-card" aria-labelledby="run-question" id="run-card">
-      <div class="case-options" id="case-options" role="group" aria-label="Choose an investigation" hidden>
-        <button type="button" data-case="tests" aria-pressed="true">Tests</button>
-        <button type="button" data-case="outage" aria-pressed="false">Outage</button>
-        <button type="button" data-case="access" aria-pressed="false">Access</button>
-      </div>
-      <div class="run-caption"><span id="case-label">Recorded Chromium runs</span><span class="run-pass" id="case-status">Both passed</span></div>
-      <h2 id="run-question">Which tests disappeared?</h2>
-      <div class="run-grid" id="run-grid" hidden></div>
-      <p class="run-note" id="run-note" role="status">The same commit ran 12 tests, then 9. Which checks disappeared?</p>
-      <div class="run-actions">
-        <button class="btn" type="button" id="compare-runs" aria-controls="run-grid run-note" hidden>Compare test IDs</button>
-        <a href="/labs/ci-coverage/" id="case-lab">Open lab <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md" id="case-source">Evidence <span aria-hidden="true">↗</span></a>
-        <button type="button" id="copy-case" aria-live="polite" hidden>Copy case</button>
-        <button type="button" id="case-next" hidden>Next case</button>
-      </div>
-      <input type="text" id="case-url" aria-label="Select and copy this case link" readonly hidden>
-      <noscript>
-        <details id="case-tests">
-          <summary>Which tests disappeared?</summary>
-          <p id="case-tests/result">Run B skipped checkout tests for order completion, first name and postal code. <a href="/labs/ci-coverage/">Explore the test runs</a></p>
-        </details>
-        <details id="case-outage">
-          <summary>When did the simulated outage start?</summary>
-          <p id="case-outage/result">The first failure was at 09:00 UTC. The second confirmed the incident at 09:05. <a href="/labs/signal-replay/">Explore the timeline</a></p>
-        </details>
-        <details id="case-access">
-          <summary>Did access stay the same?</summary>
-          <p id="case-access/result">In this fictional review, builder-01 went from maintainer to owner even though the total stayed the same. <a href="/labs/recovery-review/#access">Explore the access review</a></p>
-        </details>
-      </noscript>
-      <p id="case-finish" hidden>All three reviewed. <a href="/dave/">Read my project notes</a> or <a href="https://github.com/dkupratis-debug">follow me on GitHub</a> for the next demo.</p>
-    </section>
 
     <section class="tour-story" id="tour-project" aria-labelledby="tour-title" hidden>
       <div class="tour-copy">
@@ -486,90 +453,6 @@
 </header>
 
 <main id="main" class="wrap" tabindex="-1">
-<section class="section labs-section" aria-labelledby="labs">
-  <div class="labs-board reveal">
-    <div class="labs-heading">
-      <div>
-        <p class="labs-tag">Hands-on labs</p>
-        <h2 id="labs" tabindex="-1">Dispatch Board</h2>
-      </div>
-      <p>Try five labs with built-in examples. Each runs in your browser without a login.</p>
-    </div>
-    <div class="lab-routes" aria-labelledby="labs">
-      <a class="lab-route reveal" href="/labs/signal-replay/" aria-labelledby="name-signal-replay action-signal-replay" aria-describedby="summary-signal-replay">
-        <span class="lab-kicker">01 &nbsp;/&nbsp; Monitoring</span>
-        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path opacity=".35" d="M1 36h238M1 14h238M1 58h238"/><path class="drawing" pathLength="1" d="M2 36h30l7-9 8 18 12-40 10 62 12-41 9 10h28l9-9 7 14 12-24 8 38 8-19h60"/><circle cx="226" cy="36" r="6" fill="currentColor"/><circle cx="226" cy="36" r="12" opacity=".4"/></svg>
-        <h3 id="name-signal-replay">Signal Replay</h3>
-        <p id="summary-signal-replay">Step through an outage. Change the alert threshold, then see what happens when checks stop arriving.</p>
-        <span class="lab-route-action" id="action-signal-replay">Play the simulation <span aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="lab-route reveal" href="/labs/ci-coverage/" aria-labelledby="name-ci-coverage action-ci-coverage" aria-describedby="summary-ci-coverage">
-        <span class="lab-kicker">02 &nbsp;/&nbsp; Test automation</span>
-        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="none"><rect x="6" y="12" width="13" height="18" rx="2"/><rect x="6" y="40" width="13" height="18" rx="2"/><rect x="25.5" y="12" width="13" height="18" rx="2"/><rect x="25.5" y="40" width="13" height="18" rx="2"/><rect x="45" y="12" width="13" height="18" rx="2"/><rect x="45" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="64.5" y="12" width="13" height="18" rx="2"/><rect x="64.5" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="84" y="12" width="13" height="18" rx="2"/><rect x="84" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="103.5" y="12" width="13" height="18" rx="2"/><rect x="103.5" y="40" width="13" height="18" rx="2"/><rect x="123" y="12" width="13" height="18" rx="2"/><rect x="123" y="40" width="13" height="18" rx="2"/><rect x="142.5" y="12" width="13" height="18" rx="2"/><rect x="142.5" y="40" width="13" height="18" rx="2"/><rect x="162" y="12" width="13" height="18" rx="2"/><rect x="162" y="40" width="13" height="18" rx="2"/><rect x="181.5" y="12" width="13" height="18" rx="2"/><rect x="181.5" y="40" width="13" height="18" rx="2"/><rect x="201" y="12" width="13" height="18" rx="2"/><rect x="201" y="40" width="13" height="18" rx="2"/><rect x="220.5" y="12" width="13" height="18" rx="2"/><rect x="220.5" y="40" width="13" height="18" rx="2"/></g></svg>
-        <h3 id="name-ci-coverage">CI Coverage Diff</h3>
-        <p id="summary-ci-coverage">Both Playwright runs passed. Compare the test IDs to spot three missing checkout tests.</p>
-        <span class="lab-route-action" id="action-ci-coverage">Compare the runs <span aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="lab-route reveal" href="/labs/incident-timeline/" aria-labelledby="name-incident-timeline action-incident-timeline" aria-describedby="summary-incident-timeline">
-        <span class="lab-kicker">03 &nbsp;/&nbsp; Log analysis</span>
-        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path opacity=".5" d="M5 36H235"/><path class="drawing" pathLength="1" d="M5 14H45l22 22h64l22-22h81M5 58h28l22-22h37l22 22h119"/><g fill="currentColor"><circle cx="28" cy="14" r="4"/><circle cx="81" cy="36" r="5"/><circle cx="126" cy="58" r="4"/><circle cx="176" cy="14" r="5"/><circle cx="216" cy="36" r="4"/></g></svg>
-        <h3 id="name-incident-timeline">Incident Log Explorer</h3>
-        <p id="summary-incident-timeline">Put mixed time zones in order. Filter the logs by severity and download a handoff in Markdown.</p>
-        <span class="lab-route-action" id="action-incident-timeline">Explore the logs <span aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="lab-route reveal" href="/labs/release-readiness/" aria-labelledby="name-release-readiness action-release-readiness" aria-describedby="summary-release-readiness">
-        <span class="lab-kicker">04 &nbsp;/&nbsp; Quality assurance</span>
-        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="drawing" pathLength="1" d="M3 36h234"/><g fill="#192f41"><circle cx="36" cy="36" r="20"/><circle cx="120" cy="36" r="20"/><circle cx="204" cy="36" r="20"/></g><path stroke-width="3" d="m27 36 6 6 11-13m67 7 6 6 11-13m76-2v11m0 6v.5"/></svg>
-        <h3 id="name-release-readiness">Release Readiness</h3>
-        <p id="summary-release-readiness">Decide whether a patch can ship. Record evidence for each required check and export your decision.</p>
-        <span class="lab-route-action" id="action-release-readiness">Review a release <span aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="lab-route recovery reveal" href="/labs/recovery-review/" aria-labelledby="name-recovery action-recovery" aria-describedby="summary-recovery">
-        <span class="lab-kicker">05 &nbsp;/&nbsp; Defensive security</span>
-        <h3 id="name-recovery">Recovery Review</h3>
-        <p id="summary-recovery">Three records before and three after. Find a changed file and an unexpected owner grant in two fictional cases.</p>
-        <span class="lab-route-action" id="action-recovery">Compare records <span aria-hidden="true">→</span></span>
-      </a>
-    </div>
-    <div class="dispatch-scenario" id="invoice-export-walkthrough" tabindex="-1">
-      <div class="dispatch-scenario-copy">
-        <p class="labs-tag">Guided walkthrough &middot; Fictional case</p>
-        <h3>An invoice export times out.</h3>
-        <p>A retry restores the export. Use the logs to confirm what happened, then check whether a proposed fix is ready for handoff.</p>
-        <ol class="dispatch-stages" aria-label="Invoice export walkthrough">
-          <li>
-            <a href="/labs/incident-timeline/?scenario=invoice-export">
-              <span class="dispatch-stage-number" aria-hidden="true">1</span>
-              <span class="dispatch-stage-title">Investigate the incident</span>
-              <span class="dispatch-stage-description">Trace the timeout and retry in the logs.</span>
-              <span class="dispatch-stage-action">Start <span aria-hidden="true">&rarr;</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="/labs/release-readiness/?scenario=invoice-export">
-              <span class="dispatch-stage-number" aria-hidden="true">2</span>
-              <span class="dispatch-stage-title">Review the fix</span>
-              <span class="dispatch-stage-description">Decide if staging evidence supports a release.</span>
-              <span class="dispatch-stage-action">Review <span aria-hidden="true">&rarr;</span></span>
-            </a>
-          </li>
-        </ol>
-      </div>
-      <figure class="hero-art dispatch-film">
-        <video id="workbench-animation" class="hero-video" width="960" height="540" preload="none" muted playsinline poster="/assets/img/dispatch-studio.webp" aria-label="Fictional railroad dispatch animation. Two locomotives approach the station as the terminal checks a ticket and clears the route.">
-          <source src="/assets/video/dispatch-studio.mp4" type="video/mp4">
-          <img src="/assets/img/dispatch-studio.webp" width="960" height="540" alt="Illustrated railroad dispatch studio">
-        </video>
-        <figcaption>
-          <span>Railroad dispatch animation</span>
-          <button type="button" class="art-toggle" id="workbench-toggle" aria-controls="workbench-animation" hidden>Play animation</button>
-          <span class="sr" id="workbench-status" role="status"></span>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <section class="section portfolio-projects" aria-labelledby="projects">
   <div class="section-heading portfolio-section-heading">
     <h2 id="projects" tabindex="-1">Selected work</h2>
@@ -654,27 +537,6 @@
 </div>
 </article>
 
-<article class="card project-card project-card-secondary report-card reveal" id="ci-regression-report" tabindex="-1" aria-labelledby="ci-regression-heading">
-<figure class="report-preview">
-<figcaption>Recorded Chromium comparison</figcaption>
-<dl aria-label="Recorded comparison">
-<div><dt>Baseline</dt><dd>12/12</dd></div>
-<div><dt>Candidate</dt><dd>9/9</dd></div>
-<div><dt>Missing checks</dt><dd>3</dd></div>
-</dl>
-</figure>
-<div class="card-body">
-<h3 id="ci-regression-heading">CI Regression Report</h3>
-<p>Compare CI results by test ID to catch new failures, skipped checks, and lost coverage. Both recorded Chromium runs passed, and the report found <strong>3 missing checkout tests</strong> in the candidate run.</p>
-<p class="project-stack">Python &middot; JSON &middot; CI test reports</p>
-<div class="project-check">
-<a href="https://github.com/dkupratis-debug/ci-regression-report/blob/0cea83679d4a8d9724ce233a7760949c4a817bd7/tests/test_ci_regression_report.py#L116-L128"><span class="check-mark" aria-hidden="true">✓</span>Invalid input test<span class="sr"> for CI Regression Report</span> <span aria-hidden="true">↗</span></a>
-<p>An unknown test status stops the report. The error leaves out the test ID.</p>
-</div>
-<p class="links"><a class="demo-link" href="/labs/ci-coverage/">Compare runs in the browser</a> <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs and reproduction steps</a> <a href="/journal/missing-tests/">Why three tests disappeared</a> <a href="/assets/examples/ci-regression-report.txt">Read the example report</a> <a href="https://github.com/dkupratis-debug/ci-regression-report">Code<span class="sr"> for CI Regression Report</span></a></p>
-</div>
-</article>
-
 <article class="card project-card project-card-secondary reveal" id="status-monitor-project" tabindex="-1" aria-labelledby="status-monitor-project-heading">
 <a class="project-image" href="/assets/img/status-monitor-1000.webp" data-project-title="Status Monitor" aria-label="View the full-size Status Monitor screenshot">
 <img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="379" alt="Public status page showing a healthy service and recent uptime checks" loading="lazy" decoding="async">
@@ -713,12 +575,184 @@
 </details>
 </div>
 </article>
+
+<article class="card project-card project-card-secondary reveal" id="project-playwright-qa-demo" tabindex="-1" aria-labelledby="playwright-qa-demo-heading">
+<div class="card-body">
+<h3 id="playwright-qa-demo-heading">Playwright QA Demo</h3>
+<p>Browser tests for sign-in, inventory, cart, and checkout on a practice store. The recorded Chromium CI run passed all 12 tests.</p>
+<p class="project-stack">Playwright &middot; pytest &middot; GitHub Actions</p>
+<div class="project-check">
+<a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/2bc10331dbb5084d280331838ef5af502be4007a/tests/test_checkout.py#L40-L55"><span class="check-mark" aria-hidden="true">✓</span>Checkout test<span class="sr"> for Playwright QA Demo</span> <span aria-hidden="true">↗</span></a>
+<p>A filled-in checkout finishes on the thank-you page.</p>
+</div>
+<p class="links">
+<a href="https://github.com/dkupratis-debug/playwright-qa-demo/actions/runs/46774249004">Passing CI run</a>
+<a href="https://github.com/dkupratis-debug/playwright-qa-demo">Code<span class="sr"> for Playwright QA Demo</span></a>
+</p>
+</div>
+</article>
+
+<article class="card project-card project-card-secondary report-card reveal" id="ci-regression-report" tabindex="-1" aria-labelledby="ci-regression-heading">
+<figure class="report-preview">
+<figcaption>Recorded Chromium comparison</figcaption>
+<dl aria-label="Recorded comparison">
+<div><dt>Baseline</dt><dd>12/12</dd></div>
+<div><dt>Candidate</dt><dd>9/9</dd></div>
+<div><dt>Missing checks</dt><dd>3</dd></div>
+</dl>
+</figure>
+<div class="card-body">
+<h3 id="ci-regression-heading">CI Regression Report</h3>
+<p>Compare CI results by test ID to catch new failures, skipped checks, and lost coverage. Both recorded Chromium runs passed, and the report found <strong>3 missing checkout tests</strong> in the candidate run.</p>
+<p class="project-stack">Python &middot; JSON &middot; CI test reports</p>
+<div class="project-check">
+<a href="https://github.com/dkupratis-debug/ci-regression-report/blob/0cea83679d4a8d9724ce233a7760949c4a817bd7/tests/test_ci_regression_report.py#L116-L128"><span class="check-mark" aria-hidden="true">✓</span>Invalid input test<span class="sr"> for CI Regression Report</span> <span aria-hidden="true">↗</span></a>
+<p>An unknown test status stops the report. The error leaves out the test ID.</p>
+</div>
+<p class="links"><a class="demo-link" href="/labs/ci-coverage/">Compare runs in the browser</a> <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs and reproduction steps</a> <a href="/journal/missing-tests/">Why three tests disappeared</a> <a href="/assets/examples/ci-regression-report.txt">Read the example report</a> <a href="https://github.com/dkupratis-debug/ci-regression-report">Code<span class="sr"> for CI Regression Report</span></a></p>
+</div>
+</article>
+
+<article class="card project-card project-card-secondary reveal" id="project-flaskappenhanced" tabindex="-1" aria-labelledby="flaskappenhanced-heading">
+<div class="card-body">
+<h3 id="flaskappenhanced-heading">FlaskAppEnhanced</h3>
+<p>Flask app scaffold with CSRF protection, rate limits, security headers, tests, and CI.</p>
+<p class="project-stack">Flask &middot; pytest &middot; Python</p>
+<div class="project-check">
+<a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/d340e7720edb21d273e60724b501c476736c379b/tests/test_app.py#L21-L30"><span class="check-mark" aria-hidden="true">✓</span>Security header test<span class="sr"> for FlaskAppEnhanced</span> <span aria-hidden="true">↗</span></a>
+<p>The app home page sends nosniff, denies framing, and includes a request id.</p>
+</div>
+<p class="links"><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced">Code<span class="sr"> for FlaskAppEnhanced</span></a></p>
+</div>
+</article>
   </div>
   <ul class="proof-strip gallery-proof" aria-label="Project results">
     <li><a href="#case-ticket-triage"><strong>Agent corrections survive reruns</strong><span>Ticket Triage case study</span></a></li>
     <li><a href="#case-invoice-reconciliation"><strong>5 invoices flagged for review</strong><span>Invoice Reconciliation demo sample</span></a></li>
     <li><a href="#ci-regression-report"><strong>3 missing checkout checks found</strong><span>CI Regression Report example</span></a></li>
   </ul>
+</section>
+
+<details class="case-pocket">
+  <summary>Which tests disappeared?</summary>
+    <section class="run-card" aria-labelledby="run-question" id="run-card">
+      <div class="case-options" id="case-options" role="group" aria-label="Choose an investigation" hidden>
+        <button type="button" data-case="tests" aria-pressed="true">Tests</button>
+        <button type="button" data-case="outage" aria-pressed="false">Outage</button>
+        <button type="button" data-case="access" aria-pressed="false">Access</button>
+      </div>
+      <div class="run-caption"><span id="case-label">Recorded Chromium runs</span><span class="run-pass" id="case-status">Both passed</span></div>
+      <h2 id="run-question">Which tests disappeared?</h2>
+      <div class="run-grid" id="run-grid" hidden></div>
+      <p class="run-note" id="run-note" role="status">The same commit ran 12 tests, then 9. Which checks disappeared?</p>
+      <div class="run-actions">
+        <button class="btn" type="button" id="compare-runs" aria-controls="run-grid run-note" hidden>Compare test IDs</button>
+        <a href="/labs/ci-coverage/" id="case-lab">Open lab <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md" id="case-source">Evidence <span aria-hidden="true">↗</span></a>
+        <button type="button" id="copy-case" aria-live="polite" hidden>Copy case</button>
+        <button type="button" id="case-next" hidden>Next case</button>
+      </div>
+      <input type="text" id="case-url" aria-label="Select and copy this case link" readonly hidden>
+      <noscript>
+        <details id="case-tests">
+          <summary>Which tests disappeared?</summary>
+          <p id="case-tests/result">Run B skipped checkout tests for order completion, first name and postal code. <a href="/labs/ci-coverage/">Explore the test runs</a></p>
+        </details>
+        <details id="case-outage">
+          <summary>When did the simulated outage start?</summary>
+          <p id="case-outage/result">The first failure was at 09:00 UTC. The second confirmed the incident at 09:05. <a href="/labs/signal-replay/">Explore the timeline</a></p>
+        </details>
+        <details id="case-access">
+          <summary>Did access stay the same?</summary>
+          <p id="case-access/result">In this fictional review, builder-01 went from maintainer to owner even though the total stayed the same. <a href="/labs/recovery-review/#access">Explore the access review</a></p>
+        </details>
+      </noscript>
+      <p id="case-finish" hidden>All three reviewed. <a href="/dave/">Read my project notes</a> or <a href="https://github.com/dkupratis-debug">follow me on GitHub</a> for the next demo.</p>
+    </section>
+</details>
+
+<section class="section labs-section" aria-labelledby="labs">
+  <div class="labs-board reveal">
+    <div class="labs-heading">
+      <div>
+        <p class="labs-tag">Hands-on labs</p>
+        <h2 id="labs" tabindex="-1">Dispatch Board</h2>
+      </div>
+      <p>Five browser labs with built-in examples. No login.</p>
+    </div>
+    <div class="lab-routes" aria-labelledby="labs">
+      <a class="lab-route reveal" href="/labs/signal-replay/" aria-labelledby="name-signal-replay action-signal-replay" aria-describedby="summary-signal-replay">
+        <span class="lab-kicker">01 &nbsp;/&nbsp; Monitoring</span>
+        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path opacity=".35" d="M1 36h238M1 14h238M1 58h238"/><path class="drawing" pathLength="1" d="M2 36h30l7-9 8 18 12-40 10 62 12-41 9 10h28l9-9 7 14 12-24 8 38 8-19h60"/><circle cx="226" cy="36" r="6" fill="currentColor"/><circle cx="226" cy="36" r="12" opacity=".4"/></svg>
+        <h3 id="name-signal-replay">Signal Replay</h3>
+        <p id="summary-signal-replay">Step through an outage. Change the alert threshold, then see what happens when checks stop arriving.</p>
+        <span class="lab-route-action" id="action-signal-replay">Play the simulation <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="lab-route reveal" href="/labs/ci-coverage/" aria-labelledby="name-ci-coverage action-ci-coverage" aria-describedby="summary-ci-coverage">
+        <span class="lab-kicker">02 &nbsp;/&nbsp; Test automation</span>
+        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="none"><rect x="6" y="12" width="13" height="18" rx="2"/><rect x="6" y="40" width="13" height="18" rx="2"/><rect x="25.5" y="12" width="13" height="18" rx="2"/><rect x="25.5" y="40" width="13" height="18" rx="2"/><rect x="45" y="12" width="13" height="18" rx="2"/><rect x="45" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="64.5" y="12" width="13" height="18" rx="2"/><rect x="64.5" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="84" y="12" width="13" height="18" rx="2"/><rect x="84" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="103.5" y="12" width="13" height="18" rx="2"/><rect x="103.5" y="40" width="13" height="18" rx="2"/><rect x="123" y="12" width="13" height="18" rx="2"/><rect x="123" y="40" width="13" height="18" rx="2"/><rect x="142.5" y="12" width="13" height="18" rx="2"/><rect x="142.5" y="40" width="13" height="18" rx="2"/><rect x="162" y="12" width="13" height="18" rx="2"/><rect x="162" y="40" width="13" height="18" rx="2"/><rect x="181.5" y="12" width="13" height="18" rx="2"/><rect x="181.5" y="40" width="13" height="18" rx="2"/><rect x="201" y="12" width="13" height="18" rx="2"/><rect x="201" y="40" width="13" height="18" rx="2"/><rect x="220.5" y="12" width="13" height="18" rx="2"/><rect x="220.5" y="40" width="13" height="18" rx="2"/></g></svg>
+        <h3 id="name-ci-coverage">CI Coverage Diff</h3>
+        <p id="summary-ci-coverage">Both Playwright runs passed. Compare the test IDs to spot three missing checkout tests.</p>
+        <span class="lab-route-action" id="action-ci-coverage">Compare the runs <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="lab-route reveal" href="/labs/incident-timeline/" aria-labelledby="name-incident-timeline action-incident-timeline" aria-describedby="summary-incident-timeline">
+        <span class="lab-kicker">03 &nbsp;/&nbsp; Log analysis</span>
+        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path opacity=".5" d="M5 36H235"/><path class="drawing" pathLength="1" d="M5 14H45l22 22h64l22-22h81M5 58h28l22-22h37l22 22h119"/><g fill="currentColor"><circle cx="28" cy="14" r="4"/><circle cx="81" cy="36" r="5"/><circle cx="126" cy="58" r="4"/><circle cx="176" cy="14" r="5"/><circle cx="216" cy="36" r="4"/></g></svg>
+        <h3 id="name-incident-timeline">Incident Log Explorer</h3>
+        <p id="summary-incident-timeline">Put mixed time zones in order. Filter the logs by severity and download a handoff in Markdown.</p>
+        <span class="lab-route-action" id="action-incident-timeline">Explore the logs <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="lab-route reveal" href="/labs/release-readiness/" aria-labelledby="name-release-readiness action-release-readiness" aria-describedby="summary-release-readiness">
+        <span class="lab-kicker">04 &nbsp;/&nbsp; Quality assurance</span>
+        <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="drawing" pathLength="1" d="M3 36h234"/><g fill="#192f41"><circle cx="36" cy="36" r="20"/><circle cx="120" cy="36" r="20"/><circle cx="204" cy="36" r="20"/></g><path stroke-width="3" d="m27 36 6 6 11-13m67 7 6 6 11-13m76-2v11m0 6v.5"/></svg>
+        <h3 id="name-release-readiness">Release Readiness</h3>
+        <p id="summary-release-readiness">Decide whether a patch can ship. Record evidence for each required check and export your decision.</p>
+        <span class="lab-route-action" id="action-release-readiness">Review a release <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="lab-route recovery reveal" href="/labs/recovery-review/" aria-labelledby="name-recovery action-recovery" aria-describedby="summary-recovery">
+        <span class="lab-kicker">05 &nbsp;/&nbsp; Defensive security</span>
+        <h3 id="name-recovery">Recovery Review</h3>
+        <p id="summary-recovery">Three records before and three after. Find a changed file and an unexpected owner grant in two fictional cases.</p>
+        <span class="lab-route-action" id="action-recovery">Compare records <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <div class="dispatch-scenario" id="invoice-export-walkthrough" tabindex="-1">
+      <div class="dispatch-scenario-copy">
+        <p class="labs-tag">Guided walkthrough &middot; Fictional case</p>
+        <h3>An invoice export times out.</h3>
+        <p>A retry restores the export. Trace the logs, then check the proposed fix.</p>
+        <ol class="dispatch-stages" aria-label="Invoice export walkthrough">
+          <li>
+            <a href="/labs/incident-timeline/?scenario=invoice-export">
+              <span class="dispatch-stage-number" aria-hidden="true">1</span>
+              <span class="dispatch-stage-title">Investigate the incident</span>
+              <span class="dispatch-stage-description">Trace the timeout and retry in the logs.</span>
+              <span class="dispatch-stage-action">Start <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="/labs/release-readiness/?scenario=invoice-export">
+              <span class="dispatch-stage-number" aria-hidden="true">2</span>
+              <span class="dispatch-stage-title">Review the fix</span>
+              <span class="dispatch-stage-description">Decide if staging evidence supports a release.</span>
+              <span class="dispatch-stage-action">Review <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+        </ol>
+      </div>
+      <figure class="hero-art dispatch-film">
+        <video id="workbench-animation" class="hero-video" width="960" height="540" preload="none" muted playsinline poster="/assets/img/dispatch-studio.webp" aria-label="Fictional railroad dispatch animation. Two locomotives approach the station as the terminal checks a ticket and clears the route.">
+          <source src="/assets/video/dispatch-studio.mp4" type="video/mp4">
+          <img src="/assets/img/dispatch-studio.webp" width="960" height="540" alt="Illustrated railroad dispatch studio">
+        </video>
+        <figcaption>
+          <span>Railroad dispatch animation</span>
+          <button type="button" class="art-toggle" id="workbench-toggle" aria-controls="workbench-animation" hidden>Play animation</button>
+          <span class="sr" id="workbench-status" role="status"></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <section class="section portfolio-case-studies" aria-labelledby="case-studies">
@@ -753,7 +787,8 @@
 <a href="https://dkupratis-debug.github.io/ticket-triage-service/">Sign in to live demo</a>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service#try-it-live">Demo credentials</a>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Read the API test</a>
-<a href="https://ticket-triage-service-9me2.onrender.com/docs">API docs<span class="sr"> for Ticket Triage Service</span></a>
+<span class="host-pair"><a href="https://ticket-triage-service-9me2.onrender.com/docs">API docs<span class="sr"> for Ticket Triage Service</span></a>
+<span class="host-note">The free host can take about a minute to wake up.</span></span>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service">Code<span class="sr"> for Ticket Triage Service</span></a>
 </p>
 </div>
@@ -863,7 +898,7 @@
   <div class="studio-security-frame">
     <div class="section-heading studio-heading">
       <h2 id="security-projects" tabindex="-1">Defensive security</h2>
-      <p class="section-intro">Would you trust a restore just because the file count matches? <a href="/labs/recovery-review/">Try the two cases</a>. <a href="/dave/#updates-title">Read the project notes</a>.</p>
+      <p class="section-intro">A matching file count can still hide a changed file. <a href="/labs/recovery-review/">Try the two cases</a>.</p>
     </div>
     <div class="studio-security-grid">
         <article class="studio-security-item reveal" id="certificate-renewal-planner" tabindex="-1" aria-labelledby="renewal-heading">
@@ -871,8 +906,7 @@
           <p>Sort an offline inventory by expiry date and identify renewals without owners.</p>
           <details class="evidence">
             <summary>Read the renewal plan</summary>
-            <p>In this five-record example, one entry expired and two are due. Two entries lack owners. One of them is already due, so counting both groups together would double-count it.</p>
-            <p>The tool reads dates and flags from a CSV. It never needs private keys. <a href="/assets/examples/renewal-plan.json">View the sample JSON</a></p>
+            <p>Five records: one expired, two due, and two without owners. One due entry also has no owner. It reads a CSV and does not need private keys. <a href="/assets/examples/renewal-plan.json">View the sample JSON</a></p>
           </details>
           <a class="studio-report-link" href="https://github.com/dkupratis-debug/certificate-renewal-planner">Get the planner on GitHub <span aria-hidden="true">↗</span></a>
         </article>
@@ -881,8 +915,7 @@
           <p>Compare enrollment with enforcement and check when an exception expires.</p>
           <details class="evidence">
             <summary>Inspect a coverage gap</summary>
-            <p>Only two of six enabled accounts have evidence of both controls. The admin at CSV record 4 needs verification. Moving the review forward one day expires an exception without changing coverage.</p>
-            <p>The report uses row numbers and excludes account aliases. <a href="/assets/examples/mfa-review.json">View the sample JSON</a></p>
+            <p>Two of six enabled accounts show both controls. Record 4 needs verification. A day later an exception expires and coverage stays the same. The report uses row numbers and leaves out account aliases. <a href="/assets/examples/mfa-review.json">View the sample JSON</a></p>
           </details>
           <a class="studio-report-link" href="https://github.com/dkupratis-debug/mfa-coverage-review">Get the MFA review on GitHub <span aria-hidden="true">↗</span></a>
         </article>
@@ -891,8 +924,7 @@
         <p>Find common disclosures in support samples before sharing them publicly.</p>
         <details class="evidence">
           <summary>See what was flagged<span class="sr"> by Public Release Check</span></summary>
-          <p>In <code>ticket.md</code>, line 3 matches the non-example email rule and line 5 matches the plaintext credential rule. The report records both locations without repeating the matches.</p>
-          <p>Review both lines before release and run the check again after redaction.</p>
+          <p>In <code>ticket.md</code>, line 3 matches a non-example email and line 5 matches a plaintext credential. The report keeps both locations and leaves out the matches.</p>
         </details>
         <a class="studio-report-link" href="/assets/examples/public-release-check.json">View report JSON<span class="sr"> for Public Release Check</span></a>
       </article>
@@ -906,7 +938,6 @@
             <li>Missing <code>config/retention.conf</code></li>
             <li>Unexpected <code>notes/extra.txt</code></li>
           </ul>
-          <p>Reconcile the discrepancies with the backup manifest before accepting the restore.</p>
           <p><a href="/assets/examples/restore-drill.json">Original JSON report</a> · <a href="https://github.com/dkupratis-debug/restore-drill/blob/main/tests/test_published_example.py">Reproduction test</a></p>
         </details>
         <a class="studio-report-link" href="/labs/recovery-review/#files">Try Restore Drill →</a>
@@ -917,8 +948,7 @@
         <p>Three grants were approved and three are active. One account has owner access in place of its approved maintainer role.</p>
         <details class="evidence">
           <summary>See which access needs review<span class="sr"> in Access Review Diff</span></summary>
-          <p><code>builder-01</code> appears as an owner in <code>staging/payments</code>. The approved grant is maintainer. The report also lists one unapproved viewer grant and two missing approved grants.</p>
-          <p>Ask the access owner to verify the owner grant first and document the decision.</p>
+          <p><code>builder-01</code> is an owner in <code>staging/payments</code>. The approved grant is maintainer. The report also lists one unapproved viewer and two missing approved grants.</p>
           <p><a href="/assets/examples/access-review-diff.json">Original JSON report</a> · <a href="https://github.com/dkupratis-debug/access-review-diff/blob/main/tests/test_published_example.py">Reproduction test</a></p>
         </details>
         <a class="studio-report-link" href="/labs/recovery-review/#access">Try Access Review Diff →</a>
@@ -929,7 +959,7 @@
         <p>Put curated incident notes from different time zones into one UTC timeline.</p>
         <details class="evidence">
           <summary>Trace the login alert</summary>
-          <p>A scheduled QA run began at 16:03 UTC. Monitoring opened an alert three minutes later. The timeline places the notes together and preserves the source order when timestamps tie.</p>
+          <p>A QA run at 16:03 UTC and an alert three minutes later share one UTC timeline. Tied timestamps keep their source order.</p>
         </details>
         <a class="studio-report-link" href="/assets/examples/incident-timeline.jsonl" download>Download timeline JSONL</a>
       </article>
@@ -938,7 +968,7 @@
         <p>Compare components in a software bill of materials with an approved catalog.</p>
         <details class="evidence">
           <summary>See which dependencies need review</summary>
-          <p>Three of four fictional libraries need review. One version changed, one declares a license outside the sample policy, and one needs approval as a new component.</p>
+          <p>Three of four fictional libraries need review: a changed version, a license outside the sample policy, and a new component.</p>
         </details>
         <a class="studio-report-link" href="/assets/examples/component-policy-review.json">View report JSON<span class="sr"> for Component Policy Review</span></a>
       </article>
@@ -947,7 +977,7 @@
         <p>Summarize access logs by hour and HTTP status family for a support handoff.</p>
         <details class="evidence">
           <summary>See what the export retains</summary>
-          <p>The report shows hourly counts and omits groups below the sample threshold. It excludes IP addresses, URLs, and raw log messages.</p>
+          <p>Hourly counts only. It omits groups below the sample threshold, plus IP addresses, URLs, and raw messages.</p>
         </details>
         <a class="studio-report-link" href="/assets/examples/log-share-export.json">View report JSON<span class="sr"> for Log Share Export</span></a>
       </article>
@@ -1078,19 +1108,6 @@
 <section class="section studio-archive" aria-labelledby="more-projects">
   <div class="section-heading studio-heading"><h2 id="more-projects" tabindex="-1">More projects</h2></div>
   <div class="studio-archive-grid">
-    <article class="studio-archive-item reveal" id="project-playwright-qa-demo" tabindex="-1">
-      <h3>Playwright QA Demo</h3>
-      <p>Browser tests for sign-in, inventory, cart, and checkout on a practice store. The recorded Chromium CI run passed all 12 tests.</p>
-      <ul class="tags" aria-label="Technologies">
-        <li>Playwright</li>
-        <li>pytest</li>
-        <li>GitHub Actions</li>
-      </ul>
-      <p class="links">
-        <a href="https://github.com/dkupratis-debug/playwright-qa-demo/actions/runs/46774249004">Passing CI run</a>
-        <a href="https://github.com/dkupratis-debug/playwright-qa-demo">Code<span class="sr"> for Playwright QA Demo</span></a>
-      </p>
-    </article>
     <article class="studio-archive-item reveal" id="project-support-qa-toolkit" tabindex="-1">
       <h3>Support QA Toolkit</h3>
       <p>Turns sample support tickets into bug reports and application logs into error summaries.</p>
@@ -1121,23 +1138,13 @@
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/log-watcher">Code<span class="sr"> for log-watcher</span></a> · <a href="https://github.com/dkupratis-debug/log-watcher/pull/14">Windows fix and tests</a> · <a href="/journal/windows-log-rotation/">Why log rotation failed</a></p>
     </article>
-    <article class="studio-archive-item reveal" id="project-flaskappenhanced" tabindex="-1">
-      <h3>FlaskAppEnhanced</h3>
-      <p>Flask app scaffold with CSRF protection, rate limits, security headers, tests, and CI.</p>
-      <ul class="tags" aria-label="Technologies">
-        <li>Flask</li>
-        <li>pytest</li>
-        <li>Python</li>
-      </ul>
-      <p class="links"><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced">Code<span class="sr"> for FlaskAppEnhanced</span></a></p>
-    </article>
     <article class="studio-archive-item reveal" id="project-log-spike-action" tabindex="-1" aria-labelledby="building">
       <h3 id="building">Log Spike Action</h3>
-      <p>In progress. A GitHub Action to flag error spikes in CI logs.</p>
+      <p>A released GitHub Action that flags error spikes in CI logs.</p>
       <ul class="tags" aria-label="Technologies">
         <li>GitHub Actions</li>
       </ul>
-      <p class="links"><a href="https://github.com/dkupratis-debug/log-spike-action">Code<span class="sr"> for Log Spike Action</span></a></p>
+      <p class="links"><a href="https://github.com/dkupratis-debug/log-spike-action/releases/tag/v1">Release v1<span class="sr"> of Log Spike Action</span></a> · <a href="https://github.com/dkupratis-debug/log-spike-action">Code<span class="sr"> for Log Spike Action</span></a></p>
     </article>
   </div>
 </section>
@@ -1212,6 +1219,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>. <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/SECURITY.md#report-an-issue-privately">Report a security issue privately</a>.</p></footer>
-<script src="/main.js?v=d7161d970471" integrity="sha384-1xYdlwRxwl/eyTZuOg8IWQD+uDceah2RU4+Xyg9lvtHnFws9qagIjlk3FuizcRIO"></script>
+<script src="/main.js?v=7123d6d0ec8d" integrity="sha384-cSPW0OyNtE51axlAexX6JSNk6vhVwEsbeoxoFoHkwHMohDUwAAsFJkCpOkk29E9b"></script>
 </body>
 </html>
