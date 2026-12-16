@@ -1,0 +1,70 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const root = new URL("../", import.meta.url);
+
+function htmlFiles(dir, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) htmlFiles(path, out);
+    else if (entry.name.endsWith(".html")) out.push(path);
+  }
+  return out;
+}
+
+const pages = htmlFiles(new URL(".", root).pathname).map(path => ({
+  path,
+  html: readFileSync(path, "utf8"),
+}));
+
+test("every image has an alt attribute and meaningful pictures are described", () => {
+  for (const { path, html } of pages) {
+    for (const tag of html.match(/<img\b[^>]*>/g) || []) {
+      assert.match(tag, /\balt="/, path);
+    }
+  }
+  const home = pages.find(page => page.html.includes('class="sunset"')).html;
+  assert.match(home, /alt="Demo ticket list with status, category, and priority filters"/);
+  assert.match(home, /alt="A model locomotive in a Colorado mountain rail yard at dusk"/);
+  assert.match(home, /alt="Illustrated railroad dispatch studio"/);
+  assert.match(home, /alt="Side elevation of a center-cab model switcher showing its cab, wheel trucks and headlight"/);
+});
+
+test("animated scenes are named images and decorative icons stay hidden", () => {
+  const home = pages.find(page => page.html.includes('class="sunset"')).html;
+  const sunset = home.match(/<svg class="sunset"[^>]*>/)[0];
+  assert.match(sunset, /role="img"/);
+  assert.match(sunset, /aria-label="Animated steam train crossing a trestle toward a station at sunset\."/);
+  assert.doesNotMatch(sunset, /aria-hidden/);
+  const engine = home.match(/<svg width="51" height="31"[^>]*>/)[0];
+  assert.match(engine, /aria-hidden="true"/);
+  assert.doesNotMatch(engine, /role="img"/);
+  for (const tag of home.match(/<svg\b[^>]*>/g)) {
+    const named = tag.includes('role="img"');
+    const hidden = tag.includes('aria-hidden="true"');
+    assert.equal(named || hidden, true, tag.slice(0, 80));
+    assert.equal(named && hidden, false, tag.slice(0, 80));
+    if (named) assert.match(tag, /aria-label="[^"]+"/);
+  }
+  const lab = pages.find(page => page.path.endsWith("labs/signal-replay/index.html")).html;
+  const scene = lab.match(/<svg class="scene"[^>]*>/)[0];
+  assert.match(scene, /role="img"/);
+  assert.match(scene, /aria-label="Animated signal lamp and train on a trestle\. Each check moves the train one stop\."/);
+  assert.doesNotMatch(scene, /aria-hidden/);
+});
+
+test("videos and their playback controls have accessible names", () => {
+  const home = pages.find(page => page.html.includes("<video")).html;
+  for (const tag of home.match(/<video\b[^>]*>/g)) {
+    assert.match(tag, /aria-label="[^"]+"/);
+  }
+  assert.match(home, /id="train-motion" aria-label="Pause train"/);
+  assert.match(home, /id="yard-motion" aria-label="Pause scenery"/);
+  assert.match(home, /id="play-tour" aria-label="Play project tour"/);
+  assert.match(home, /id="workbench-toggle" aria-controls="workbench-animation"[^>]*>Play animation</);
+  const lab = pages.find(page => page.path.endsWith("labs/signal-replay/index.html")).html;
+  assert.match(lab, /id="play">Play</);
+  assert.match(lab, /id="cursor" type="range" aria-label="Replay time in UTC"/);
+});
