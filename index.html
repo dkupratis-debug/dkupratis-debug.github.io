@@ -51,7 +51,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=f9e0bc6b34bc" integrity="sha384-+eC8azS8Mp5kzxQutp1qbFOf+O3VZEoc8//96odvnZd3dfe9bbh/o7DyV3ACucFB">
+<link rel="stylesheet" href="/style.css?v=d6f07c73b0b9" integrity="sha384-1vB8c7C55PTwAPY8jra0ws7dD2WcQ/R3B+PeZCA9pZ56QyyELCiv0TyzDY8gIjW6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -142,6 +142,41 @@
       </div>
       <p id="github-hint">Select <strong>Follow</strong> under my photo for demos and tests you can reuse. <a href="/dave/#updates-title">Project notes</a> · <a href="/dave/#rss">RSS</a></p>
     </div>
+
+    <section class="run-card" aria-labelledby="run-question" id="run-card">
+      <div class="case-options" id="case-options" role="group" aria-label="Choose an investigation" hidden>
+        <button type="button" data-case="tests" aria-pressed="true">Tests</button>
+        <button type="button" data-case="outage" aria-pressed="false">Outage</button>
+        <button type="button" data-case="access" aria-pressed="false">Access</button>
+      </div>
+      <div class="run-caption"><span id="case-label">Recorded Chromium runs</span><span class="run-pass" id="case-status">Both passed</span></div>
+      <h2 id="run-question">Which tests disappeared?</h2>
+      <div class="run-grid" id="run-grid" hidden></div>
+      <p class="run-note" id="run-note" role="status">The same commit ran 12 tests, then 9. Which checks disappeared?</p>
+      <div class="run-actions">
+        <button class="btn" type="button" id="compare-runs" aria-controls="run-grid run-note" hidden>Compare test IDs</button>
+        <a href="/labs/ci-coverage/" id="case-lab">Open lab <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md" id="case-source">Evidence <span aria-hidden="true">↗</span></a>
+        <button type="button" id="copy-case" aria-live="polite" hidden>Copy case</button>
+        <button type="button" id="case-next" hidden>Next case</button>
+      </div>
+      <input type="text" id="case-url" aria-label="Select and copy this case link" readonly hidden>
+      <noscript>
+        <details id="case-tests">
+          <summary>Which tests disappeared?</summary>
+          <p id="case-tests/result">Run B skipped checkout tests for order completion, first name and postal code. <a href="/labs/ci-coverage/">Explore the test runs</a></p>
+        </details>
+        <details id="case-outage">
+          <summary>When did the simulated outage start?</summary>
+          <p id="case-outage/result">The first failure was at 09:00 UTC. The second confirmed the incident at 09:05. <a href="/labs/signal-replay/">Explore the timeline</a></p>
+        </details>
+        <details id="case-access">
+          <summary>Did access stay the same?</summary>
+          <p id="case-access/result">In this fictional review, builder-01 went from maintainer to owner even though the total stayed the same. <a href="/labs/recovery-review/#access">Explore the access review</a></p>
+        </details>
+      </noscript>
+      <p id="case-finish" hidden>All three reviewed. <a href="/dave/">Read my project notes</a> or <a href="https://github.com/dkupratis-debug">follow me on GitHub</a> for the next demo.</p>
+    </section>
 
     <section class="tour-story" id="tour-project" aria-labelledby="tour-title" hidden>
       <div class="tour-copy">
@@ -632,44 +667,6 @@
     <li><a href="#ci-regression-report"><strong>3 missing checkout checks found</strong><span>CI Regression Report example</span></a></li>
   </ul>
 </section>
-
-<details class="case-pocket">
-  <summary>Which tests disappeared?</summary>
-    <section class="run-card" aria-labelledby="run-question" id="run-card">
-      <div class="case-options" id="case-options" role="group" aria-label="Choose an investigation" hidden>
-        <button type="button" data-case="tests" aria-pressed="true">Tests</button>
-        <button type="button" data-case="outage" aria-pressed="false">Outage</button>
-        <button type="button" data-case="access" aria-pressed="false">Access</button>
-      </div>
-      <div class="run-caption"><span id="case-label">Recorded Chromium runs</span><span class="run-pass" id="case-status">Both passed</span></div>
-      <h2 id="run-question">Which tests disappeared?</h2>
-      <div class="run-grid" id="run-grid" hidden></div>
-      <p class="run-note" id="run-note" role="status">The same commit ran 12 tests, then 9. Which checks disappeared?</p>
-      <div class="run-actions">
-        <button class="btn" type="button" id="compare-runs" aria-controls="run-grid run-note" hidden>Compare test IDs</button>
-        <a href="/labs/ci-coverage/" id="case-lab">Open lab <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md" id="case-source">Evidence <span aria-hidden="true">↗</span></a>
-        <button type="button" id="copy-case" aria-live="polite" hidden>Copy case</button>
-        <button type="button" id="case-next" hidden>Next case</button>
-      </div>
-      <input type="text" id="case-url" aria-label="Select and copy this case link" readonly hidden>
-      <noscript>
-        <details id="case-tests">
-          <summary>Which tests disappeared?</summary>
-          <p id="case-tests/result">Run B skipped checkout tests for order completion, first name and postal code. <a href="/labs/ci-coverage/">Explore the test runs</a></p>
-        </details>
-        <details id="case-outage">
-          <summary>When did the simulated outage start?</summary>
-          <p id="case-outage/result">The first failure was at 09:00 UTC. The second confirmed the incident at 09:05. <a href="/labs/signal-replay/">Explore the timeline</a></p>
-        </details>
-        <details id="case-access">
-          <summary>Did access stay the same?</summary>
-          <p id="case-access/result">In this fictional review, builder-01 went from maintainer to owner even though the total stayed the same. <a href="/labs/recovery-review/#access">Explore the access review</a></p>
-        </details>
-      </noscript>
-      <p id="case-finish" hidden>All three reviewed. <a href="/dave/">Read my project notes</a> or <a href="https://github.com/dkupratis-debug">follow me on GitHub</a> for the next demo.</p>
-    </section>
-</details>
 
 <section class="section labs-section" aria-labelledby="labs">
   <div class="labs-board reveal">
@@ -1219,6 +1216,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>. <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/SECURITY.md#report-an-issue-privately">Report a security issue privately</a>.</p></footer>
-<script src="/main.js?v=7123d6d0ec8d" integrity="sha384-cSPW0OyNtE51axlAexX6JSNk6vhVwEsbeoxoFoHkwHMohDUwAAsFJkCpOkk29E9b"></script>
+<script src="/main.js?v=d7161d970471" integrity="sha384-1xYdlwRxwl/eyTZuOg8IWQD+uDceah2RU4+Xyg9lvtHnFws9qagIjlk3FuizcRIO"></script>
 </body>
 </html>
