@@ -338,7 +338,8 @@ export function mountTour() {
     hero.dataset.view = stop;
     hero.classList.toggle("has-outcome", step > 0);
     byId("tour-intro").hidden = !home;
-    byId("run-card").hidden = !home;
+    const runCard = byId("run-card");
+    if (hero.contains(runCard)) runCard.hidden = !home;
     project.hidden = home;
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.stop === stop)));
     clearTimeout(copyTimer);
@@ -453,11 +454,10 @@ export function mountTour() {
     if (entry) {
       render("home", 0, false);
       comparison.show(entry);
-      if (matchMedia("(max-width: 51rem)").matches) {
-        byId("run-card").scrollIntoView({ block: "start" });
-      } else {
-        showIntro();
-      }
+      const runCard = byId("run-card");
+      const pocket = runCard.closest("details");
+      if (pocket) pocket.open = true;
+      runCard.scrollIntoView({ block: "start" });
     } else if (target) {
       render(target.stop, target.step, false);
       showIntro();

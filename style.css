@@ -781,6 +781,21 @@ h3, h4 { line-height: 1.28; }
   font-weight: 640;
 }
 
+.host-pair {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .55rem;
+  max-width: 100%;
+}
+.host-note {
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+
 .card .links { margin: auto 0 0; padding-top: .65rem; }
 .project-card-featured .links { margin-top: .2rem; }
 
@@ -966,9 +981,9 @@ footer.wrap { padding-block: 2.1rem 3rem; color: var(--muted); font-size: .9rem;
 @media (min-width: 47.01rem) and (max-width: 63rem) {
   .project-grid, .case-study-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-study:last-child { grid-column: 1 / -1; }
-  .project-card-secondary:last-child {
+  .project-grid > .project-card-secondary:last-child { grid-column: 1 / -1; }
+  .project-grid > .project-card-secondary:last-child:has(.project-image, .report-preview) {
     display: grid;
-    grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
@@ -2310,8 +2325,8 @@ section[aria-labelledby="about"] > img.trestle {
 }
 .editorial-hero[data-view="home"] .hero-layout {
   display: grid;
-  grid-template-columns: 1.04fr minmax(0,1fr);
-  gap: clamp(2rem,4vw,4.5rem);
+  grid-template-columns: minmax(0, 40rem);
+  gap: 0;
   padding-block: clamp(2.1rem,3.5vw,3.4rem) .5rem;
   min-height: 0;
   z-index: 1;
@@ -2593,6 +2608,24 @@ section.studio-about > figure.mountain {
 }
 
 /* Each link opens only the selected example or its result. */
+.case-pocket {
+  margin-top: clamp(2.6rem, 5.5vw, 4.4rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  scroll-margin-top: 1rem;
+}
+.case-pocket > summary {
+  cursor: pointer;
+  padding: 1rem 1.2rem;
+  font: 650 clamp(1.05rem, 1.6vw, 1.28rem)/1.35 var(--display);
+  letter-spacing: -.02em;
+}
+.case-pocket[open] > summary { border-bottom: 1px solid var(--line); }
+.case-pocket .run-card { margin: .9rem; animation: none; }
+.case-pocket + .labs-section { padding-top: clamp(1.7rem, 3.4vw, 2.8rem); }
+
 .run-card { container-type: inline-size; }
 .run-actions { gap: .35rem .95rem; }
 .run-actions a, #copy-case { display: inline-flex; align-items: center; gap: .19rem; min-height: 2.75rem; }

@@ -9,10 +9,12 @@ test('each featured example links to a test in the matching repository at a fixe
   const repos = {
     'ticket-triage': 'ticket-triage-service',
     'invoice-reconciliation': 'invoice-reconciliation',
-    'ci-regression-report': 'ci-regression-report',
     'status-monitor-project': 'status-monitor',
+    'project-playwright-qa-demo': 'playwright-qa-demo',
+    'ci-regression-report': 'ci-regression-report',
+    'project-flaskappenhanced': 'FlaskAppEnhanced',
   };
-  assert.equal(cards.length, Object.keys(repos).length);
+  assert.deepEqual(cards.map(([, id]) => id), Object.keys(repos));
   for (const [, id, body] of cards) {
     const check = body.match(/<div class="project-check">([\s\S]*?)<\/div>/)?.[1];
     assert.ok(check, id);
