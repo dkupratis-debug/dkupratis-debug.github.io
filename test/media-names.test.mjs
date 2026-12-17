@@ -62,7 +62,7 @@ test("videos and their playback controls have accessible names", () => {
   }
   assert.match(home, /id="train-motion" aria-label="Pause train"/);
   assert.match(home, /id="yard-motion" aria-label="Pause scenery"/);
-  assert.match(home, /id="play-tour" aria-label="Play project tour"/);
+  assert.match(home, /id="play-tour" aria-label="Play tour"/);
   assert.match(home, /id="workbench-toggle" aria-controls="workbench-animation"[^>]*>Play animation</);
   const lab = pages.find(page => page.path.endsWith("labs/signal-replay/index.html")).html;
   assert.match(lab, /id="play">Play</);

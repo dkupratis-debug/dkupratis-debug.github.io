@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-RtLLWEoSvN7jcZX4s96zN7k2yduSbc45vZ3TRQsgfHM='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self' https://ticket-triage-service-9me2.onrender.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="/style.css?v=15610d407f94" as="style" integrity="sha384-FWENQH+UJWT3wJHzfEjec8gWueA5LmFXPTtp8R9f5MtQ5gYOulR0/O9ydiekNM2y" crossorigin="anonymous" fetchpriority="high">
 <title>David Kupratis | Software Engineer · Python, TypeScript &amp; QA Automation</title>
 <meta name="description" content="David Kupratis builds Python APIs and TypeScript tools for support and QA automation. Try a debugging walkthrough and follow the code to the test.">
 <meta name="author" content="David Kupratis">
@@ -52,7 +53,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=15610d407f94" integrity="sha384-FWENQH+UJWT3wJHzfEjec8gWueA5LmFXPTtp8R9f5MtQ5gYOulR0/O9ydiekNM2y">
+<link rel="stylesheet" href="/style.css?v=15610d407f94" integrity="sha384-FWENQH+UJWT3wJHzfEjec8gWueA5LmFXPTtp8R9f5MtQ5gYOulR0/O9ydiekNM2y" crossorigin="anonymous" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,7 +94,7 @@
     <nav class="site-nav" aria-label="Portfolio">
       <a href="#projects" aria-label="Featured work">Featured</a>
       <a href="#labs">Labs</a>
-      <a href="#case-studies" aria-label="Case studies">Cases</a>
+      <a href="#case-studies">Cases<span class="sr">, case studies</span></a>
       <a href="#more-projects" aria-label="More projects">More</a>
       <a href="#security-projects">Security</a>
       <a href="#exp">Experience</a>
@@ -135,10 +136,10 @@
       </div>
       <div class="hero-shortcuts">
         <div class="language-badges" role="group" aria-label="Languages and code examples">
-          <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36" title="Ticket Triage API"><img src="/assets/stack/python.svg" width="24" height="24" alt="">Python</a>
-          <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/api.ts#L1-L20" title="Typed API client"><img src="/assets/stack/typescript.svg" width="24" height="24" alt="">TypeScript</a>
-          <a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/main/reconcile.mjs#L66" title="Invoice matching"><img src="/assets/stack/javascript.svg" width="24" height="24" alt="">JavaScript</a>
-          <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/tools/dashboard/collector.py#L222-L284" title="Dashboard queries"><img src="/assets/stack/sql.svg" width="24" height="24" alt="">SQL</a>
+          <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36" title="Ticket Triage API"><img src="/assets/stack/python.svg" width="24" height="24" alt="" decoding="async">Python</a>
+          <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/api.ts#L1-L20" title="Typed API client"><img src="/assets/stack/typescript.svg" width="24" height="24" alt="" decoding="async">TypeScript</a>
+          <a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/main/reconcile.mjs#L66" title="Invoice matching"><img src="/assets/stack/javascript.svg" width="24" height="24" alt="" decoding="async">JavaScript</a>
+          <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/tools/dashboard/collector.py#L222-L284" title="Dashboard queries"><img src="/assets/stack/sql.svg" width="24" height="24" alt="" decoding="async">SQL</a>
         </div>
         <a class="all-tools" href="#skills">Developer stack ↓</a>
         <button type="button" id="browse-roles" aria-haspopup="dialog" aria-controls="finder" hidden>Projects by role <span aria-hidden="true">→</span></button>
@@ -482,7 +483,7 @@
       <button type="button" data-stop="outage" aria-pressed="false"><span>Outage replay</span><span>Outage</span></button>
       <button type="button" data-stop="coverage" aria-pressed="false"><span>Test coverage</span><span>Tests</span></button>
     </div>
-    <button type="button" id="play-tour" aria-label="Play project tour">
+    <button type="button" id="play-tour" aria-label="Play tour">
       <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2 14 8 4 14Z"/></svg>
       <span>Play tour</span>
     </button>
@@ -512,14 +513,14 @@
   </header>
   <figure class="feature-media">
 <a class="project-image" href="/assets/img/ticket-triage-service-1000.webp" data-project-title="Ticket Triage Service" aria-label="View the full-size Ticket Triage Service screenshot">
-<img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="389" alt="Demo ticket list with status, category, and priority filters" loading="lazy" decoding="async">
+<img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="389" alt="Demo ticket list with status, category, and priority filters" loading="lazy" decoding="async" fetchpriority="low">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
 </a>
     <figcaption>Ticket queue with fictional sample data</figcaption>
     <div class="repo-demo">
 <picture>
 <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/ticket-triage-poster.webp">
-<img src="/assets/img/demos/ticket-triage.webp" width="560" height="468" alt="Recorded Ticket Triage demo. An agent signs in, creates a fictional invoice ticket, and the rules suggest billing with high priority." loading="lazy" decoding="async">
+<img src="/assets/img/demos/ticket-triage.webp" width="560" height="468" alt="Recorded Ticket Triage demo. An agent signs in, creates a fictional invoice ticket, and the rules suggest billing with high priority." loading="lazy" decoding="async" fetchpriority="low">
 </picture>
 <p class="repo-demo-caption">Repository demo</p>
 </div>
@@ -563,13 +564,13 @@
 
 <article class="card project-card project-card-secondary reveal fade-rise" id="invoice-reconciliation" tabindex="-1" aria-labelledby="invoice-reconciliation-heading">
 <a class="project-image" href="/assets/img/invoice-reconciliation.png" data-project-title="Invoice Reconciliation" aria-label="View the full-size Invoice Reconciliation screenshot">
-<img src="/assets/img/invoice-reconciliation.png" width="1280" height="720" loading="lazy" decoding="async" alt="Fictional invoice reconciliation showing matched entries and five differences in the results table">
+<img src="/assets/img/invoice-reconciliation.png" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low" alt="Fictional invoice reconciliation showing matched entries and five differences in the results table">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
 </a>
 <figure class="repo-demo">
 <picture>
 <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/invoice-reconciliation-poster.webp">
-<img src="/assets/img/demos/invoice-reconciliation.webp" width="800" height="562" alt="Recorded invoice reconciliation demo. The fictional sample lists two matches and five invoices to review, including amount, currency, and duplicate differences." loading="lazy" decoding="async">
+<img src="/assets/img/demos/invoice-reconciliation.webp" width="800" height="562" alt="Recorded invoice reconciliation demo. The fictional sample lists two matches and five invoices to review, including amount, currency, and duplicate differences." loading="lazy" decoding="async" fetchpriority="low">
 </picture>
 <figcaption>Repository demo</figcaption>
 </figure>
@@ -591,13 +592,13 @@
 
 <article class="card project-card project-card-secondary reveal fade-rise" id="status-monitor-project" tabindex="-1" aria-labelledby="status-monitor-project-heading">
 <a class="project-image" href="/assets/img/status-monitor-1000.webp" data-project-title="Status Monitor" aria-label="View the full-size Status Monitor screenshot">
-<img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="379" alt="Public status page showing a healthy service and recent uptime checks" loading="lazy" decoding="async">
+<img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="379" alt="Public status page showing a healthy service and recent uptime checks" loading="lazy" decoding="async" fetchpriority="low">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
 </a>
 <figure class="repo-demo">
 <picture>
 <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/status-monitor-poster.webp">
-<img src="/assets/img/demos/status-monitor.webp" width="640" height="360" alt="Recorded Status Monitor simulator. Fictional checks move through HTTP 200 and HTTP 503, and the two-failure rule shows when an incident opens." loading="lazy" decoding="async">
+<img src="/assets/img/demos/status-monitor.webp" width="640" height="360" alt="Recorded Status Monitor simulator. Fictional checks move through HTTP 200 and HTTP 503, and the two-failure rule shows when an incident opens." loading="lazy" decoding="async" fetchpriority="low">
 </picture>
 <figcaption>Repository demo</figcaption>
 </figure>
@@ -639,7 +640,7 @@
 <figure class="repo-demo">
 <picture>
 <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/playwright-qa-poster.webp">
-<img src="/assets/img/demos/playwright-qa.webp" width="640" height="360" alt="Recorded Playwright checkout smoke test on the practice store. The run signs in, adds an item, and opens the checkout overview." loading="lazy" decoding="async">
+<img src="/assets/img/demos/playwright-qa.webp" width="640" height="360" alt="Recorded Playwright checkout smoke test on the practice store. The run signs in, adds an item, and opens the checkout overview." loading="lazy" decoding="async" fetchpriority="low">
 </picture>
 <figcaption>Repository demo</figcaption>
 </figure>
@@ -670,7 +671,7 @@
 <figure class="repo-demo">
 <picture>
 <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/ci-regression-report-poster.webp">
-<img src="/assets/img/demos/ci-regression-report.webp" width="720" height="522" alt="Terminal demo of a sample CI regression report. The command prints REVIEW REQUIRED, with a new failure, a new skip, and tests that were added or removed." loading="lazy" decoding="async">
+<img src="/assets/img/demos/ci-regression-report.webp" width="720" height="522" alt="Terminal demo of a sample CI regression report. The command prints REVIEW REQUIRED, with a new failure, a new skip, and tests that were added or removed." loading="lazy" decoding="async" fetchpriority="low">
 </picture>
 <figcaption>Repository demo of a sample report</figcaption>
 </figure>
@@ -716,36 +717,36 @@
       <p>Five browser labs with built-in examples. No login.</p>
     </div>
     <div class="lab-routes" aria-labelledby="labs">
-      <a class="lab-route reveal" href="/labs/signal-replay/" aria-labelledby="name-signal-replay action-signal-replay" aria-describedby="summary-signal-replay">
-        <span class="lab-kicker">01 &nbsp;/&nbsp; Monitoring</span>
+      <a class="lab-route reveal" href="/labs/signal-replay/" aria-labelledby="kicker-signal-replay name-signal-replay summary-signal-replay action-signal-replay">
+        <span class="lab-kicker" id="kicker-signal-replay">01 &nbsp;/&nbsp; Monitoring</span>
         <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path opacity=".35" d="M1 36h238M1 14h238M1 58h238"/><path class="drawing" pathLength="1" d="M2 36h30l7-9 8 18 12-40 10 62 12-41 9 10h28l9-9 7 14 12-24 8 38 8-19h60"/><circle cx="226" cy="36" r="6" fill="currentColor"/><circle cx="226" cy="36" r="12" opacity=".4"/></svg>
         <h3 id="name-signal-replay">Signal Replay</h3>
         <p id="summary-signal-replay">Step through an outage. Change the alert threshold, then see what happens when checks stop arriving.</p>
         <span class="lab-route-action" id="action-signal-replay">Play the simulation <span aria-hidden="true">&rarr;</span></span>
       </a>
-      <a class="lab-route reveal" href="/labs/ci-coverage/" aria-labelledby="name-ci-coverage action-ci-coverage" aria-describedby="summary-ci-coverage">
-        <span class="lab-kicker">02 &nbsp;/&nbsp; Test automation</span>
+      <a class="lab-route reveal" href="/labs/ci-coverage/" aria-labelledby="kicker-ci-coverage name-ci-coverage summary-ci-coverage action-ci-coverage">
+        <span class="lab-kicker" id="kicker-ci-coverage">02 &nbsp;/&nbsp; Test automation</span>
         <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="none"><rect x="6" y="12" width="13" height="18" rx="2"/><rect x="6" y="40" width="13" height="18" rx="2"/><rect x="25.5" y="12" width="13" height="18" rx="2"/><rect x="25.5" y="40" width="13" height="18" rx="2"/><rect x="45" y="12" width="13" height="18" rx="2"/><rect x="45" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="64.5" y="12" width="13" height="18" rx="2"/><rect x="64.5" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="84" y="12" width="13" height="18" rx="2"/><rect x="84" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="103.5" y="12" width="13" height="18" rx="2"/><rect x="103.5" y="40" width="13" height="18" rx="2"/><rect x="123" y="12" width="13" height="18" rx="2"/><rect x="123" y="40" width="13" height="18" rx="2"/><rect x="142.5" y="12" width="13" height="18" rx="2"/><rect x="142.5" y="40" width="13" height="18" rx="2"/><rect x="162" y="12" width="13" height="18" rx="2"/><rect x="162" y="40" width="13" height="18" rx="2"/><rect x="181.5" y="12" width="13" height="18" rx="2"/><rect x="181.5" y="40" width="13" height="18" rx="2"/><rect x="201" y="12" width="13" height="18" rx="2"/><rect x="201" y="40" width="13" height="18" rx="2"/><rect x="220.5" y="12" width="13" height="18" rx="2"/><rect x="220.5" y="40" width="13" height="18" rx="2"/></g></svg>
         <h3 id="name-ci-coverage">CI Coverage Diff</h3>
         <p id="summary-ci-coverage">Both Playwright runs passed. Compare the test IDs to spot three missing checkout tests.</p>
         <span class="lab-route-action" id="action-ci-coverage">Compare the runs <span aria-hidden="true">&rarr;</span></span>
       </a>
-      <a class="lab-route reveal" href="/labs/incident-timeline/" aria-labelledby="name-incident-timeline action-incident-timeline" aria-describedby="summary-incident-timeline">
-        <span class="lab-kicker">03 &nbsp;/&nbsp; Log analysis</span>
+      <a class="lab-route reveal" href="/labs/incident-timeline/" aria-labelledby="kicker-incident-timeline name-incident-timeline summary-incident-timeline action-incident-timeline">
+        <span class="lab-kicker" id="kicker-incident-timeline">03 &nbsp;/&nbsp; Log analysis</span>
         <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path opacity=".5" d="M5 36H235"/><path class="drawing" pathLength="1" d="M5 14H45l22 22h64l22-22h81M5 58h28l22-22h37l22 22h119"/><g fill="currentColor"><circle cx="28" cy="14" r="4"/><circle cx="81" cy="36" r="5"/><circle cx="126" cy="58" r="4"/><circle cx="176" cy="14" r="5"/><circle cx="216" cy="36" r="4"/></g></svg>
         <h3 id="name-incident-timeline">Incident Log Explorer</h3>
         <p id="summary-incident-timeline">Put mixed time zones in order. Filter the logs by severity and download a handoff in Markdown.</p>
         <span class="lab-route-action" id="action-incident-timeline">Explore the logs <span aria-hidden="true">&rarr;</span></span>
       </a>
-      <a class="lab-route reveal" href="/labs/release-readiness/" aria-labelledby="name-release-readiness action-release-readiness" aria-describedby="summary-release-readiness">
-        <span class="lab-kicker">04 &nbsp;/&nbsp; Quality assurance</span>
+      <a class="lab-route reveal" href="/labs/release-readiness/" aria-labelledby="kicker-release-readiness name-release-readiness summary-release-readiness action-release-readiness">
+        <span class="lab-kicker" id="kicker-release-readiness">04 &nbsp;/&nbsp; Quality assurance</span>
         <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="drawing" pathLength="1" d="M3 36h234"/><g fill="#192f41"><circle cx="36" cy="36" r="20"/><circle cx="120" cy="36" r="20"/><circle cx="204" cy="36" r="20"/></g><path stroke-width="3" d="m27 36 6 6 11-13m67 7 6 6 11-13m76-2v11m0 6v.5"/></svg>
         <h3 id="name-release-readiness">Release Readiness</h3>
         <p id="summary-release-readiness">Decide whether a patch can ship. Record evidence for each required check and export your decision.</p>
         <span class="lab-route-action" id="action-release-readiness">Review a release <span aria-hidden="true">&rarr;</span></span>
       </a>
-      <a class="lab-route recovery reveal" href="/labs/recovery-review/" aria-labelledby="name-recovery action-recovery" aria-describedby="summary-recovery">
-        <span class="lab-kicker">05 &nbsp;/&nbsp; Defensive security</span>
+      <a class="lab-route recovery reveal" href="/labs/recovery-review/" aria-labelledby="kicker-recovery name-recovery summary-recovery action-recovery">
+        <span class="lab-kicker" id="kicker-recovery">05 &nbsp;/&nbsp; Defensive security</span>
         <h3 id="name-recovery">Recovery Review</h3>
         <p id="summary-recovery">Three records before and three after. Find a changed file and an unexpected owner grant in two fictional cases.</p>
         <span class="lab-route-action" id="action-recovery">Compare records <span aria-hidden="true">→</span></span>
@@ -778,7 +779,7 @@
       <figure class="hero-art dispatch-film">
         <video id="workbench-animation" class="hero-video" width="960" height="540" preload="none" muted playsinline poster="/assets/img/dispatch-studio.webp" aria-label="Fictional railroad dispatch animation. Two locomotives approach the station as the terminal checks a ticket and clears the route.">
           <source src="/assets/video/dispatch-studio.mp4" type="video/mp4">
-          <img src="/assets/img/dispatch-studio.webp" width="960" height="540" alt="Illustrated railroad dispatch studio">
+          <img src="/assets/img/dispatch-studio.webp" width="960" height="540" alt="Illustrated railroad dispatch studio" loading="lazy" decoding="async" fetchpriority="low">
         </video>
         <figcaption>
           <span>Railroad dispatch animation</span>
@@ -1113,14 +1114,14 @@
         <img src="/assets/img/colorado-model-railway-1320.jpg"
           srcset="/assets/img/colorado-model-railway-720.jpg 720w, /assets/img/colorado-model-railway-1320.jpg 1320w"
           sizes="(min-width: 72rem) 64rem, 92vw"
-          width="1320" height="777" loading="lazy"
+          width="1320" height="777" loading="lazy" decoding="async" fetchpriority="low"
           alt="A model locomotive in a Colorado mountain rail yard at dusk">
         <span class="beam" aria-hidden="true"></span>
         <span class="stack" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="yard-light" aria-hidden="true"></span>
         <canvas id="snow" hidden aria-hidden="true"></canvas>
       </div>
-      <img class="plan" loading="lazy" id="plan" src="/assets/img/switcher.svg" alt="Side elevation of a center-cab model switcher showing its cab, wheel trucks and headlight" width="780" height="428" hidden>
+      <img class="plan" loading="lazy" decoding="async" fetchpriority="low" id="plan" src="/assets/img/switcher.svg" alt="Side elevation of a center-cab model switcher showing its cab, wheel trucks and headlight" width="780" height="428" hidden>
       <figcaption hidden>
         <button type="button" id="yard-motion" aria-label="Pause scenery" title="Pause scenery" hidden>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>
@@ -1140,37 +1141,37 @@
     <div class="stack-row">
       <h3>Languages</h3>
       <ul>
-        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36"><img src="/assets/stack/python.svg" alt="" width="32" height="32"><span>Python<small>Ticket Triage API</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/api.ts#L1-L20"><img src="/assets/stack/typescript.svg" alt="" width="32" height="32"><span>TypeScript<small>Typed API client</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/main/reconcile.mjs#L66"><img src="/assets/stack/javascript.svg" alt="" width="32" height="32"><span>JavaScript<small>Invoice matching</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/tools/dashboard/collector.py#L222-L284"><img src="/assets/stack/sql.svg" alt="" width="32" height="32"><span>SQL<small>Dashboard queries</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36"><img src="/assets/stack/python.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Python<small>Ticket Triage API</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/api.ts#L1-L20"><img src="/assets/stack/typescript.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>TypeScript<small>Typed API client</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/main/reconcile.mjs#L66"><img src="/assets/stack/javascript.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>JavaScript<small>Invoice matching</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/tools/dashboard/collector.py#L222-L284"><img src="/assets/stack/sql.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>SQL<small>Dashboard queries</small></span></a></li>
       </ul>
     </div>
     <div class="stack-row">
       <h3 id="portfolio-source" tabindex="-1">Web UI</h3>
       <ul>
-        <li><a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/index.html"><img src="/assets/stack/html5.svg" alt="" width="32" height="32"><span>HTML<small>Portfolio markup</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/style.css"><img src="/assets/stack/css3.svg" alt="" width="32" height="32"><span>CSS<small>Responsive layouts</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/App.tsx#L1-L35"><img src="/assets/stack/react.svg" alt="" width="32" height="32"><span>React<small>Triage interface</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/index.html"><img src="/assets/stack/html5.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>HTML<small>Portfolio markup</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/style.css"><img src="/assets/stack/css3.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>CSS<small>Responsive layouts</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/App.tsx#L1-L35"><img src="/assets/stack/react.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>React<small>Triage interface</small></span></a></li>
       </ul>
     </div>
     <div class="stack-row">
       <h3>APIs and data</h3>
       <ul>
-        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36"><img src="/assets/stack/fastapi.svg" alt="" width="32" height="32"><span>FastAPI<small>Ticket routes</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/app/__init__.py#L8-L91"><img src="/assets/stack/flask.svg" alt="" width="32" height="32"><span>Flask<small>Application setup</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/postgresql.svg" alt="" width="32" height="32"><span>PostgreSQL<small>Test database</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/db.py#L5-L19"><img src="/assets/stack/sqlalchemy.svg" alt="" width="32" height="32"><span>SQLAlchemy<small>Database sessions</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36"><img src="/assets/stack/fastapi.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>FastAPI<small>Ticket routes</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/app/__init__.py#L8-L91"><img src="/assets/stack/flask.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Flask<small>Application setup</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/postgresql.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>PostgreSQL<small>Test database</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/db.py#L5-L19"><img src="/assets/stack/sqlalchemy.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>SQLAlchemy<small>Database sessions</small></span></a></li>
       </ul>
     </div>
     <div class="stack-row">
       <h3>Testing and delivery</h3>
       <ul>
-        <li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/main/tests/test_checkout.py#L5-L40"><img src="/assets/stack/pytest.svg" alt="" width="32" height="32"><span>pytest<small>Checkout tests</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/main/tests/test_checkout.py#L5-L40"><img src="/assets/stack/playwright.svg" alt="" width="32" height="32"><span>Playwright<small>Browser automation</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/githubactions.svg" alt="" width="32" height="32"><span>GitHub Actions<small>CI workflow</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/Dockerfile"><img src="/assets/stack/docker.svg" alt="" width="32" height="32"><span>Docker<small>API container</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/linux.svg" alt="" width="32" height="32"><span>Linux<small>Ubuntu CI runner</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/main/tests/test_checkout.py#L5-L40"><img src="/assets/stack/pytest.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>pytest<small>Checkout tests</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/main/tests/test_checkout.py#L5-L40"><img src="/assets/stack/playwright.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Playwright<small>Browser automation</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/githubactions.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>GitHub Actions<small>CI workflow</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/Dockerfile"><img src="/assets/stack/docker.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Docker<small>API container</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/linux.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Linux<small>Ubuntu CI runner</small></span></a></li>
       </ul>
     </div>
   </div>
@@ -1258,6 +1259,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>. <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/SECURITY.md#report-an-issue-privately">Report a security issue privately</a>.</p></footer>
-<script src="/main.js?v=42f4090852ae" integrity="sha384-QvQJCFKuUdliGfIL9xLExeAY+BZJ2z9LjC6FbVsfnYwgw1vG6XA/ztd0/3ySOgX4"></script>
+<script src="/main.js?v=65781a6edd3b" integrity="sha384-ZXgabt07obtIcoMIuDfsMsPUkKGFfxpuswAXB8Yut+IguiEI5vkYhXLZvmp4au+k" defer></script>
 </body>
 </html>

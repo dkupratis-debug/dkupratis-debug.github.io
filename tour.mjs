@@ -371,7 +371,7 @@ export function mountTour() {
   function setPlaying(on) {
     clearTimeout(timer);
     playing = on;
-    play.setAttribute("aria-label", on ? "Pause project tour" : "Play project tour");
+    play.setAttribute("aria-label", on ? "Pause project tour" : "Play tour");
     play.querySelector("span").textContent = on ? "Pause" : "Play tour";
     play.querySelector("path").setAttribute("d", on ? "M3 2h4v12H3zm6 0h4v12H9z" : "M4 2 14 8 4 14Z");
     hero.classList.toggle("playing", on);
