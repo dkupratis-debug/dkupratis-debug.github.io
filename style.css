@@ -2858,3 +2858,54 @@ section.studio-about > figure.mountain {
   .editorial-hero .btn { transition: background .24s, transform .24s, box-shadow .24s; }
   .editorial-hero .btn:hover { box-shadow: 0 .4rem .9rem #04101c66; }
 }
+
+/* Section scan and repository demos. Existing reveal, hover, and scene
+   timings above are unchanged. */
+.section-kicker {
+  margin: 0 0 .35rem;
+  color: var(--accent);
+  font: 650 .72rem/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.repo-demo {
+  margin: 0;
+  min-width: 0;
+}
+
+.repo-demo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #101820;
+}
+
+.repo-demo figcaption,
+.repo-demo-caption {
+  margin: 0;
+  padding: .45rem .15rem .15rem;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.portfolio-projects .feature-media .repo-demo { margin-top: .75rem; }
+.portfolio-projects .feature-media .repo-demo-caption { color: #d8e4ec; padding-inline: .2rem; }
+
+.project-card-secondary > .repo-demo {
+  border-bottom: 1px solid var(--line);
+  background: light-dark(#eef2f4, #101c28);
+}
+
+.project-card-secondary > .repo-demo figcaption {
+  padding: .4rem .9rem .6rem;
+  background: var(--surface);
+}
+
+.site-bar { position: sticky; top: 0; z-index: 5; }
+
+@media (max-width: 53rem) {
+  :root { scroll-padding-top: 8.5rem; }
+  .site-nav { justify-content: flex-start; row-gap: 0; column-gap: .15rem; }
+}
