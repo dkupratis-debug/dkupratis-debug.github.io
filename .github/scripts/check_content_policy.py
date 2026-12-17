@@ -48,6 +48,8 @@ STATIC_DIRECTIVES = {
     "base-uri": {"'none'"},
     "form-action": {"'none'"},
 }
+# Homepage-only: the live demo status reads GET /health on this origin.
+HOMEPAGE_CONNECT = {"'self'", "https://ticket-triage-service-9me2.onrender.com"}
 INLINE_DIRECTIVES = {"script": "script-src", "style": "style-src"}
 ASSET_FILES = {"script": "main.js", "link": "style.css"}
 LAB_DIRECTIVES = {
@@ -304,6 +306,8 @@ def check(path, assets):
         expected = SCRIPTLESS_DIRECTIVES
     elif follow:
         expected = LAB_DIRECTIVES | {"connect-src": {"'self'"}}
+    elif path == SITE_ROOT / "index.html":
+        expected = expected | {"connect-src": set(HOMEPAGE_CONNECT)}
     if directives.keys() != expected.keys():
         raise ValueError("CSP directives differ from the portfolio policy")
     for name, sources in expected.items():

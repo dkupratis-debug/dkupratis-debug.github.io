@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Update the policy hashes when editing an inline block. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-RtLLWEoSvN7jcZX4s96zN7k2yduSbc45vZ3TRQsgfHM='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-RtLLWEoSvN7jcZX4s96zN7k2yduSbc45vZ3TRQsgfHM='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self' https://ticket-triage-service-9me2.onrender.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Kupratis | Software Engineer · Python, TypeScript &amp; QA Automation</title>
@@ -51,7 +51,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=d6f07c73b0b9" integrity="sha384-1vB8c7C55PTwAPY8jra0ws7dD2WcQ/R3B+PeZCA9pZ56QyyELCiv0TyzDY8gIjW6">
+<link rel="stylesheet" href="/style.css?v=998a1e657aec" integrity="sha384-mYoeZXrspLJesBkom1YbVhf5c012RIohTbYMegdWTfSsK9QbZfyAwa5R+o/lu3/V">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -489,7 +489,7 @@
 
 <main id="main" class="wrap" tabindex="-1">
 <section class="section portfolio-projects" aria-labelledby="projects">
-  <div class="section-heading portfolio-section-heading">
+  <div class="section-heading portfolio-section-heading reveal fade-rise">
     <h2 id="projects" tabindex="-1">Selected work</h2>
     <p class="section-intro">Try a demo and see which test protects the data.</p>
   </div>
@@ -501,7 +501,7 @@
       <a href="/cybersecurity/">Defensive security</a>
     </nav>
     <div class="grid project-grid">
-<article class="card project-card project-card-featured reveal" id="ticket-triage" tabindex="-1" aria-labelledby="ticket-triage-heading">
+<article class="card project-card project-card-featured reveal fade-rise" id="ticket-triage" tabindex="-1" aria-labelledby="ticket-triage-heading">
   <header class="feature-lead">
 <h3 id="ticket-triage-heading">Ticket Triage Service</h3>
 <p>Route support tickets with rule-based category and priority suggestions that agents can correct.</p>
@@ -551,7 +551,7 @@
   </div>
 </article>
 
-<article class="card project-card project-card-secondary reveal" id="invoice-reconciliation" tabindex="-1" aria-labelledby="invoice-reconciliation-heading">
+<article class="card project-card project-card-secondary reveal fade-rise" id="invoice-reconciliation" tabindex="-1" aria-labelledby="invoice-reconciliation-heading">
 <a class="project-image" href="/assets/img/invoice-reconciliation.png" data-project-title="Invoice Reconciliation" aria-label="View the full-size Invoice Reconciliation screenshot">
 <img src="/assets/img/invoice-reconciliation.png" width="1280" height="720" loading="lazy" decoding="async" alt="Fictional invoice reconciliation showing matched entries and five differences in the results table">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
@@ -572,7 +572,7 @@
 </div>
 </article>
 
-<article class="card project-card project-card-secondary reveal" id="status-monitor-project" tabindex="-1" aria-labelledby="status-monitor-project-heading">
+<article class="card project-card project-card-secondary reveal fade-rise" id="status-monitor-project" tabindex="-1" aria-labelledby="status-monitor-project-heading">
 <a class="project-image" href="/assets/img/status-monitor-1000.webp" data-project-title="Status Monitor" aria-label="View the full-size Status Monitor screenshot">
 <img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="379" alt="Public status page showing a healthy service and recent uptime checks" loading="lazy" decoding="async">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
@@ -611,7 +611,7 @@
 </div>
 </article>
 
-<article class="card project-card project-card-secondary reveal" id="project-playwright-qa-demo" tabindex="-1" aria-labelledby="playwright-qa-demo-heading">
+<article class="card project-card project-card-secondary reveal fade-rise" id="project-playwright-qa-demo" tabindex="-1" aria-labelledby="playwright-qa-demo-heading">
 <div class="card-body">
 <h3 id="playwright-qa-demo-heading">Playwright QA Demo</h3>
 <p>Browser tests for sign-in, inventory, cart, and checkout on a practice store. The recorded Chromium CI run passed all 12 tests.</p>
@@ -627,7 +627,7 @@
 </div>
 </article>
 
-<article class="card project-card project-card-secondary report-card reveal" id="ci-regression-report" tabindex="-1" aria-labelledby="ci-regression-heading">
+<article class="card project-card project-card-secondary report-card reveal fade-rise" id="ci-regression-report" tabindex="-1" aria-labelledby="ci-regression-heading">
 <figure class="report-preview">
 <figcaption>Recorded Chromium comparison</figcaption>
 <dl aria-label="Recorded comparison">
@@ -648,7 +648,7 @@
 </div>
 </article>
 
-<article class="card project-card project-card-secondary reveal" id="project-flaskappenhanced" tabindex="-1" aria-labelledby="flaskappenhanced-heading">
+<article class="card project-card project-card-secondary reveal fade-rise" id="project-flaskappenhanced" tabindex="-1" aria-labelledby="flaskappenhanced-heading">
 <div class="card-body">
 <h3 id="flaskappenhanced-heading">FlaskAppEnhanced</h3>
 <p>Flask app scaffold with CSRF protection, rate limits, security headers, tests, and CI.</p>
@@ -661,7 +661,7 @@
 </div>
 </article>
   </div>
-  <ul class="proof-strip gallery-proof" aria-label="Project results">
+  <ul class="proof-strip gallery-proof reveal fade-rise" aria-label="Project results">
     <li><a href="#case-ticket-triage"><strong>Agent corrections survive reruns</strong><span>Ticket Triage case study</span></a></li>
     <li><a href="#case-invoice-reconciliation"><strong>5 invoices flagged for review</strong><span>Invoice Reconciliation demo sample</span></a></li>
     <li><a href="#ci-regression-report"><strong>3 missing checkout checks found</strong><span>CI Regression Report example</span></a></li>
@@ -753,12 +753,12 @@
 </section>
 
 <section class="section portfolio-case-studies" aria-labelledby="case-studies">
-<div class="section-heading portfolio-section-heading" id="featured-stories">
+<div class="section-heading portfolio-section-heading reveal fade-rise" id="featured-stories">
 <h2 id="case-studies" tabindex="-1">Case studies</h2>
 <p class="section-intro">The design decisions, trade-offs, and tests behind three projects.</p>
 </div>
 <div class="grid case-study-grid">
-<article class="card case-study reveal" id="case-ticket-triage" tabindex="-1" aria-labelledby="case-ticket-triage-heading">
+<article class="card case-study reveal fade-rise" id="case-ticket-triage" tabindex="-1" aria-labelledby="case-ticket-triage-heading">
 <div class="card-body">
 <h3 id="case-ticket-triage-heading">Ticket Triage Service</h3>
 <dl>
@@ -785,12 +785,13 @@
 <a href="https://github.com/dkupratis-debug/ticket-triage-service#try-it-live">Demo credentials</a>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/119c6abe7bf84782a9184d9ecb0d6a8a436bd52c/tests/test_tickets.py#L177-L201">Read the API test</a>
 <span class="host-pair"><a href="https://ticket-triage-service-9me2.onrender.com/docs">API docs<span class="sr"> for Ticket Triage Service</span></a>
+<span class="demo-status" data-demo-health="https://ticket-triage-service-9me2.onrender.com/health" data-state="waking" role="status"><span class="demo-status-dot" aria-hidden="true"></span><span class="demo-status-label">Demo may be waking up</span></span>
 <span class="host-note">The free host can take about a minute to wake up.</span></span>
 <a href="https://github.com/dkupratis-debug/ticket-triage-service">Code<span class="sr"> for Ticket Triage Service</span></a>
 </p>
 </div>
 </article>
-<article class="card case-study reveal" id="case-invoice-reconciliation" tabindex="-1" aria-labelledby="case-invoice-reconciliation-heading">
+<article class="card case-study reveal fade-rise" id="case-invoice-reconciliation" tabindex="-1" aria-labelledby="case-invoice-reconciliation-heading">
 <div class="card-body">
 <h3 id="case-invoice-reconciliation-heading">Invoice Reconciliation</h3>
 <dl>
@@ -819,7 +820,7 @@
 </div>
 </article>
 
-<article class="card case-study case-study-wide reveal" id="case-status-monitor" tabindex="-1" aria-labelledby="case-status-monitor-heading">
+<article class="card case-study case-study-wide reveal fade-rise" id="case-status-monitor" tabindex="-1" aria-labelledby="case-status-monitor-heading">
 <div class="card-body">
 <h3 id="case-status-monitor-heading">Status Monitor</h3>
 <div class="case-study-layout">
@@ -893,12 +894,12 @@
 
 <section class="section studio-security" aria-labelledby="security-projects">
   <div class="studio-security-frame">
-    <div class="section-heading studio-heading">
+    <div class="section-heading studio-heading reveal fade-rise">
       <h2 id="security-projects" tabindex="-1">Defensive security</h2>
       <p class="section-intro">A matching file count can still hide a changed file. <a href="/labs/recovery-review/">Try the two cases</a>.</p>
     </div>
     <div class="studio-security-grid">
-        <article class="studio-security-item reveal" id="certificate-renewal-planner" tabindex="-1" aria-labelledby="renewal-heading">
+        <article class="studio-security-item reveal fade-rise" id="certificate-renewal-planner" tabindex="-1" aria-labelledby="renewal-heading">
           <h3 id="renewal-heading">Certificate Renewal Planner</h3>
           <p>Sort an offline inventory by expiry date and identify renewals without owners.</p>
           <details class="evidence">
@@ -907,7 +908,7 @@
           </details>
           <a class="studio-report-link" href="https://github.com/dkupratis-debug/certificate-renewal-planner">Get the planner on GitHub <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="studio-security-item reveal" id="mfa-coverage-review" tabindex="-1" aria-labelledby="mfa-heading">
+        <article class="studio-security-item reveal fade-rise" id="mfa-coverage-review" tabindex="-1" aria-labelledby="mfa-heading">
           <h3 id="mfa-heading">MFA Coverage Review</h3>
           <p>Compare enrollment with enforcement and check when an exception expires.</p>
           <details class="evidence">
@@ -916,7 +917,7 @@
           </details>
           <a class="studio-report-link" href="https://github.com/dkupratis-debug/mfa-coverage-review">Get the MFA review on GitHub <span aria-hidden="true">↗</span></a>
         </article>
-      <article class="studio-security-item reveal" id="public-release-check" tabindex="-1" aria-labelledby="release-check-heading">
+      <article class="studio-security-item reveal fade-rise" id="public-release-check" tabindex="-1" aria-labelledby="release-check-heading">
         <h3 id="release-check-heading">Public Release Check</h3>
         <p>Find common disclosures in support samples before sharing them publicly.</p>
         <details class="evidence">
@@ -925,7 +926,7 @@
         </details>
         <a class="studio-report-link" href="/assets/examples/public-release-check.json">View report JSON<span class="sr"> for Public Release Check</span></a>
       </article>
-      <article class="studio-security-item reveal" id="restore-drill" tabindex="-1" aria-labelledby="restore-drill-heading">
+      <article class="studio-security-item reveal fade-rise" id="restore-drill" tabindex="-1" aria-labelledby="restore-drill-heading">
         <h3 id="restore-drill-heading">Restore Drill</h3>
         <p>Three files went in and three came back. A SHA-256 comparison reveals a change to the read-only setting.</p>
         <details class="evidence">
@@ -940,7 +941,7 @@
         <a class="studio-report-link" href="/labs/recovery-review/#files">Try Restore Drill →</a>
         <a class="studio-report-link" href="https://github.com/dkupratis-debug/restore-drill">View Python code<span class="sr"> for Restore Drill</span> ↗</a>
       </article>
-      <article class="studio-security-item reveal" id="access-review-diff" tabindex="-1" aria-labelledby="access-review-heading">
+      <article class="studio-security-item reveal fade-rise" id="access-review-diff" tabindex="-1" aria-labelledby="access-review-heading">
         <h3 id="access-review-heading">Access Review Diff</h3>
         <p>Three grants were approved and three are active. One account has owner access in place of its approved maintainer role.</p>
         <details class="evidence">
@@ -951,7 +952,7 @@
         <a class="studio-report-link" href="/labs/recovery-review/#access">Try Access Review Diff →</a>
         <a class="studio-report-link" href="https://github.com/dkupratis-debug/access-review-diff">View Python code<span class="sr"> for Access Review Diff</span> ↗</a>
       </article>
-      <article class="studio-security-item reveal" id="incident-timeline" tabindex="-1" aria-labelledby="incident-timeline-heading">
+      <article class="studio-security-item reveal fade-rise" id="incident-timeline" tabindex="-1" aria-labelledby="incident-timeline-heading">
         <h3 id="incident-timeline-heading">Incident Timeline</h3>
         <p>Put curated incident notes from different time zones into one UTC timeline.</p>
         <details class="evidence">
@@ -960,7 +961,7 @@
         </details>
         <a class="studio-report-link" href="/assets/examples/incident-timeline.jsonl" download>Download timeline JSONL</a>
       </article>
-      <article class="studio-security-item reveal" id="component-policy-review" tabindex="-1" aria-labelledby="component-policy-heading">
+      <article class="studio-security-item reveal fade-rise" id="component-policy-review" tabindex="-1" aria-labelledby="component-policy-heading">
         <h3 id="component-policy-heading">Component Policy Review</h3>
         <p>Compare components in a software bill of materials with an approved catalog.</p>
         <details class="evidence">
@@ -969,7 +970,7 @@
         </details>
         <a class="studio-report-link" href="/assets/examples/component-policy-review.json">View report JSON<span class="sr"> for Component Policy Review</span></a>
       </article>
-      <article class="studio-security-item reveal" id="log-share-export" tabindex="-1" aria-labelledby="log-share-heading">
+      <article class="studio-security-item reveal fade-rise" id="log-share-export" tabindex="-1" aria-labelledby="log-share-heading">
         <h3 id="log-share-heading">Log Share Export</h3>
         <p>Summarize access logs by hour and HTTP status family for a support handoff.</p>
         <details class="evidence">
@@ -983,11 +984,11 @@
 </section>
 
 <section class="section studio-about" aria-labelledby="about">
-  <div class="studio-about-aside">
+  <div class="studio-about-aside reveal fade-rise">
     <h2 id="about" tabindex="-1">About me</h2>
     <p class="studio-about-stat"><span>About</span> <strong>22 years</strong> <span>in IT and support</span></p>
   </div>
-  <div class="studio-about-copy">
+  <div class="studio-about-copy reveal fade-rise">
     <p class="studio-about-lead">I troubleshoot model trains in Durango. The questions I hear in support shape the software I build.</p>
     <p>SAP support escalations, cloud incidents at Medidata, and NetSuite automation at Open Society Foundations taught me to reproduce problems and find a test that verifies the fix.</p>
     <p>At SoundTraxx, I help customers install and troubleshoot DCC sound decoders. I’ve built reply templates, troubleshooting guides, a QA test setup, and scripts.</p>
@@ -1018,9 +1019,9 @@
 </section>
 
 <section class="section developer-stack" aria-labelledby="skills">
-  <div class="section-heading studio-heading"><h2 id="skills" tabindex="-1">Developer stack</h2></div>
-  <p class="section-intro">Select a technology to open the code where I used it.</p>
-  <div class="stack-directory">
+  <div class="section-heading studio-heading reveal fade-rise"><h2 id="skills" tabindex="-1">Developer stack</h2></div>
+  <p class="section-intro reveal fade-rise">Select a technology to open the code where I used it.</p>
+  <div class="stack-directory reveal fade-rise">
     <div class="stack-row">
       <h3>Languages</h3>
       <ul>
@@ -1073,29 +1074,29 @@
 </section>
 
 <section class="section studio-experience" aria-labelledby="exp">
-  <div class="section-heading studio-heading"><h2 id="exp" tabindex="-1">Experience</h2></div>
+  <div class="section-heading studio-heading reveal fade-rise"><h2 id="exp" tabindex="-1">Experience</h2></div>
   <ul class="studio-history">
-    <li class="reveal">
+    <li class="reveal fade-rise">
       <div><h3>Customer support</h3><p>SoundTraxx <span class="studio-tenure">Current</span></p></div>
       <p>Troubleshoot DCC sound decoders and build reply templates, guides, QA setups, and scripts.</p>
     </li>
-    <li class="reveal">
+    <li class="reveal fade-rise">
       <div><h3>Founder &amp; Senior IT Consultant</h3><p>CR8Haven LLC <span class="studio-tenure">2017 to present</span></p></div>
       <p>Provide IT support, Microsoft 365 and Google Workspace consulting, and security hardening.</p>
     </li>
-    <li class="reveal">
+    <li class="reveal fade-rise">
       <div><h3>NetSuite Lead</h3><p>Open Society Foundations</p></div>
       <p>Administered NetSuite and built SuiteScript integrations, workflows, and reporting.</p>
     </li>
-    <li class="reveal">
+    <li class="reveal fade-rise">
       <div><h3>Cloud System Engineer</h3><p>Medidata</p></div>
       <p>Monitored systems and responded to incidents across AWS, Windows Server, and VMware.</p>
     </li>
-    <li class="reveal">
+    <li class="reveal fade-rise">
       <div><h3>Senior Support Consultant</h3><p>SAP Active Global Support, Shanghai</p></div>
       <p>Investigated escalations and root causes across SAP ERP, BusinessObjects, and Basis.</p>
     </li>
-    <li class="reveal">
+    <li class="reveal fade-rise">
       <div><h3>Instructor</h3><p>Cybrary</p></div>
       <p>Taught ethical hacking and cybersecurity.</p>
     </li>
@@ -1103,9 +1104,9 @@
 </section>
 
 <section class="section studio-archive" aria-labelledby="more-projects">
-  <div class="section-heading studio-heading"><h2 id="more-projects" tabindex="-1">More projects</h2></div>
+  <div class="section-heading studio-heading reveal fade-rise"><h2 id="more-projects" tabindex="-1">More projects</h2></div>
   <div class="studio-archive-grid">
-    <article class="studio-archive-item reveal" id="project-support-qa-toolkit" tabindex="-1">
+    <article class="studio-archive-item reveal fade-rise" id="project-support-qa-toolkit" tabindex="-1">
       <h3>Support QA Toolkit</h3>
       <p>Turns sample support tickets into bug reports and application logs into error summaries.</p>
       <ul class="tags" aria-label="Technologies">
@@ -1115,7 +1116,7 @@
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/support-qa-toolkit">Code<span class="sr"> for support-qa-toolkit</span></a></p>
     </article>
-    <article class="studio-archive-item reveal" id="project-api-test-suite" tabindex="-1">
+    <article class="studio-archive-item reveal fade-rise" id="project-api-test-suite" tabindex="-1">
       <h3>API Test Suite</h3>
       <p>Contract tests for a JSONPlaceholder client. The tests run against mocked responses by default.</p>
       <ul class="tags" aria-label="Technologies">
@@ -1125,7 +1126,7 @@
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/api-test-suite">Code<span class="sr"> for api-test-suite</span></a></p>
     </article>
-    <article class="studio-archive-item reveal" id="project-log-watcher" tabindex="-1">
+    <article class="studio-archive-item reveal fade-rise" id="project-log-watcher" tabindex="-1">
       <h3>Log Watcher</h3>
       <p>Follows a growing log and flags spikes in errors. On Windows it releases the file between reads so the application can rotate it.</p>
       <ul class="tags" aria-label="Technologies">
@@ -1135,7 +1136,7 @@
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/log-watcher">Code<span class="sr"> for log-watcher</span></a> · <a href="https://github.com/dkupratis-debug/log-watcher/pull/14">Windows fix and tests</a> · <a href="/journal/windows-log-rotation/">Why log rotation failed</a></p>
     </article>
-    <article class="studio-archive-item reveal" id="project-log-spike-action" tabindex="-1" aria-labelledby="building">
+    <article class="studio-archive-item reveal fade-rise" id="project-log-spike-action" tabindex="-1" aria-labelledby="building">
       <h3 id="building">Log Spike Action</h3>
       <p>A released GitHub Action that flags error spikes in CI logs.</p>
       <ul class="tags" aria-label="Technologies">
@@ -1147,11 +1148,11 @@
 </section>
 
 <section class="section contact-panel studio-contact" aria-labelledby="contact">
-  <div class="section-heading">
+  <div class="section-heading reveal fade-rise">
     <h2 id="contact" tabindex="-1">Get in touch</h2>
     <p class="section-intro">I’m open to software engineering, support engineering, and QA automation roles, including contract work.</p>
   </div>
-  <ul class="studio-contact-links" aria-label="Contact and portfolio links">
+  <ul class="studio-contact-links reveal fade-rise" aria-label="Contact and portfolio links">
     <li><a href="/about-david-kupratis/">About David Kupratis <span aria-hidden="true">→</span></a></li>
     <li><a href="https://www.linkedin.com/in/davidkupratis">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
     <li><a href="https://github.com/dkupratis-debug">Follow on GitHub <span aria-hidden="true">&nearr;</span></a></li>
@@ -1216,6 +1217,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>. <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/SECURITY.md#report-an-issue-privately">Report a security issue privately</a>.</p></footer>
-<script src="/main.js?v=d7161d970471" integrity="sha384-1xYdlwRxwl/eyTZuOg8IWQD+uDceah2RU4+Xyg9lvtHnFws9qagIjlk3FuizcRIO"></script>
+<script src="/main.js?v=42f4090852ae" integrity="sha384-QvQJCFKuUdliGfIL9xLExeAY+BZJ2z9LjC6FbVsfnYwgw1vG6XA/ztd0/3ySOgX4"></script>
 </body>
 </html>
