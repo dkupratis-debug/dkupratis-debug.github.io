@@ -2798,3 +2798,63 @@ section.studio-about > figure.mountain {
   .finder .role-example div { gap: 0 .85rem; }
   .finder .role-example a { flex-direction: row; align-items: center; font-size: .85rem; }
 }
+
+/* Added motion. The existing .38s reveal translate is unchanged.
+   Fade applies only to elements marked fade-rise, which leaves the train,
+   dispatch drawings, dispatch film, and rail-yard scene on their own timing. */
+.demo-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 640;
+  line-height: 1.35;
+}
+.demo-status-dot {
+  width: .55rem;
+  height: .55rem;
+  flex: none;
+  border-radius: 50%;
+  background: light-dark(#7b8490, #8b97a3);
+}
+.demo-status-label { white-space: nowrap; }
+.demo-status[data-state="live"] { color: light-dark(#0c624f, #7ddec0); }
+.demo-status[data-state="live"] .demo-status-dot { background: light-dark(#0c624f, #3dce9a); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion .fade-rise.reveal {
+    transition: transform .38s ease, opacity .38s ease;
+  }
+  .motion .fade-rise.reveal.pending:not(.is-in) { opacity: 0; }
+  .demo-status[data-state="live"] .demo-status-dot,
+  .demo-status[data-state="waking"] .demo-status-dot {
+    animation: demo-status-pulse 1.8s ease-out infinite;
+  }
+  @keyframes demo-status-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 .42rem transparent; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .motion .project-card.fade-rise.reveal {
+    transition: transform .38s ease, opacity .38s ease, box-shadow .22s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .55rem 1.15rem light-dark(#10263824, #02060b80);
+  }
+  .btn,
+  .links .demo-link {
+    transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease;
+  }
+  .btn:hover,
+  .links .demo-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .4rem .85rem light-dark(#10263829, #02060b73);
+  }
+  .editorial-hero .btn { transition: background .24s, transform .24s, box-shadow .24s; }
+  .editorial-hero .btn:hover { box-shadow: 0 .4rem .9rem #04101c66; }
+}

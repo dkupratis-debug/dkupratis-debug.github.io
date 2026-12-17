@@ -587,4 +587,33 @@
       if (details.open) preview.appendChild(template.content.cloneNode(true));
     });
   });
+
+  // One health check for the public ticket-triage demo. Failure, timeout, and
+  // a CORS block all stay on the neutral label already in the page.
+  if (window.fetch && window.AbortController && typeof document.querySelector === "function") {
+    var demoStatus = document.querySelector(".demo-status[data-demo-health]");
+    if (demoStatus) {
+      var demoLabel = demoStatus.querySelector(".demo-status-label");
+      var demoController = new AbortController();
+      var demoTimer = window.setTimeout(function () { demoController.abort(); }, 20000);
+      fetch(demoStatus.getAttribute("data-demo-health"), {
+        method: "GET",
+        cache: "no-store",
+        credentials: "omit",
+        signal: demoController.signal
+      }).then(function (response) {
+        if (!response.ok) throw new Error("not-ok");
+        return response.json();
+      }).then(function (body) {
+        if (!body || body.status !== "ok") throw new Error("not-ok");
+        demoStatus.setAttribute("data-state", "live");
+        if (demoLabel) demoLabel.textContent = "Live";
+      }).catch(function () {
+        demoStatus.setAttribute("data-state", "waking");
+        if (demoLabel) demoLabel.textContent = "Demo may be waking up";
+      }).finally(function () {
+        window.clearTimeout(demoTimer);
+      });
+    }
+  }
 })();

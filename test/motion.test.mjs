@@ -54,3 +54,32 @@ test("the rail-yard scene still animates and reduced motion stops every homepage
   assert.match(script, /function prefersReduce\(\)/);
   assert.match(script, /root\.classList\.remove\("motion"\)/);
 });
+
+test("added fade uses the existing reveal timing and skips protected scenes", () => {
+  assert.match(css, /\.motion \.reveal \{ transition: transform \.38s ease; \}/);
+  assert.match(css, /\.motion \.reveal\.pending:not\(\.is-in\) \{ transform: translateY\(\.45rem\); \}/);
+  assert.match(css, /\.motion \.fade-rise\.reveal \{\s*transition: transform \.38s ease, opacity \.38s ease;/);
+  assert.match(css, /\.motion \.fade-rise\.reveal\.pending:not\(\.is-in\) \{\s*opacity: 0;/);
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\) and \(hover: hover\)/);
+  assert.match(css, /\.project-card:hover \{\s*transform: translateY\(-3px\);/);
+  assert.match(css, /\.editorial-hero \.btn:hover \{ transform: translateY\(-2px\); \}/);
+  assert.doesNotMatch(labs, /fade-rise/);
+  const yard = about.slice(about.indexOf('id="rail-yard"'), about.indexOf("</figure>"));
+  assert.doesNotMatch(yard, /fade-rise/);
+  assert.match(home, /class="[^"]*check-mark/);
+  assert.match(home, /class="triage-proof"/);
+});
+
+test("the ticket triage demo status stays neutral unless health is ok", () => {
+  assert.match(home, /data-demo-health="https:\/\/ticket-triage-service-9me2\.onrender\.com\/health"/);
+  assert.match(home, /data-state="waking"/);
+  assert.match(home, /Demo may be waking up/);
+  assert.match(home, /https:\/\/ticket-triage-service-9me2\.onrender\.com\/docs/);
+  assert.match(home, /The free host can take about a minute to wake up\./);
+  assert.match(script, /body\.status !== "ok"/);
+  assert.match(script, /demoLabel\.textContent = "Live"/);
+  assert.match(script, /demoLabel\.textContent = "Demo may be waking up"/);
+  assert.doesNotMatch(home + script + css, /Demo is down|data-state="down"|status-down/);
+  assert.match(css, /@keyframes demo-status-pulse/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\*, \*::before, \*::after \{ animation: none !important;/);
+});
