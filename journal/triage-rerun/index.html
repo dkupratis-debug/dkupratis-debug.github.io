@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What should survive a triage rerun? · Dave Kupratis</title>
+<meta name="description" content="The queue still says High after a rerun. A test can pass while the ticket loses the priority the customer asked for. Here’s how to catch that mistake.">
+<link rel="canonical" href="https://dkupratis-debug.github.io/journal/triage-rerun/">
+<link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/journal/journal.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dkupratis-debug.github.io/journal/triage-rerun/">
+<meta property="og:title" content="What should survive a triage rerun? · Dave Kupratis">
+<meta property="og:description" content="The queue still says High after a rerun. A test can pass while the ticket loses the priority the customer asked for. Here’s how to catch that mistake.">
+<meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-triage-rerun.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A fictional ticket starts at Urgent. A rule recommends Low and the agent chooses High. Durango’s Animas River at dusk.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What should survive a triage rerun? · Dave Kupratis">
+<meta name="twitter:description" content="The queue still says High after a rerun. A test can pass while the ticket loses the priority the customer asked for. Here’s how to catch that mistake.">
+<meta name="twitter:image" content="https://dkupratis-debug.github.io/assets/og-triage-rerun.png">
+<meta name="twitter:image:alt" content="A fictional ticket starts at Urgent. A rule recommends Low and the agent chooses High. Durango’s Animas River at dusk.">
+<meta name="author" content="David Kupratis">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="/"><span>DK</span> Dave Kupratis</a>
+<nav aria-label="Primary"><a href="/">Portfolio</a><a href="/journal/">Blog</a><a href="/dave/#rss">RSS</a><a class="follow" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap article">
+<article>
+<a class="back" href="/journal/">← Engineering journal</a>
+<p class="tag">One Bug, One Test <span>·</span> 01 <span>·</span> <time datetime="2026-12-18">Dec 18, 2026</time></p>
+<h1>What should survive a triage rerun?</h1>
+<p class="standfirst">The queue still says High after a rerun. A test can pass while the ticket loses the priority the customer asked for. Here’s how to catch that mistake.</p>
+<p class="byline">By <a href="/about-david-kupratis/">Dave Kupratis</a> <span aria-hidden="true">·</span> <a href="#example">Jump to the Python test ↓</a></p>
+<figure><div class="chart" role="img" aria-label="Customer requested Urgent. The rule suggested Low. An agent chose High. After a rerun the queue should still say High."><div aria-hidden="true"><div class="legend"><span>Ticket priority</span><span>Fictional example</span></div><div class="sequence"><span>Urgent</span> → <span>Low</span> → <span>High</span></div><div class="finding"><b>High</b> stays in the queue</div></div></div><figcaption>Three different decisions on one fictional ticket. The customer, the rule and the agent each picked a different priority.</figcaption></figure>
+<div class="body">
+<p>A customer marks a typo on a button <strong>Urgent</strong>. My triage rule treats it as cosmetic and suggests <strong>Low</strong>. A support agent changes the priority to <strong>High</strong>. Someone reruns triage.</p>
+<p>The queue still shows High. Would you pass the test?</p>
+<details><summary>Check the other field</summary><p>I want the next agent to see that the customer asked for Urgent. If the application overwrote that field with High, the queue would look right and the ticket history would be wrong.</p></details>
+<section class="recipe" id="example" aria-labelledby="example-title">
+<p class="eyebrow">Python · Standard library</p>
+<h2 id="example-title">One test, two assertions</h2>
+<p>This small model starts just after the agent’s edit. It uses simpler names than the API so you can try it without a database.</p>
+<pre><code class="language-python">def rerun(ticket, suggestion):
+    ticket["assigned"] = ticket["override"] or suggestion
+
+
+def test_priority_after_rerun():
+    ticket = {"requested": "Urgent", "assigned": "High", "override": "High"}
+    rerun(ticket, "Low")
+    assert ticket["assigned"] == "High"
+    assert ticket["requested"] == "Urgent"
+
+
+if __name__ == "__main__":
+    test_priority_after_rerun()
+    print("Passed. Assigned High. Requested Urgent.")</code></pre>
+<p>Save it as <code>test_priority.py</code> and run <code>python test_priority.py</code>. You should see this output.</p>
+<pre class="output"><code>Passed. Assigned High. Requested Urgent.</code></pre>
+<p>Now add this line inside <code>rerun</code>, right after the assignment. Run the file again.</p>
+<pre><code>    ticket["requested"] = ticket["assigned"]</code></pre>
+<p>The first assertion still passes. The second catches the lost request.</p>
+</section>
+<h2>Make the mistake visible</h2>
+<p>Give the customer, rule and agent three different values. If everyone picks High, a test can miss the moment one field overwrites another.</p>
+<p>In the <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/5a61969cb1eb6ef631dccbd27f8a20853c79fbdf/tests/test_tickets.py#L135-L173">API regression test</a>, I check both <code>priority</code> and <code>stated_priority</code> after rerunning the rules. The <a href="/ticket-triage-service/?walkthrough=1">browser walkthrough</a> uses a separate invoice ticket to show how an agent’s edits survive.</p>
+</div>
+</article>
+<nav aria-label="More reading" class="next"><span class="eyebrow">Read next</span><a href="/journal/missing-tests/">How to Detect Missing Playwright Tests in CI →</a></nav>
+</main>
+<aside class="wrap subscribe" aria-label="Follow Dave">
+<div><h2>One Bug, One Test</h2><p>I turn support cases into small regression tests you can run. Open my GitHub page and choose Follow, or use RSS for new articles.</p></div>
+<div class="actions"><a class="btn" href="https://github.com/dkupratis-debug">Follow Dave on GitHub ↗</a><a href="/dave/#rss">Subscribe by RSS</a></div>
+</aside>
+<footer class="wrap"><a href="/support-engineer/">Support engineering</a><a href="/">Portfolio</a><a href="/journal/">All articles</a><a href="/dave/feed.xml">RSS feed</a></footer>
+</body>
+</html>

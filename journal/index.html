@@ -37,6 +37,10 @@
 <p>I write about bugs I can reproduce. Each guide includes a Python example, the output to expect and a test you can change.</p>
 </div>
 <article class="feature">
+<div class="chart" role="img" aria-label="Customer requested Urgent. The rule suggested Low. An agent chose High. After a rerun the queue should still say High."><div aria-hidden="true"><div class="legend"><span>Ticket priority</span><span>Fictional example</span></div><div class="sequence"><span>Urgent</span> → <span>Low</span> → <span>High</span></div><div class="finding"><b>High</b> stays in the queue</div></div></div>
+<div><p class="tag">One Bug, One Test <span>·</span> 01 <span>·</span> <time datetime="2026-12-18">Dec 18, 2026</time></p><h2><a href="/journal/triage-rerun/">What should survive a triage rerun?</a></h2>
+<p>The queue still says High after a rerun. A test can pass while the ticket loses the priority the customer asked for. Here’s how to catch that mistake.</p><span class="read" aria-hidden="true">Try the test →</span></div></article>
+<article class="feature">
 <div class="chart tests" role="img" aria-label="Recorded Playwright runs on the same commit. All 12 tests passed in the first run. Nine passed in the second and three checkout tests were absent."><div aria-hidden="true"><div class="legend"><span>Chromium</span><span>Both passed</span></div><div class="row"><b>12 / 12</b><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div><div class="row"><b>9 / 9</b><i>✓</i><i>✓</i><i class="gap">−</i><i class="gap">−</i><i class="gap">−</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div><div class="finding"><b>3</b> checkout tests missing</div></div></div>
 <div><p class="tag">QA automation <span>·</span> <time datetime="2026-12-14">Dec 14, 2026</time></p><h2><a href="/journal/missing-tests/">How to Detect Missing Playwright Tests in CI</a></h2>
 <p>Two Chromium runs passed. The second finished 6.66 seconds faster because I excluded checkout. Compare test IDs in Python to see what the green build missed.</p><span class="read" aria-hidden="true">Try the example →</span></div></article>
