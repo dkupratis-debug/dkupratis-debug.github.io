@@ -70,6 +70,18 @@
   accent-color: var(--lab-accent);
   cursor: pointer;
 }
+.transport > div { min-width: 0; container-type: inline-size; }
+@container (max-width: 15rem) {
+  .transport .times {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+  }
+  .times span { justify-self: center; white-space: nowrap; }
+  .times span:first-child { justify-self: start; }
+  .times span:last-child { justify-self: end; }
+  .times span:nth-child(even) { margin-top: 1.45em; }
+}
 .times {
   display: flex;
   justify-content: space-between;

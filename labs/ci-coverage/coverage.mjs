@@ -5,12 +5,28 @@ const labels = { missing: '− Missing', added: '+ Added', shared: '= Shared' };
 const origins = {
   sample: 'Recorded Chromium runs',
   restored: 'Simulation · checkout included',
+  swap: 'Simulation · new cart tests',
   custom: 'Your test lists',
 };
 const notes = {
-  sample: 'The candidate has no results for the missing checks. Review the suite filter before relying on this run.',
-  restored: 'This simulation adds the three checkout IDs back to the list. No tests were executed.',
+  sample: 'The second run has no checkout results. Check the suite filter before relying on this build.',
+  restored: 'All three checkout IDs are back. Both lists now cover the same tests. No tests were executed.',
+  swap: 'Three fictional cart tests bring the total back to 12. Order completion, first name and postal code still have no results. No tests were executed.',
   custom: 'This comparison checks ID membership only. Matching lists tell you nothing about pass rates or code coverage.',
+};
+// Only the demo uses these illustrative IDs. The saved runs stay unchanged.
+const scenarios = {
+  sample,
+  restored: { baseline: sample.baseline, candidate: sample.baseline },
+  swap: {
+    baseline: sample.baseline,
+    candidate: [
+      sample.candidate,
+      'demo.cart::test_empty_cart[chromium]',
+      'demo.cart::test_cart_subtotal[chromium]',
+      'demo.cart::test_cart_survives_reload[chromium]',
+    ].join('\n'),
+  },
 };
 let current;
 
@@ -34,18 +50,19 @@ function renderRows() {
   byId('ids').replaceChildren(rows);
 }
 
-function renderTracks(rows) {
+function renderTracks(rows, previous) {
   // Match columns by ID. Large lists keep a compact overview and a complete list below.
   const preview = rows.slice(0, 32);
   for (const [track, absent] of [['baseline-track', 'added'], ['candidate-track', 'missing']]) {
-    byId(track).replaceChildren(...preview.map(({ state }) => {
+    byId(track).replaceChildren(...preview.map(({ id, state }) => {
       const cell = document.createElement('span');
       cell.className = state === absent ? 'gap' : state;
+      if (previous?.get(id) === state) cell.className += ' steady';
       return cell;
     }));
   }
   const label = rows.length > preview.length ? 'First 32 IDs shown. ' : '';
-  byId('key').textContent = label + 'Each column is one test. Dashed slots mark absent IDs.';
+  byId('key').textContent = label + 'One test per column. Dashed slots mark absent IDs.';
 }
 
 function setEditing(editing) {
@@ -66,6 +83,8 @@ function setEditing(editing) {
 }
 
 function show(origin, { baseline, candidate }, result = compareIds(baseline, candidate)) {
+  const previous = current && current.origin !== 'custom' && origin !== 'custom'
+    ? new Map(current.result.rows.map(row => [row.id, row.state])) : null;
   current = { origin, baseline, candidate, result };
   const { before, after, rows, missing, added, shared } = result;
   byId('origin').textContent = origins[origin];
@@ -74,26 +93,27 @@ function show(origin, { baseline, candidate }, result = compareIds(baseline, can
     : 'No checks missing';
   byId('counts').textContent = `${shared} shared · ${added} added · ${missing} missing`;
   byId('selection-note').textContent = notes[origin];
-  byId('before').textContent = origin === 'sample' ? `${before} passed` : `${before} IDs`;
-  byId('after').textContent = origin === 'sample' ? `${after} passed` : `${after} IDs`;
-  byId('simulate').hidden = origin === 'custom';
+  const total = count => origin === 'sample' ? `${count} passed` : `${count} ${count === 1 ? 'ID' : 'IDs'}`;
+  byId('before').textContent = total(before);
+  byId('after').textContent = total(after);
+  byId('scenarios').hidden = origin === 'custom';
+  byId('swap').textContent = origin === 'swap' ? 'Show recorded runs' : 'Try 3 new cart tests';
   byId('simulate').textContent = origin === 'restored' ? 'Show recorded runs' : 'What if checkout ran too?';
   byId('shared').checked = false;
   byId('shared').disabled = shared === 0;
-  renderTracks(rows);
+  renderTracks(rows, previous);
   renderRows();
   setEditing(false);
 }
 
 byId('shared').addEventListener('change', renderRows);
-byId('simulate').addEventListener('click', () => {
-  if (current.origin === 'sample') {
-    show('restored', { baseline: sample.baseline, candidate: sample.baseline });
-  } else {
-    show('sample', sample);
-  }
-  byId('notice').textContent = `${origins[current.origin]}. ${byId('verdict').textContent}.`;
-});
+for (const [id, scenario] of [['simulate', 'restored'], ['swap', 'swap']]) {
+  byId(id).addEventListener('click', () => {
+    const next = current.origin === scenario ? 'sample' : scenario;
+    show(next, scenarios[next]);
+    byId('notice').textContent = `${origins[next]}. ${byId('after').textContent} in the candidate. ${byId('counts').textContent}.`;
+  });
+}
 byId('edit').addEventListener('click', () => setEditing(byId('editor').hidden));
 byId('reset').addEventListener('click', () => {
   show('sample', sample);

@@ -13,15 +13,56 @@
   gap: .5rem;
 }
 
+.lab-shell { overflow-wrap: anywhere; gap: 1rem; padding-top: clamp(1rem, 2vw, 1.75rem); }
 .lab-shell > header { padding-block: clamp(1.2rem, 2.4vw, 2rem); }
 .lab-shell > header > p:last-child { max-width: 70ch; }
+.railway { display: none; }
+@media (min-width: 51rem) {
+  .lab-shell > header { padding-right: 43%; overflow: hidden; }
+  .railway {
+    position: absolute;
+    display: block;
+    right: 0;
+    bottom: 0;
+    width: 45%;
+    pointer-events: none;
+    mask-image: linear-gradient(to right, transparent, black 35%), linear-gradient(transparent, black 30%);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 51rem) and (prefers-reduced-motion: no-preference) {
+  .local-train { animation: pull-in 4.5s ease-out both; }
+  .steam { animation: drift 1.45s ease-in-out 3; transform-origin: 314px 143px; }
+  @keyframes pull-in { from { transform: translateX(-100px); } }
+  @keyframes drift { 50% { transform: scale(1.22, 1.12); opacity: .3; } }
+}
 .lab-shell h1 { font-size: clamp(2.5rem, 6.5vw, 4.8rem); }
 .lab-shell h2 { font-size: clamp(2rem, 3.8vw, 3.35rem); margin-bottom: .6rem; }
 .lab-shell h3 { margin: 0; font-size: 1.1rem; }
 #verdict { scroll-margin-block: 6rem; }
 #notice, #error, #counts, #key { margin: 0; }
-#notice:empty, #error:empty { display: none; }
+#notice:empty { position: absolute; }
+#error:empty { display: none; }
 #notice, #counts { color: var(--mint); }
+#selection-note { color: var(--lab-muted); margin: 0 0 1rem; max-width: 80ch; }
+.scenarios {
+  display: grid;
+  container-type: inline-size;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  max-width: 30rem;
+  margin-top: 1rem;
+}
+.scenarios .lab-button { padding-inline: .5rem; font-size: .94rem; text-wrap: balance; }
+/* Reserve space for both labels so switching scenarios doesn't move the chart. */
+@container (max-width: 27rem) {
+  .scenarios .lab-button { min-height: calc(2.5em + 1.2rem + 2px); }
+}
+@container (max-width: 18rem) {
+  .scenarios .lab-button { min-height: calc(3.75em + 1.2rem + 2px); }
+}
+#swap { color: var(--sky); border-color: var(--sky); }
+#download { font-size: .9rem; }
 #error { color: var(--apricot); margin-bottom: 1rem; }
 #counts, .track, #ids span { font: 650 .88rem/1.5 var(--lab-mono); }
 #rules, #no-changes { color: var(--lab-muted); }
@@ -37,8 +78,10 @@
 }
 
 .overview > *, .fields > * { min-width: 0; }
+.overview { align-items: start; }
 .tracks {
   display: grid;
+  container-type: inline-size;
   gap: .9rem;
   background: var(--lab-input);
   border: 1px solid var(--lab-line);
@@ -47,6 +90,9 @@
 }
 
 .track { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem; }
+@container (max-width: 11rem) {
+  .track { grid-template-columns: minmax(0, 1fr); }
+}
 .track strong, .shared span { color: var(--mint); }
 .track div {
   display: flex;
@@ -57,6 +103,10 @@
 
 .track div span {
   flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  color: var(--lab-input);
+  font: bold min(.95rem, 5cqi)/1 var(--lab-mono);
   min-width: 0;
   border-radius: .2rem;
   background: var(--mint);
@@ -64,19 +114,26 @@
 
 .track div .missing { background: var(--apricot); }
 .track div .added { background: var(--sky); }
+.track div .missing::after { content: "−"; }
+.track div .added::after { content: "+"; }
+@container (max-width: 26rem) {
+  .track div:has(> span:nth-child(16)) span::after { content: none; }
+}
 .track div .gap { background: #253343; border: 1px dashed #b6c5cf; }
 
 @media (prefers-reduced-motion: no-preference) {
   .track div span { animation: arrive .45s ease-out backwards; transform-origin: left; }
   #candidate-track span { animation-delay: .18s; }
   #candidate-track .gap { animation-delay: .42s; }
+  .track div span.steady { animation: none; }
   @keyframes arrive {
     from { opacity: 0; transform: scaleX(.3); }
     to { opacity: 1; transform: scaleX(1); }
   }
 }
 
-.review-head { padding: .6rem 0; border-top: 1px solid var(--lab-line); }
+.review-head { padding: .8rem 0; border-top: 1px solid var(--lab-line); }
+.review-head h3 { margin-right: auto; }
 .review-head label {
   display: inline-flex;
   align-items: center;
@@ -102,16 +159,51 @@
 #ids code { color: var(--lab-ink); overflow-wrap: anywhere; font-size: .9rem; white-space: pre-wrap; }
 .missing span { color: var(--apricot); }
 .added span { color: var(--sky); }
+.lab-reading p { margin: .5rem 0; }
+.lab-next a {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: .5rem;
+  gap: .4rem;
+  font-weight: 650;
+}
 textarea { display: block; width: 100%; margin-top: .5rem; font: .88rem/1.6 var(--lab-mono); }
 
-@media (min-width: 50rem) {
+@media (min-width: 45rem) {
   .overview { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+}
+@media (min-width: 50rem) {
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (min-width: 36rem) and (max-width: 59rem) {
+  .lab-shell > nav.lab-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lab-shell > nav.lab-nav a {
+    margin: 0;
+    padding-inline: .3rem;
+    justify-content: center;
+    text-align: center;
+    font-size: .78rem;
+  }
+  .lab-shell > nav.lab-nav .lab-follow:nth-child(odd) { grid-column: span 2; }
+}
+@media (max-width: 45rem) {
+  .lab-shell { gap: .7rem; }
+  .lab-shell > header { padding-block: 1rem; margin: 0; }
+  .lab-shell > header > p:last-child { margin-top: .65rem; line-height: 1.4; }
+  .lab-shell h1 { font-size: clamp(2rem, 10vw, 3.4rem); }
+  .lab-kicker { margin-bottom: .45rem; }
+  .overview { gap: .9rem; margin-bottom: .8rem; }
+  .tracks { gap: .65rem; }
+  #edit-actions { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: .6rem; }
+  #edit-actions .secondary { font-size: .85rem; padding-inline: .3rem; }
+}
 @media (max-width: 32rem) {
   #ids li { grid-template-columns: minmax(0, 1fr); }
-  .lab-actions button { width: 100%; }
+  #download { width: 100%; }
+  .scenarios .lab-button { font-size: .875rem; }
   .track { font-size: .8rem; }
   .track div { gap: 2px; }
 }

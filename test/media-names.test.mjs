@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 
@@ -14,7 +15,7 @@ function htmlFiles(dir, out = []) {
   return out;
 }
 
-const pages = htmlFiles(new URL(".", root).pathname).map(path => ({
+const pages = htmlFiles(fileURLToPath(root)).map(path => ({
   path,
   html: readFileSync(path, "utf8"),
 }));
@@ -30,6 +31,29 @@ test("every image has an alt attribute and meaningful pictures are described", (
   assert.match(home, /alt="A model locomotive in a Colorado mountain rail yard at dusk"/);
   assert.match(home, /alt="Illustrated railroad dispatch studio"/);
   assert.match(home, /alt="Side elevation of a center-cab model switcher showing its cab, wheel trucks and headlight"/);
+});
+
+test("adjacent project cards reserve space and use the same responsive screenshot sizes", () => {
+  const home = readFileSync(new URL("index.html", root), "utf8");
+  const shots = [...home.matchAll(/<a class="project-image"[^>]+>\s*<img ([^>]+)>/g)]
+    .map(match => Object.fromEntries(Array.from(match[1].matchAll(/(\w+)="([^"]+)"/g), entry => [entry[1], entry[2]])));
+  const invoice = shots.find(image => image.src.endsWith("/invoice-reconciliation.png"));
+  const status = shots.find(image => image.src.endsWith("/status-monitor.webp"));
+  assert.equal(shots.length, 3);
+  for (const image of shots) {
+    assert.equal(image.loading, "lazy");
+    assert.equal(image.fetchpriority, "low");
+    assert.ok(Number(image.width) > 0 && Number(image.height) > 0);
+    assert.match(image.sizes, /^auto, \((?:min|max)-width: \d+rem\) [^,]+, .+, calc\(.+\)$/);
+    for (const item of image.srcset.split(",")) {
+      const [url, width] = item.trim().split(/\s+/);
+      assert.match(url, /^\/assets\/img\//);
+      assert.match(width, /^\d+w$/);
+      assert.ok(readFileSync(new URL("." + url, root)).length > 0);
+    }
+  }
+  assert.match(status.sizes, /\/ 3\)$/);
+  assert.equal(status.sizes, invoice.sizes);
 });
 
 test("animated scenes are named images and decorative icons stay hidden", () => {
@@ -48,7 +72,7 @@ test("animated scenes are named images and decorative icons stay hidden", () => 
     assert.equal(named && hidden, false, tag.slice(0, 80));
     if (named) assert.match(tag, /aria-label="[^"]+"/);
   }
-  const lab = pages.find(page => page.path.endsWith("labs/signal-replay/index.html")).html;
+  const lab = pages.find(page => page.path.endsWith(join("labs", "signal-replay", "index.html"))).html;
   const scene = lab.match(/<svg class="scene"[^>]*>/)[0];
   assert.match(scene, /role="img"/);
   assert.match(scene, /aria-label="Animated signal lamp and train on a trestle\. Each check moves the train one stop\."/);
@@ -64,7 +88,16 @@ test("videos and their playback controls have accessible names", () => {
   assert.match(home, /id="yard-motion" aria-label="Pause scenery"/);
   assert.match(home, /id="play-tour" aria-label="Play tour"/);
   assert.match(home, /id="workbench-toggle" aria-controls="workbench-animation"[^>]*>Play animation</);
-  const lab = pages.find(page => page.path.endsWith("labs/signal-replay/index.html")).html;
+  const lab = pages.find(page => page.path.endsWith(join("labs", "signal-replay", "index.html"))).html;
   assert.match(lab, /id="play">Play</);
   assert.match(lab, /id="cursor" type="range" aria-label="Replay time in UTC"/);
+});
+
+test("screenshot commands start with the visible action and name the project", () => {
+  const home = pages.find(page => page.html.includes("<video")).html;
+  const links = [...home.matchAll(/<a class="project-image"[^>]*data-project-title="([^"]+)"[^>]*aria-label="([^"]+)"[^>]*>[\s\S]*?class="image-action"[^>]*>(\w+)/g)];
+  assert.equal(links.length, 3);
+  for (const [, project, name, visible] of links) {
+    assert.equal(name, `${visible} ${project} screenshot`);
+  }
 });

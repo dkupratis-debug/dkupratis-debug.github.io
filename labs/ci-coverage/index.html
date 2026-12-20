@@ -18,12 +18,59 @@
       <a href="/#labs">← Portfolio labs</a>
       <a href="https://github.com/dkupratis-debug/ci-regression-report/blob/bef981d3384a412dc64123065d3b153e62292c5d/examples/playwright/README.md">Recorded runs ↗</a>
       <a class="lab-notes" href="/dave/">Project notes</a>
+      <a href="/#contact">Contact Dave</a>
       <a class="lab-follow" href="https://github.com/dkupratis-debug">Follow Dave on GitHub <span aria-hidden="true">↗</span></a>
     </nav>
     <header>
+      <svg class="railway" viewBox="0 0 480 230" aria-hidden="true" focusable="false" preserveAspectRatio="xMaxYMax meet">
+        <defs>
+          <linearGradient id="dusk" x2="0" y2="1">
+            <stop stop-color="#192939"/><stop offset=".31" stop-color="#555477"/>
+            <stop offset=".56" stop-color="#c77972"/><stop offset=".75" stop-color="#ffc37e"/>
+          </linearGradient>
+          <radialGradient id="glow">
+            <stop stop-color="#ffe2a2"/><stop offset="1" stop-color="#ffb864" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="bent" width="36" height="48" patternUnits="userSpaceOnUse" y="181">
+            <path d="M3 0L0 48M33 0L36 48M3 0l32 34H1L33 0" fill="none" stroke="#101c2a" stroke-width="3"/>
+          </pattern>
+          <pattern id="pine" width="24" height="45" patternUnits="userSpaceOnUse" y="153">
+            <path fill="#152434" d="M0 42l6-21H3l6-19 6 19h-3l6 21zm13 0 6-24 6 24z"/>
+          </pattern>
+        </defs>
+        <path fill="url(#dusk)" d="M0 0h480v230H0z"/>
+        <circle cx="309" cy="120" r="119" fill="url(#glow)"/>
+        <circle cx="309" cy="120" r="32" fill="#ffedb7"/>
+        <path fill="#ffebc5" d="M151 68h2v2h-2zM214 34h2v2h-2zM385 45h2v2h-2zM422 26h2v2h-2zM352 62h1v1h-1z"/>
+        <path fill="#835969" d="M0 113l72-26 39 22 65-40 24 27 13-7 52 32 30-13 18 18 34-16 35 17 52-30 46-4v137H0Z"/>
+        <path fill="#4d4b65" d="M0 149l74-51 77 25 73-58 16 22 9-4 48 51 41-17 33-38 16 12 31-35 37 37 25-13v150H0Z"/>
+        <path fill="#ffccaa" d="M151 123l73-58-9 29-6-8-22 23 2-10zm187-6 33-38-4 15-7-2zm49-26 31-35 22 22-20-10-6 16-3-9z"/>
+        <path fill="#2b394e" d="M0 124l98-27 63 29 50-13 83 37 59-25 26 4 72-37 29 9v129H0z"/>
+        <path fill="#1d3042" d="M0 144l107-24 130 39 25-3 42 12 95-31 81-15v108H0z"/>
+        <path fill="#152434" d="M0 147l119 18 113 50 42-8 168-65 38 2v86H0z"/>
+        <path fill="url(#pine)" d="M77 153h105v34H77zm273 0h113v31H350z"/>
+        <path fill="url(#bent)" d="M108 181h288v49H108z"/>
+        <path stroke="#101c2a" stroke-width="5" d="M60 181H460"/>
+        <path stroke="#ffd09b" d="M67 178H451"/>
+        <g class="local-train">
+          <path fill="#0d1927" d="M139 172v-16h60v16h5v-16h60v16h4v-21h21v6h6v-4h6v4h9v-9h-2v-4h12v4h-2v9h5v12l8 5H139Z"/>
+          <path stroke="#0d1927" stroke-width="3" d="M137 155h64m1 0h64m-1-5h27"/>
+          <path stroke="#ffca80" stroke-width="7" stroke-dasharray="5 4" d="M144 162h51m14 0h51m13-5h14"/>
+          <path stroke="#d68e5d" stroke-width="1.7" d="M139 169h125m7 0h51"/>
+          <path stroke="#0d1927" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 12 1 27" d="M147 174h112"/>
+          <g fill="#101927" stroke="#d99560" stroke-width="1.5">
+            <circle cx="279" cy="172" r="6"/><circle cx="294" cy="172" r="6"/><circle cx="309" cy="172" r="6"/>
+          </g>
+          <path d="M279 173h30" stroke="#ffcb8c" stroke-width="2"/>
+          <circle cx="324" cy="160" r="18" fill="url(#glow)"/><circle cx="324" cy="160" r="2.7" fill="#fff7c8"/>
+          <path class="steam" fill="#ffe5cc" opacity=".58" d="M313 143c3-14-17-8-20-16-4-9-19-9-25-6-7-8-14-6-23-5 13 0 14 10 24 11 9 3 12 0 18 5 7 7 19 3 26 11Z"/>
+        </g>
+        <path fill="#101c2a" d="M0 150l152 36 90 44H0zm298 80 120-51 62-19v70z"/>
+        <path fill="#101c2a" d="M386 205l23-44h-9l17-30h-7l12-27 12 27h-6l16 30h-10l26 44zm44 6 21-55h-8l14-31h-5l12-35 12 35h-5l9 15v71z"/>
+      </svg>
       <p class="lab-kicker">QA automation · Playwright</p>
       <h1>CI Coverage Diff</h1>
-      <p>Both Chromium runs passed on the same commit. The second run deliberately excluded the checkout suite. Compare test IDs to see which checks disappeared.</p>
+      <p>Same commit, two passing Chromium runs. I left checkout out of the second run. Can you get back to 12 and still miss checkout?</p>
     </header>
     <noscript>Enable JavaScript to compare test IDs or follow the recorded runs link to inspect the results.</noscript>
     <div class="lab-actions" id="edit-actions" hidden>
@@ -36,6 +83,10 @@
           <p id="origin" class="lab-kicker"></p>
           <h2 id="verdict" tabindex="-1"></h2>
           <p id="counts"></p>
+          <div class="scenarios" role="group" aria-label="Try two ways to get back to 12 test IDs" id="scenarios">
+            <button class="lab-button" type="button" id="simulate">What if checkout ran too?</button>
+            <button class="lab-button secondary" type="button" id="swap">Try 3 new cart tests</button>
+          </div>
         </div>
         <div class="tracks">
           <div class="track"><span>Baseline</span><strong id="before"></strong><div aria-hidden="true" id="baseline-track"></div></div>
@@ -43,22 +94,18 @@
           <p class="lab-meta" id="key"></p>
         </div>
       </div>
-      <div class="lab-actions">
-        <button class="lab-button" type="button" id="simulate">What if checkout ran too?</button>
-        <button class="lab-button secondary" type="button" id="download">Download report (.txt)</button>
-      </div>
-      <p class="lab-meta" id="selection-note"></p>
+      <p id="selection-note"></p>
       <section aria-labelledby="review-title">
         <div class="review-head">
           <h3 id="review-title">Test IDs</h3>
           <label><input type="checkbox" id="shared"> Include shared IDs</label>
+          <button class="lab-button secondary" type="button" id="download">Download report (.txt)</button>
         </div>
         <ul id="ids" aria-label="Compared test IDs" tabindex="0"></ul>
         <p id="no-changes" hidden>Every ID appears in both lists. Select “Include shared IDs” to inspect them.</p>
       </section>
-      <p class="lab-meta lab-next"><a href="https://github.com/dkupratis-debug">Follow Dave on GitHub</a> for Playwright examples that catch missing tests in passing builds.</p>
     </section>
-    <p role="status" id="notice"></p>
+    <p role="status" id="notice" aria-atomic="true"></p>
     <section class="lab-panel" id="editor" aria-labelledby="editor-title" hidden>
       <h2 id="editor-title">Paste two test lists</h2>
       <p id="rules">Use one unique, case-sensitive test ID per line. Blank lines and outer whitespace are ignored. Each list allows up to 1,000 IDs and 120,000 characters. The comparison runs in this tab.</p>
@@ -70,6 +117,12 @@
       <p role="alert" id="error"></p>
       <button type="button" class="lab-button" id="compare">Compare test IDs</button>
     </section>
+    <aside class="lab-reading" aria-label="Related examples">
+      <p class="lab-meta lab-next">Both runs can have the same count and still cover different tests.
+        <a href="/journal/missing-tests/#example">Find the missing test in Python <span aria-hidden="true">→</span></a>
+      </p>
+      <p class="lab-meta"><a href="https://github.com/dkupratis-debug">Follow Dave on GitHub</a> for Playwright examples that catch missing tests in passing builds.</p>
+    </aside>
   </main>
 </body>
 </html>

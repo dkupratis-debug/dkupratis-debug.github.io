@@ -104,6 +104,19 @@
   if (animation && animationToggle && animationStatus) {
     var introObserver = null;
     var automaticPlayback = false;
+    var enoughVisible = false;
+
+    function syncIntro() {
+      if (!introObserver) return;
+      var allowed = enoughVisible && !document.hidden && !reduce.matches &&
+        !(navigator.connection && navigator.connection.saveData) && !animation.ended;
+      if (allowed && !automaticPlayback) {
+        startAnimation(true);
+      } else if (!allowed && automaticPlayback) {
+        automaticPlayback = false;
+        animation.pause();
+      }
+    }
 
     function updateAnimationLabel() {
       if (animation.ended) {
@@ -128,14 +141,21 @@
       if (introObserver) {
         introObserver.disconnect();
         introObserver = null;
+        document.removeEventListener("visibilitychange", syncIntro);
+        if (navigator.connection?.removeEventListener) navigator.connection.removeEventListener("change", syncIntro);
       }
     }
 
     animation.addEventListener("play", updateAnimationLabel);
     animation.addEventListener("pause", updateAnimationLabel);
-    animation.addEventListener("ended", updateAnimationLabel);
+    animation.addEventListener("ended", function () {
+      stopWatchingIntro();
+      automaticPlayback = false;
+      updateAnimationLabel();
+    });
     animationToggle.addEventListener("click", function () {
       stopWatchingIntro();
+      automaticPlayback = false;
       if (!animation.paused) {
         animation.pause();
         return;
@@ -146,17 +166,20 @@
 
     if (!prefersReduce() && !(navigator.connection && navigator.connection.saveData)) {
       introObserver = new IntersectionObserver(function (entries) {
-        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
-        stopWatchingIntro();
-        if (!document.hidden && !reduce.matches) startAnimation(true);
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        enoughVisible = entry.isIntersecting && entry.intersectionRatio >= 0.55;
+        syncIntro();
       }, { threshold: 0.55 });
+      document.addEventListener("visibilitychange", syncIntro);
+      if (navigator.connection?.addEventListener) navigator.connection.addEventListener("change", syncIntro);
       introObserver.observe(animation);
     }
     if (reduce.addEventListener) {
       reduce.addEventListener("change", function () {
         if (!reduce.matches) return;
+        syncIntro();
         stopWatchingIntro();
-        if (automaticPlayback) animation.pause();
       });
     }
   }
@@ -240,14 +263,47 @@
   }
 
   if (document.getElementById("tour-nav")) {
-    import("./tour.mjs?v=93c0c601d8c5").then(function (module) { module.mountTour(); }).catch(function () {
+    import("./tour.mjs?v=be6c43c77bfb").then(function (module) { module.mountTour(); }).catch(function () {
       // Existing demo links and the project index work without the optional tour.
     });
     addWeather(document.getElementById("snow"), document.getElementById("yard-motion"));
     var motion = document.getElementById("train-motion");
     var train = document.querySelector(".sunset");
+    // Keep the landscape beside the introduction even when the two columns stack.
+    // Move the one scene, so reading order and keyboard order follow its controls.
+    var landscape = train.closest(".sunset-stage");
+    var shortcuts = document.querySelector("#tour-intro .hero-shortcuts");
+    var tourBar = document.getElementById("tour-nav");
+    var compact = window.matchMedia("(max-width: 51rem)");
+    function placeLandscape() {
+      var next = compact.matches ? shortcuts : tourBar;
+      if (!next || landscape.nextElementSibling === next) return;
+      var parent = next.parentNode;
+      var focused = landscape.contains(document.activeElement) && document.activeElement;
+      if (typeof parent.moveBefore === "function") {
+        parent.moveBefore(landscape, next);
+      } else {
+        parent.insertBefore(landscape, next);
+        if (focused) focused.focus({ preventScroll: true });
+      }
+    }
+    placeLandscape();
+    if (compact.addEventListener) compact.addEventListener("change", placeLandscape);
+
+    // Scrolling back into view must respect a visitor's explicit pause.
+    if (window.IntersectionObserver) {
+      var viewOfTrain = new IntersectionObserver(function (entries) {
+        var latest = entries[entries.length - 1];
+        landscape.classList.toggle("offscreen", !latest.isIntersecting);
+      });
+      viewOfTrain.observe(landscape);
+    }
+
     var stopped = false;
     function syncTrain() {
+      if (reduce.matches && document.activeElement === motion) {
+        document.getElementById("animas-evening")?.focus({ preventScroll: true });
+      }
       motion.hidden = reduce.matches;
       train.classList.toggle("running", !reduce.matches && !document.hidden && !stopped);
       motion.title = stopped ? "Resume train" : "Pause train";
@@ -260,6 +316,9 @@
     syncTrain();
   }
 
+  var menuButton = document.getElementById("portfolio-menu");
+  var menuLinks = document.getElementById("portfolio-links");
+
   // Build the index from the visible work so a new project never needs a second listing.
   var finder = document.getElementById("finder");
   if (finder && typeof finder.showModal === "function") {
@@ -271,9 +330,22 @@
     var count = document.getElementById("match-count");
 
     function searchText(value) {
-      return value.toLowerCase().replace(/[\s_-]+/g, " ").trim()
+      return value.toLowerCase().replace(/[\s_\-\u2010-\u2014]+/g, " ").trim()
         .replace(/\bcyber security\b/g, "cybersecurity")
-        .replace(/\bback end\b/g, "backend");
+        .replace(/\bback end\b/g, "backend")
+        .replace(/\bcontinuous integration\b/g, "ci")
+        .replace(/\bts\b/g, "typescript")
+        .replace(/\bjs\b/g, "javascript")
+        .replace(/\bapis\b/g, "api")
+        .replace(/\bincidents\b/g, "incident")
+        .replace(/\blogs\b/g, "log")
+        .replace(/\btests\b/g, "test");
+    }
+
+    function includesTerm(text, term) {
+      // "incident" is not CI, and JSONL is a different format from JSON.
+      if (["ci", "qa", "ai", "json"].includes(term)) return text.split(/[^a-z0-9]+/).includes(term);
+      return text.includes(term);
     }
 
     // Match the actual repository, not a mention of its name in a URL or label.
@@ -291,34 +363,50 @@
       technologies.get(repo).push(name);
     });
 
-    // Keep job-search terminology tied to projects that demonstrate it.
+    // Search by the problem shown in a project, even when its name uses different words.
+    // Identify labs by heading so a link can point to any host or a specific case.
     var projectTerms = new Map([
-      ["api-test-suite", "api testing api tests contract testing"],
-      ["ticket-triage-service", "backend"],
-      ["status-monitor", "backend"],
-      ["flaskappenhanced", "backend"]
+      ["project-api-test-suite", "API regression testing contract JSON CI"],
+      ["ticket-triage", "backend REST API regression testing"],
+      ["status-monitor-project", "backend uptime monitoring incident response"],
+      ["project-flaskappenhanced", "backend JSON"],
+      ["project-playwright-qa-demo", "browser testing"],
+      ["ci-regression-report", "Playwright testing JSON"],
+      ["name-ci-coverage", "Playwright testing"],
+      ["project-log-watcher", "log monitoring"],
+      ["incident-timeline", "incident response"],
+      ["name-incident-timeline", "incident response timeline"],
+      ["name-signal-replay", "uptime monitoring incident response"],
+      ["name-json", "API regression testing JSON example payload"]
     ]);
     var index = Array.from(document.querySelectorAll(
       ".lab-route, .project-card[id], .studio-security-item[id], .studio-archive-item[id]"
     )).map(function (item) {
       var lab = item.matches(".lab-route");
       var group = lab ? "Interactive labs" : item.closest("section[aria-labelledby]").querySelector("h2").textContent.trim();
-      var name = item.querySelector("h3").textContent.trim();
+      var heading = item.querySelector("h3");
+      var id = lab ? heading.id : item.id;
+      var name = heading.textContent.trim();
       var repo = Array.from(item.querySelectorAll("a[href]"), repository).find(Boolean) || "";
       var stack = technologies.get(repo) || [];
+      var subject = searchText([name, repo, ...stack, projectTerms.get(id)].join(" "));
       return {
+        id: id,
         name: name,
         group: group,
         title: searchText(repo || name),
-        keywords: searchText([group, repo, item.textContent, ...stack, projectTerms.get(repo)].join(" ")),
+        subject: subject,
+        keywords: searchText([group, subject, item.textContent].join(" ")),
         url: lab ? item.getAttribute("href") : "#" + item.id
       };
     });
     // The portfolio itself is the HTML and CSS example in the developer stack.
     index.push({
+      id: "portfolio-source",
       name: "Portfolio website",
       group: "Developer stack",
       title: "portfolio website",
+      subject: "portfolio website",
       keywords: searchText(["portfolio website dkupratis-debug.github.io", ...(technologies.get("dkupratis-debug.github.io") || [])].join(" ")),
       url: "#portfolio-source"
     });
@@ -326,15 +414,16 @@
     // Each list starts with the example shown in the finder. Search stays local.
     var roles = [
       { name: "software engineering", hash: "#role-software", aliases: ["software engineer", "software developer"],
-        projects: ["#ticket-triage", "#invoice-reconciliation", "#status-monitor-project", "#project-flaskappenhanced"] },
-      { name: "qa automation", hash: "#role-qa", aliases: ["qa engineer", "quality assurance", "test automation", "sdet"],
-        projects: ["#ci-regression-report", "#project-playwright-qa-demo", "#project-api-test-suite", "#project-support-qa-toolkit"] },
+        projects: ["ticket-triage", "invoice-reconciliation", "status-monitor-project", "project-flaskappenhanced", "name-json"] },
+      { name: "qa automation", hash: "#role-qa",
+        aliases: ["qa engineer", "quality assurance", "test automation", "sdet", "automated test", "automated testing", "automation testing", "automated qa"],
+        projects: ["ci-regression-report", "project-playwright-qa-demo", "project-api-test-suite", "project-support-qa-toolkit", "name-ci-coverage", "name-json"] },
       { name: "support engineering", hash: "#role-support", aliases: ["support engineer", "technical support"],
-        projects: ["#status-monitor-project", "#ticket-triage", "#project-log-watcher", "#project-support-qa-toolkit"] },
+        projects: ["status-monitor-project", "ticket-triage", "project-log-watcher", "project-support-qa-toolkit", "name-signal-replay", "name-incident-timeline"] },
       { name: "defensive security", hash: "#role-security", aliases: ["cybersecurity", "security", "security engineer", "cybersecurity analyst"],
-        projects: ["#access-review-diff", "/labs/recovery-review/", ...index.filter(function (item) {
-          return item.group === "Defensive security" && item.url !== "#access-review-diff";
-        }).map(function (item) { return item.url; })] }
+        projects: ["access-review-diff", "name-recovery", ...index.filter(function (item) {
+          return item.group === "Defensive security" && item.id !== "access-review-diff";
+        }).map(function (item) { return item.id; })] }
     ];
     var picks = Array.from(document.querySelectorAll("#finder [data-role-query]"));
     var examples = Array.from(document.querySelectorAll("#finder [data-focus-role]"));
@@ -381,7 +470,7 @@
     });
     index.forEach(function (item) {
       roles.forEach(function (role) {
-        if (role.projects.includes(item.url)) {
+        if (role.projects.includes(item.id)) {
           item.keywords += " " + [role.name, ...role.aliases].join(" ");
         }
       });
@@ -394,10 +483,18 @@
       var phrase = searchText(query.value);
       var role = roleFor(phrase);
       var terms = phrase.split(" ");
-      var apiTesting = phrase === "api testing" || phrase === "api tests";
       var access = terms.includes("access");
+      // Exact names win. Then prefer titles and subjects to incidental mentions in card copy.
+      function rank(item) {
+        if (role) return role.projects.indexOf(item.id);
+        if (!phrase || item.title === phrase) return 0;
+        if (item.title.startsWith(phrase + " ")) return 1;
+        if (terms.some(function (t) { return item.title.split(" ").includes(t); })) return 2;
+        if (terms.every(function (t) { return includesTerm(item.subject, t); })) return 3;
+        return 4;
+      }
       var filtered = index.map(function (item) {
-        if (item.url !== "/labs/recovery-review/" || (!access && !terms.includes("restore"))) return item;
+        if (item.id !== "name-recovery" || (!access && !terms.includes("restore"))) return item;
         var name = access ? "Access Review Diff" : "Restore Drill";
         return {
           ...item,
@@ -406,24 +503,28 @@
           url: item.url + (access ? "#access" : "#files")
         };
       }).filter(function (item) {
-        return (!category.value || item.group === category.value) &&
-          (role ? role.projects.includes(item.url) : terms.every(function (term) { return item.keywords.includes(term); }));
+        if (category.value && item.group !== category.value) return false;
+        if (role) return role.projects.includes(item.id);
+        // A report download alone does not make a project a JSON example.
+        // Keep report labels searchable with a category or a qualifying term.
+        var text = phrase === "json" && !category.value ? item.subject : item.keywords;
+        return terms.every(function (term) { return includesTerm(text, term); });
       }).sort(function (a, b) {
-        if (role) return role.projects.indexOf(a.url) - role.projects.indexOf(b.url);
-        if (apiTesting) return Number(b.url === "#project-api-test-suite") - Number(a.url === "#project-api-test-suite");
-        return Number(b.title === phrase) - Number(a.title === phrase);
+        return rank(a) - rank(b);
       });
       picks.forEach(function (button) {
         button.setAttribute("aria-pressed", String(button.dataset.roleQuery.toLowerCase() === role?.name));
       });
       examples.forEach(function (example) {
         example.hidden = example.dataset.focusRole.toLowerCase() !== role?.name ||
-          filtered[0]?.url !== role?.projects[0];
+          filtered[0]?.id !== role?.projects[0];
       });
       // A forwarded link opens the complete list for a role, without private search text.
       setRoleLink(!category.value && examples.some(function (example) { return !example.hidden; }) ? role : null);
-      if (role && linkedRole() && location.hash !== role.hash) {
-        history.replaceState(history.state, "", role.hash);
+      if (linkedRole() && location.hash !== shareableRole?.hash) {
+        // Keep the query string. Never put a visitor's free-form search in a URL.
+        const nextUrl = shareableRole ? shareableRole.hash : location.pathname + location.search;
+        history.replaceState(history.state, "", nextUrl);
       }
       results.replaceChildren();
       filtered.forEach(function (item) {
@@ -438,8 +539,17 @@
       });
       results.scrollTop = 0;
       clear.hidden = !query.value && !category.value;
-      count.textContent = filtered.length ? filtered.length + (filtered.length === 1 ? " match" : " matches") : "No matches. Try clearing the filters.";
+      count.disabled = !filtered.length;
+      count.textContent = filtered.length ? "Show " + filtered.length + (filtered.length === 1 ? " match" : " matches") : "No matches. Try clearing the filters.";
     }
+
+    // Reach the list even when a role's example fills the rest of a phone screen.
+    count.addEventListener("click", function () {
+      var first = results.querySelector("a");
+      if (!first) return;
+      first.focus({ preventScroll: true });
+      first.scrollIntoView({ block: "start", behavior: "instant" });
+    });
 
     function resetSearch() {
       query.value = "";
@@ -447,9 +557,28 @@
       search();
     }
 
-    function showFinder() {
-      resetSearch();
+    var roleOptions = document.getElementById("role-options");
+    var compactFinder = window.matchMedia("(max-height: 35rem), (max-width: 30rem)");
+    var queryHint = query.placeholder;
+    function fitFinder(showRoles) {
+      if (!roleOptions) return;
+      roleOptions.open = showRoles || !compactFinder.matches;
+      query.placeholder = compactFinder.matches ? "Try Flask or SDET" : queryHint;
+    }
+
+    function presentFinder() {
+      // Opening search collapses the phone menu. Restore a visible button on Escape.
+      if (menuButton && !menuButton.hidden && menuLinks?.contains(document.activeElement)) {
+        menuButton.focus({ preventScroll: true });
+      }
       finder.showModal();
+    }
+
+    function showFinder(showRoles) {
+      resetSearch();
+      fitFinder(showRoles === true);
+      presentFinder();
+      finder.scrollTop = 0;
     }
 
     function restoreRole() {
@@ -461,8 +590,9 @@
       var pick = picks.find(function (button) { return button.dataset.roleQuery.toLowerCase() === role.name; });
       category.value = "";
       query.value = pick?.dataset.roleQuery || role.name;
+      fitFinder(true);
       search();
-      if (!finder.open) finder.showModal();
+      if (!finder.open) presentFinder();
       finder.scrollTop = 0;
       pick?.focus({ preventScroll: true });
     }
@@ -481,16 +611,20 @@
         search();
       });
     });
+    function closeForLink(event) {
+      if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.target.closest("a")) {
+        finder.close();
+      }
+    }
     examples.forEach(function (example) {
-      example.addEventListener("click", function (event) {
-        if (event.target.closest("a") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) finder.close();
-      });
+      example.addEventListener("click", closeForLink);
     });
+    document.getElementById("finder-contact")?.addEventListener("click", closeForLink);
     var browseRoles = document.getElementById("browse-roles");
     if (browseRoles) {
       browseRoles.hidden = false;
       browseRoles.addEventListener("click", function () {
-        showFinder();
+        showFinder(true);
         picks[0]?.click();
         picks[0]?.focus();
       });
@@ -500,15 +634,16 @@
     openFinder.setAttribute("aria-keyshortcuts", "Control+k Meta+k /");
     openFinder.addEventListener("click", showFinder);
     document.getElementById("close-finder").addEventListener("click", function () { finder.close(); });
-    query.addEventListener("input", search);
+    query.addEventListener("input", function () {
+      fitFinder(false);
+      search();
+    });
     category.addEventListener("change", search);
     clear.addEventListener("click", function () {
       resetSearch();
       query.focus();
     });
-    results.addEventListener("click", function (event) {
-      if (event.target.closest("a") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) finder.close();
-    });
+    results.addEventListener("click", closeForLink);
     document.addEventListener("keydown", function (event) {
       if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey) return;
       var shortcut = event.key.toLowerCase() === "k" && event.ctrlKey !== event.metaKey;
@@ -587,6 +722,118 @@
       if (details.open) preview.appendChild(template.content.cloneNode(true));
     });
   });
+
+  // Without JavaScript the full list of links remains in the header.
+  if (menuButton && menuLinks) {
+    var narrowBar = window.matchMedia("(max-width: 59rem)");
+    function setMenu(open) {
+      menuButton.setAttribute("aria-expanded", String(open));
+    }
+    function fitMenu() {
+      var moveToLinks = !narrowBar.matches && document.activeElement === menuButton;
+      menuButton.hidden = !narrowBar.matches;
+      setMenu(narrowBar.matches && menuLinks.contains(document.activeElement));
+      if (moveToLinks) menuLinks.querySelector("a").focus({ preventScroll: true });
+    }
+    function dismissOutside(event) {
+      if (!menuButton.contains(event.target) && !menuLinks.contains(event.target)) setMenu(false);
+    }
+    menuButton.addEventListener("click", function () {
+      setMenu(menuButton.getAttribute("aria-expanded") !== "true");
+    });
+    menuLinks.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || menuButton.getAttribute("aria-expanded") !== "true") return;
+      setMenu(false);
+      menuButton.focus({ preventScroll: true });
+    });
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    if (narrowBar.addEventListener) narrowBar.addEventListener("change", fitMenu);
+    else if (narrowBar.addListener) narrowBar.addListener(fitMenu);
+    fitMenu();
+  }
+
+  // Mark the section in view. Leave the address alone while the reader scrolls.
+  var bar = document.querySelector(".site-bar");
+  var stops = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'), function (link) {
+    return { link: link, target: document.getElementById(link.hash.slice(1)) };
+  }).filter(function (item) { return item.target; });
+  if (bar && stops.length) {
+    var currentStop = null;
+    var markerFrame = 0;
+
+    function markSection() {
+      markerFrame = 0;
+      // Leave room for the page when large text wraps the navigation.
+      root.classList.toggle("tall-nav", bar.getBoundingClientRect().height > window.innerHeight * .4);
+      var atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+      var boundary = Math.max(bar.getBoundingClientRect().bottom, 0) + window.innerHeight * 0.2;
+      var next = null;
+      stops.forEach(function (item) {
+        if (item.target.getBoundingClientRect().top <= boundary) next = item.link;
+      });
+      if (atBottom && window.scrollY > 0) next = stops[stops.length - 1].link;
+      if (next === currentStop) return;
+      if (currentStop) currentStop.removeAttribute("aria-current");
+      currentStop = next;
+      if (next) next.setAttribute("aria-current", "location");
+    }
+    function scheduleMarker() {
+      if (!markerFrame) markerFrame = window.requestAnimationFrame(markSection);
+    }
+    window.addEventListener("scroll", scheduleMarker, { passive: true });
+    window.addEventListener("resize", scheduleMarker);
+    window.addEventListener("pageshow", scheduleMarker);
+    if ("ResizeObserver" in window) {
+      var pageSize = new ResizeObserver(scheduleMarker);
+      pageSize.observe(document.body);
+      pageSize.observe(bar);
+    }
+    scheduleMarker();
+  }
+
+  // Leave the river still off screen and honor the separate pause control on return.
+  var river = document.querySelector(".river-sky");
+  if (river && "IntersectionObserver" in window) {
+    var riverView = new IntersectionObserver(function (entries) {
+      var last = entries[entries.length - 1];
+      if (last) river.classList.toggle("offscreen", !last.isIntersecting);
+    });
+    riverView.observe(river);
+  }
+
+  // A local replay of the decision recorded by the priority regression test.
+  function mountPriority(root) {
+    if (!root) return;
+    var panel = root.querySelector(".trace-step");
+    var next = root.querySelector("#trace-next");
+    var message = root.querySelector("#trace-outcome");
+    var agent = root.querySelector(".decision-flow div:last-child strong");
+    var corrected = agent.textContent;
+    var step = 0;
+    var trace = [
+      ["reported", "The customer chose Urgent. The rule assigns Low for a typo.", "Set to High"],
+      ["corrected", "The agent chose High. Will the rule overwrite that choice?", "Rerun triage"],
+      ["retained", "Still High after the rerun. The original Urgent request stays on file.", "Start over"]
+    ];
+    function drawTrace() {
+      var frame = trace[step];
+      root.dataset.phase = frame[0];
+      agent.textContent = step ? corrected : "Pending";
+      message.textContent = frame[1];
+      next.textContent = frame[2];
+    }
+    next.addEventListener("click", function () {
+      step = (step + 1) % trace.length;
+      drawTrace();
+    });
+    drawTrace();
+    panel.hidden = false;
+  }
+  mountPriority(document.getElementById("priority-trace"));
 
   // One health check for the public ticket-triage demo. Failure, timeout, and
   // a CORS block all stay on the neutral label already in the page.

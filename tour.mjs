@@ -247,7 +247,6 @@ function mountComparison(byId) {
       else selected.delete(id);
       draw();
     },
-    hash: () => caseLink(key, selected.has(key)),
   };
 }
 
@@ -270,6 +269,7 @@ export function mountTour() {
   let timer;
   let playing = false;
   let copyTimer;
+  let copyRevision = 0;
 
   const checks = trace.map((observation, index) => {
     const tick = document.createElement("button");
@@ -341,6 +341,7 @@ export function mountTour() {
     byId("run-card").hidden = !home;
     project.hidden = home;
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.stop === stop)));
+    copyRevision++;
     clearTimeout(copyTimer);
     copy.querySelector("span").textContent = "Copy link";
     input.hidden = true;
@@ -363,7 +364,7 @@ export function mountTour() {
     }
     updateSample();
     if (writeUrl) {
-      const url = location.pathname + location.search + (home ? comparison.hash() : stopLink(stop, step));
+      const url = location.pathname + location.search + (home ? "#top" : stopLink(stop, step));
       history.replaceState(history.state, "", url);
     }
   }
@@ -423,12 +424,16 @@ export function mountTour() {
   copy.addEventListener("click", async () => {
     const url = new URL(location.pathname + stopLink(stop, step), location.origin).href;
     const label = copy.querySelector("span");
+    const revision = ++copyRevision;
     clearTimeout(copyTimer);
+    input.hidden = true;
     try {
       await navigator.clipboard.writeText(url);
+      if (revision !== copyRevision) return;
       label.textContent = "Copied";
       copyTimer = setTimeout(() => { label.textContent = "Copy link"; }, 2300);
     } catch {
+      if (revision !== copyRevision) return;
       input.hidden = false;
       input.value = url;
       input.focus();

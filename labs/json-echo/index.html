@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>JSON Echo Lab | When 200 hides a bug · David Kupratis</title>
+    <meta name="description" content="Compare two Flask responses in a browser simulation. Find out how a successful request lost false, then generate a Python regression test from your own JSON.">
+    <link rel="alternate" type="application/rss+xml" title="David Kupratis project notes" href="/dave/feed.xml">
+    <link rel="stylesheet" href="echo-lab.css">
+    <script src="echo-lab.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><a href="/#project-flaskappenhanced">← Portfolio</a><span><span aria-hidden="true">/</span> JSON Echo Lab</span></div>
+      <a class="follow" href="https://github.com/dkupratis-debug" rel="noreferrer">Follow Dave on GitHub ↗</a>
+    </header>
+    <main id="demo">
+      <h1><img width="1200" height="240" src="echo-valley.svg" alt="When 200 hides a bug. A Flask example from Durango, Colorado."></h1>
+      <noscript>Enable JavaScript to try the comparison. The old code turned false into an empty object. The corrected response keeps false.</noscript>
+      <div class="intro">
+        <h2>Can you spot the lost value?</h2>
+        <span id="mode">Worked example</span>
+      </div>
+      <p id="try-samples" hidden>Try <code>false</code> on its own, then try <code>{"ok":false}</code>. The old handler lost one of them. Can you see why?</p>
+      <section id="worked-example" aria-label="Recorded example">
+        <h3>Both requests succeeded</h3>
+        <p>For <code>false</code>, the old handler returned <code>{"received": {}}</code>. The proposed fix returns <code>{"received": false}</code>.</p>
+        <p>For <code>{"ok":false}</code>, both versions kept the value. A nonempty object never triggered the fallback. Open the Python test below to reproduce the difference.</p>
+      </section>
+      <div class="work" id="interactive" hidden>
+        <section class="editor" aria-labelledby="input-title">
+          <div class="line"><h3 id="input-title"><label for="input">Request body</label></h3><button type="button" id="reset" class="plain">Reset</button></div>
+          <div class="samples" role="group" aria-label="Pick a sample">
+            <button type="button">false</button>
+            <button type="button">0</button>
+            <button type="button">null</button>
+            <button type="button">""</button>
+            <button type="button">[]</button>
+            <button type="button">{"ok":false}</button>
+          </div>
+          <textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="hint error" rows="3">false</textarea>
+          <p id="hint">Use fictional JSON, up to 800 characters. The lab runs locally. The copied test includes your JSON.</p>
+          <p id="error" role="alert" hidden></p>
+          <button type="button" id="run" class="run">Show my Python test ↓</button>
+        </section>
+        <section class="results" aria-label="Response comparison">
+          <div class="line"><h3>Response</h3><span class="meta" id="source">Example</span></div>
+          <div id="responses">
+            <div class="box" id="old"><div class="line"><strong id="old-label">Old logic</strong><span></span></div><pre tabindex="0" role="region" aria-labelledby="old-label"></pre></div>
+            <div class="box" id="now"><div class="line"><strong id="expected-label">Expected</strong><span></span></div><pre tabindex="0" role="region" aria-labelledby="expected-label"></pre></div>
+          </div>
+          <p id="finding" role="status"></p>
+        </section>
+      </div>
+      <details id="python">
+        <summary>Turn this request into a Python test</summary>
+        <p>Save the test as <code>tests/test_my_echo.py</code> in <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced" rel="noreferrer">FlaskAppEnhanced</a>. Run it from the project folder with the development dependencies installed.</p>
+        <p>On the original handler, a test using <code>false</code> should fail. A test using <code>{"ok":false}</code> should pass.</p>
+        <div class="line"><span class="meta">pytest · Flask test client</span><button type="button" id="copy" hidden aria-describedby="hint">Copy test</button></div>
+        <p id="copied" role="status"></p>
+        <p>With your environment active, run <code>python -m pytest tests/test_my_echo.py</code>.</p>
+        <details id="powershell">
+          <summary>Run on Windows with PowerShell</summary>
+          <p>In the folder with <code>requirements-dev.txt</code>, open the test file.
+            <code class="command">notepad tests\test_my_echo.py</code></p>
+          <p>Paste the test and save it. Back in PowerShell, use the project’s <code>venv</code> to run it.
+            <code class="command">.\venv\Scripts\python.exe -m pytest tests\test_my_echo.py</code></p>
+        </details>
+        <p>Try <code>0.0</code> and <code>false</code>. Python treats them as equal, so the test compares JSON to catch a change in type. Inside an array or object, the preview may shorten <code>0.0</code> to <code>0</code>. The test uses the original JSON.</p>
+        <pre id="snippet" tabindex="0" role="region" aria-label="Python regression test">import json
+
+from app import create_app
+
+
+def test_my_echo():
+    client = create_app().test_client()
+    body = "false"
+    response = client.post("/api/echo", data=body, content_type="application/json")
+    expected = {"received": json.loads(body)}
+    assert response.status_code == 200
+    assert json.dumps(response.get_json(), sort_keys=True) == json.dumps(
+        expected, sort_keys=True
+    )
+</pre>
+      </details>
+      <details>
+        <summary>Why did a successful response lose data?</summary>
+        <p>The old handler used <code>request.get_json(silent=True) or {}</code>. Python replaced valid values such as <code>false</code>, <code>0</code>, <code>null</code> and <code>[]</code> with an empty object. A nonempty object such as <code>{"ok":false}</code> kept its contents.</p>
+        <p>The fix handles parsing errors separately. The test checks the response body too, so it catches a wrong value even when the server reports success. <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/d340e7720edb21d273e60724b501c476736c379b/app/__init__.py#L197-L202" rel="noreferrer">Read the original six lines</a>. This page simulates both results. Running the test against the original handler reproduces the failure.</p>
+        <p><strong>What the tests caught</strong> · Five of nine generated tests failed with the original handler. All nine passed in a local copy with the proposed fix.</p>
+      </details>
+      <aside class="next-example" aria-labelledby="next-title">
+        <h2 id="next-title">Which priority survives a rerun?</h2>
+        <p>A customer requests Urgent. An agent sets High. The rules suggest Low. Check that the rerun keeps both the agent’s correction and the original request.</p>
+        <a href="/journal/triage-rerun/#example">Try two Python assertions <span aria-hidden="true">→</span></a>
+      </aside>
+    </main>
+    <footer>Dave Kupratis · Durango, Colorado <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced" rel="noreferrer">Project on GitHub ↗</a>
+      <a href="/#contact">Contact Dave</a>
+      <span class="note-links"><a href="/dave/">More project notes</a> <span aria-hidden="true">·</span> <a href="/dave/#rss">Subscribe by RSS</a></span>
+    </footer>
+  </body>
+</html>

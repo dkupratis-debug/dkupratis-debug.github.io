@@ -39,6 +39,13 @@ body {
 }
 
 .lab-shell > * { min-width: 0; }
+.lab-shell { overflow-wrap: anywhere; }
+.lab-shell :is(button, select, textarea, input) { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 34rem) {
+  .lab-shell { padding-inline: min(1rem, 4vw); }
+  .lab-shell > header, .lab-shell .lab-panel { padding-inline: min(1rem, 4vw); }
+  .lab-shell .scenario-route ol { grid-template-columns: minmax(0, 1fr); }
+}
 
 .lab-shell > nav.lab-nav {
   display: flex;

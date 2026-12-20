@@ -36,6 +36,7 @@ PAGES = ("index.html", "404.html", FOLLOW_PAGE) + tuple(SCRIPTLESS_CSS)
 LAB_PAGES = (
     "labs/recovery-review/index.html",
     "labs/ci-coverage/index.html",
+    "labs/json-echo/index.html",
     "labs/signal-replay/index.html",
     "labs/incident-timeline/index.html",
     "labs/release-readiness/index.html",

@@ -42,7 +42,14 @@ class StackTests(unittest.TestCase):
             self.assertEqual(src, "/assets/stack/" + ids[i] + ".svg")
             self.assertIsNotNone(alt)
             self.assertEqual(alt, "")  # Adjacent text supplies the label.
-            if i >= 4:
+            if ids[i] in {"playwright", "pytest"}:
+                self.assertEqual(href, "https://github.com/dkupratis-debug/playwright-qa-demo/blob/"
+                                       "2bc10331dbb5084d280331838ef5af502be4007a/tests/test_checkout.py#L40-L77")
+            elif ids[i] in {"fastapi", "sqlalchemy"}:
+                target = {"fastapi": "routes.py#L72-L109", "sqlalchemy": "db.py#L27-L44"}[ids[i]]
+                self.assertEqual(href, "https://github.com/dkupratis-debug/ticket-triage-service/blob/"
+                                       "5a61969cb1eb6ef631dccbd27f8a20853c79fbdf/src/ticket_triage/" + target)
+            elif i >= 4:
                 self.assertRegex(href, r"^https://github\.com/dkupratis-debug/[\w.-]+/blob/main/")
 
     def test_icons_are_static_and_self_contained(self):

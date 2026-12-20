@@ -37,6 +37,8 @@ p { text-wrap: pretty }
 .lead { max-width: 45ch; color: var(--sub); font-size: clamp(1.05rem, 1.5vw, 1.2rem); margin: 1.3rem 0 1.65rem }
 .actions { font-weight: 700 }
 .role-actions { gap: .45rem 1.2rem }
+.role-contact { display: inline-flex; align-items: center; min-height: 2.75rem }
+.role-actions .resources { flex-basis: 100% }
 .resources { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.1rem; font-size: .94rem; font-weight: 650 }
 .resources a { display: inline-flex; align-items: center; gap: .22em; min-height: 2.75rem }
 .button { padding: .78rem 1.22rem; border-radius: 2rem; background: var(--green); color: white; text-decoration: none }
@@ -98,10 +100,14 @@ footer { background: var(--ink); color: var(--paper) }
   .mast .follow { padding: .44rem .58rem }
   .actions, .roles { gap: .9rem; font-size: .93rem }
   .button { padding: .75rem 1rem }
+  .role-actions { gap: .25rem .9rem }
   .roles { justify-content: start }
   .hero, .guide { padding-block: 1.85rem }
   .guide section { font-size: 1rem }
   ol li { padding-left: .18rem }
   .record { font-size: .95rem }
   dl div { gap: .2rem .7rem }
+}
+@media (max-width: 22rem) {
+  .role-contact .contact-name { display: none }
 }
