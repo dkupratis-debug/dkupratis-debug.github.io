@@ -189,6 +189,36 @@ test("all five labs offer a direct GitHub profile and discoverable project notes
   }
 });
 
+test("both comparison labs lead to a runnable Python example and back to the project feed", () => {
+  const page = path => readFileSync(new URL("../" + path + "/index.html", import.meta.url), "utf8");
+  const notes = page("dave");
+  const intro = notes.split('id="stories"')[0];
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  for (const [lab, slug, code] of [
+    ["json-echo", "triage-rerun", 'assert ticket["requested"] == "Urgent"'],
+    ["ci-coverage", "missing-tests", "def missing_ids("],
+  ]) {
+    const demo = page("labs/" + lab);
+    const article = page("journal/" + slug);
+    assert.ok(home.includes('href="/labs/' + lab + '/"'), lab);
+    assert.ok(intro.includes('href="/labs/' + lab + '/"'), "available even after feed renders");
+    assert.ok(demo.includes('href="/journal/' + slug + '/#example"'), lab);
+    const reading = demo.match(/<aside\b[^>]*>[\s\S]*?<\/aside>\s*<\/main>/)?.[0];
+    assert.ok(reading, "reading link follows the interactive area");
+    assert.ok(reading.includes('href="/journal/' + slug + '/#example"'), "example remains outside interactive sections");
+    assert.doesNotMatch(reading, /<[^>]+\shidden\b[=\s>]/, "reading link visible without scripts");
+    assert.ok(demo.includes('href="https://github.com/dkupratis-debug"'), lab);
+    assert.ok(demo.includes('href="/dave/"'), lab);
+    assert.ok(demo.includes('type="application/rss+xml" title="David Kupratis project notes" href="/dave/feed.xml"'), lab);
+    assert.ok(article.split('id="example"')[1].split("</section>")[0].includes(code), slug);
+    assert.ok(article.includes('href="/dave/#rss"'), slug);
+    assert.ok(article.includes('href="https://github.com/dkupratis-debug"'), slug);
+    assert.ok(feed.includes('https://dkupratis-debug.github.io/journal/' + slug + '/'), slug);
+  }
+  assert.ok(page("labs/json-echo").includes('href="/dave/#rss"'));
+  assert.ok(notes.includes('id="rss"') && notes.includes('href="./feed.xml"'));
+});
+
 test("project notes include static fallback links even when scripts are unavailable", () => {
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const html = readFileSync(new URL("../dave/index.html", import.meta.url), "utf8");

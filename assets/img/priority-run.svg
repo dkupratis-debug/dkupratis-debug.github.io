@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="tt-title tt-desc" lang="en">
+  <title id="tt-title">Ticket Triage Service · How a priority changes</title>
+  <desc id="tt-desc">A steam engine carries the sample ticket “Typo” past three signals. The customer requests Urgent. A rule suggests Low. An agent selects High. The original request remains Urgent, and rerunning triage keeps the agent’s High priority.</desc>
+  <defs>
+    <linearGradient id="tt-night" x2="0" y2="1">
+      <stop stop-color="#081624"/><stop offset=".44" stop-color="#122b41"/>
+      <stop offset=".72" stop-color="#30526a"/><stop offset="1" stop-color="#0c2134"/>
+    </linearGradient>
+    <radialGradient id="tt-afterglow" cx="66%" cy="100%" r="66%">
+      <stop stop-color="#efb17c" stop-opacity=".82"/><stop offset=".63" stop-color="#dd998c" stop-opacity=".2"/><stop offset="1" stop-color="#dd998c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tt-lens">
+      <stop stop-color="#ffe8af" stop-opacity=".66"/><stop offset="1" stop-color="#ffbb65" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tt-beam" x2="1" y2="0">
+      <stop stop-color="#ffe6ac" stop-opacity=".48"/><stop offset="1" stop-color="#ffce7e" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tt-edge"><rect width="960" height="480" rx="20"/></clipPath>
+    <path id="tt-fir" d="M0 0 -5 10 -2 9 -8 17 -4 16 -11 25 -5 23 -13 32 -2 31 -2 36 2 36 2 31 13 32 5 23 11 25 4 16 8 17 2 9 5 10Z"/>
+    <g id="tt-grove">
+      <use xlink:href="#tt-fir" transform="translate(0 10) scale(.58 .75)"/>
+      <use xlink:href="#tt-fir" transform="translate(12 4) scale(.78 .96)"/>
+      <use xlink:href="#tt-fir" transform="translate(26 16) scale(.56 .65)"/>
+      <use xlink:href="#tt-fir" transform="translate(35 8) scale(.7 .85)"/>
+      <use xlink:href="#tt-fir" transform="translate(47 0) scale(.82 1.1)"/>
+      <use xlink:href="#tt-fir" transform="translate(57 13) scale(.64 .78)"/>
+    </g>
+    <g id="tt-signal">
+      <path d="M-4 31H4L6 37H-6Z" fill="#07121f"/>
+      <path d="M0 12V34" stroke="#07121f" stroke-width="5"/>
+      <path d="M1 14V31" stroke="#8c9d9f" stroke-width="1"/>
+      <rect x="-10" y="-10" width="20" height="28" rx="9" fill="#081625" stroke="#9daeb6" stroke-width="1.5"/>
+      <path d="M-6 12H6" stroke="#52647a" stroke-width="2" stroke-linecap="round"/>
+      <circle r="6" fill="currentColor"/><circle cy="-1" r="2" fill="#fff9e7" opacity=".7"/>
+    </g>
+    <pattern id="tt-truss" width="100" height="28" patternUnits="userSpaceOnUse" y="225">
+      <rect width="100" height="28" fill="#172f40"/>
+      <path d="M0 0 25 25 50 0 75 25 100 0M25 0V25M75 0V25" fill="none" stroke="#071625" stroke-width="6"/>
+      <path d="M0 0 25 25 50 0 75 25 100 0" fill="none" stroke="#436070" stroke-width="1.5"/>
+    </pattern>
+    <g id="tt-wheel">
+      <circle r="7.15" fill="#0b1823" stroke="#b8cfcd" stroke-width="1.2"/>
+      <g class="tt-turn">
+        <path d="M0-6V6M-6 0H6M-4-4 4 4M-4 4 4-4" stroke="#e89d59" stroke-width="1.45"/>
+        <circle r="2.05" fill="#f3c384"/><circle cx="4.4" r="1.1" fill="#fdf9dd"/>
+      </g>
+    </g>
+    <g id="tt-engine" stroke-linejoin="round">
+      <!-- Coupler and ticket-shaped freight car. -->
+      <path d="M-50-10H12" fill="none" stroke="#061322" stroke-width="5"/>
+      <path d="M-57-17H0V-11H-57Z" fill="#0c1a25" stroke="#b36d3f" stroke-width="1.5"/>
+      <path d="M-55-42H-3V-34A4 4 0 0 0-3-26V-17H-55V-26A4 4 0 0 0-55-34Z" fill="#ffdb8e" stroke="#102230" stroke-width="2"/>
+      <path d="M-17-40V-18" fill="none" stroke="#8d5332" stroke-width="1.8" stroke-dasharray="2 2"/>
+      <path d="M-43-34H-25M-43-29H-30M-43-24H-34" fill="none" stroke="#50332c" stroke-width="2.5"/>
+      <use xlink:href="#tt-wheel" x="-44" y="-7.5"/><use xlink:href="#tt-wheel" x="-14" y="-7.5"/>
+      <!-- Cab, boiler, bell and flared stack. -->
+      <path d="M4-15V-44H30V-29H64V-12H4Z" fill="#a64f36" stroke="#081624" stroke-width="2"/>
+      <path d="M2-44H32L27-50H7Z" fill="#0a1b27" stroke="#e0ac70" stroke-width="1.3"/>
+      <path d="M9-39H17V-29H9ZM20-39H26V-29H20Z" fill="#ffdf93"/>
+      <path d="M9-22H25M8-18H26" stroke="#f5a367" stroke-width="1.8"/>
+      <path d="M35-29V-35Q39-42 43-35V-29Z" fill="#efaa55" stroke="#0d1d26" stroke-width="1.6"/>
+      <path d="M51-30V-39L47-46V-51H62V-46L58-39V-30Z" fill="#0b1925" stroke="#081623" stroke-width="1.4"/>
+      <path d="M47-49H62M51-39H58" stroke="#ffbc65" stroke-width="2"/>
+      <rect x="27" y="-31" width="38" height="18" rx="5" fill="#071a28"/>
+      <path d="M29-28H62M28-17H65" stroke="#5f8589" stroke-width="2"/>
+      <path d="M33-31V-13M46-31V-13M59-31V-13" stroke="#e8a765" stroke-width="2.2"/>
+      <path d="M3-15H70L79-3H65V-10H3Z" fill="#a7422b" stroke="#081421" stroke-width="2"/>
+      <path d="M69-11 73-5M65-12 68-5" stroke="#f8a65d" stroke-width="1.5"/>
+      <use xlink:href="#tt-wheel" x="14" y="-7.5"/><use xlink:href="#tt-wheel" x="32" y="-7.5"/><use xlink:href="#tt-wheel" x="50" y="-7.5"/>
+      <path d="M14-8H50" stroke="#dfdfca" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="65" cy="-25" r="4.5" fill="#fff8c5" stroke="#071a28" stroke-width="1.5"/>
+      <path d="M68-27 137-49V-5L68-23Z" fill="url(#tt-beam)"/>
+      <circle cx="67" cy="-25" r="16" fill="url(#tt-lens)"/>
+      <g transform="translate(54 -56)" fill="#fff3da">
+        <circle r="3.4" opacity=".78"/>
+        <circle class="tt-puff" cx="-5" cy="-4" r="4.5" opacity=".45"/>
+        <circle class="tt-puff tt-b" cx="-15" cy="-8" r="6" opacity=".3"/>
+        <circle class="tt-puff tt-c" cx="-28" cy="-10" r="7" opacity=".16"/>
+      </g>
+    </g>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .tt-travel { animation: tt-cross 16s ease-in-out infinite }
+      .tt-turn { animation: tt-spin 16s ease-in-out infinite }
+      .tt-first { animation: tt-arrive 16s ease-in-out infinite }
+      .tt-next { animation: tt-arrive 16s ease-in-out 4s infinite }
+      .tt-last { animation: tt-arrive 16s ease-in-out 8s infinite }
+      .tt-puff { animation: tt-rise 2.4s ease-out infinite }
+      .tt-b { animation-delay: -.8s }
+      .tt-c { animation-delay: -1.6s }
+    }
+    @keyframes tt-cross {
+      0% {transform:translateX(-628px)} 15%,25% {transform:translateX(-314px)}
+      40%,50% {transform:translateX(0)} 65%,75% {transform:translateX(314px)}
+      90%,100% {transform:translateX(628px)}
+    }
+    @keyframes tt-spin {
+      0% {transform:rotate(0deg)} 15%,25% {transform:rotate(2520deg)}
+      40%,50% {transform:rotate(5040deg)} 65%,75% {transform:rotate(7560deg)}
+      90%,100% {transform:rotate(10080deg)}
+    }
+    @keyframes tt-arrive {0%,8%,31%,100% {opacity:0} 14%,25% {opacity:1}}
+    @keyframes tt-rise {
+      0% {transform:translate(0,0) scale(.55);opacity:.5}
+      100% {transform:translate(-27px,-9px) scale(1.5);opacity:0}
+    }
+  </style>
+  <g clip-path="url(#tt-edge)" font-family="Segoe UI, Arial, sans-serif">
+    <rect width="960" height="480" fill="url(#tt-night)"/>
+    <rect y="62" width="960" height="244" fill="url(#tt-afterglow)"/>
+    <g transform="translate(0 90)">
+    <!-- The mountain silhouettes and evergreen tree line share a fixed horizon. -->
+    <path fill="#41586a" d="M0 162 51 151 94 175 161 204 212 187 223 189 277 159 298 164 328 146 362 166 407 171 458 198 521 178 554 183 592 161 608 167 667 144 695 171 707 168 792 211 837 182 859 183 926 151 960 169V226H0Z"/>
+    <path fill="#b1b5b2" opacity=".7" d="M288 171 328 146 363 167 338 159 327 164 324 155ZM623 162 667 144 695 171 671 157 663 161 658 154ZM898 165 926 151 948 163 925 158 914 163 913 160Z"/>
+    <path fill="#203d50" d="M0 168 105 196 186 177 270 201 325 189 356 192 391 178 478 205 537 198 600 176 659 191 709 179 756 193 854 173 896 178 960 144V228H0Z"/>
+    <path fill="#112b3e" d="M0 185 74 190 147 214 214 198 263 191 303 205 398 200 494 217 579 207 630 198 680 205 774 193 811 207 940 180 960 178V229H0Z"/>
+    <g fill="#0b2031">
+      <use xlink:href="#tt-grove" transform="translate(0 174) scale(1.35 1.53)"/>
+      <use xlink:href="#tt-grove" transform="translate(76 197) scale(1 .86)"/>
+      <use xlink:href="#tt-grove" transform="translate(173 192) scale(.93)"/>
+      <use xlink:href="#tt-grove" transform="translate(239 177) scale(1.43 1.48)"/>
+      <use xlink:href="#tt-grove" transform="translate(329 198) scale(1.2 .81)"/>
+      <use xlink:href="#tt-grove" transform="translate(508 199) scale(.87)"/>
+      <use xlink:href="#tt-grove" transform="translate(598 181) scale(1.37 1.35)"/>
+      <use xlink:href="#tt-grove" transform="translate(684 197) scale(1 .88)"/>
+      <use xlink:href="#tt-grove" transform="translate(817 193) scale(1.09)"/>
+      <use xlink:href="#tt-grove" transform="translate(892 170) scale(1.45 1.7)"/>
+    </g>
+    <g fill="#dce3e3" opacity=".7">
+      <circle cx="23" cy="108" r="1.5"/><circle cx="295" cy="61" r="1.3"/>
+      <circle cx="368" cy="123" r="1.4"/><circle cx="358" cy="74" r="1"/>
+      <circle cx="591" cy="97" r="1.7"/><circle cx="648" cy="61" r="1.3"/>
+      <circle cx="897" cy="116" r="1.8"/><circle cx="931" cy="67" r="1.4"/>
+    </g>
+    <rect y="223" width="960" height="29" fill="url(#tt-truss)"/>
+    <path d="M0 224H960M0 251H960" stroke="#061320" stroke-width="5"/>
+    <path d="M0 222H960" stroke="#9db7b8" stroke-width="2"/>
+    <g transform="translate(92 185)" color="#ff947c">
+      <use xlink:href="#tt-signal"/><g class="tt-first" opacity="0" fill="currentColor"><circle r="18" opacity=".26"/><circle r="28" opacity=".12"/></g>
+    </g>
+    <g transform="translate(406 185)" color="#ffd482">
+      <use xlink:href="#tt-signal"/><g class="tt-next" opacity="0" fill="currentColor"><circle r="18" opacity=".26"/><circle r="28" opacity=".12"/></g>
+    </g>
+    <g transform="translate(720 185)" color="#7ceac4">
+      <use xlink:href="#tt-signal"/><g class="tt-last" opacity="0" fill="currentColor"><circle r="18" opacity=".26"/><circle r="28" opacity=".12"/></g>
+    </g>
+    <g transform="translate(480 221)"><g class="tt-travel"><use xlink:href="#tt-engine"/></g></g>
+    </g>
+    <g fill="#ffd480" transform="translate(41 31) scale(1.22)">
+      <path d="M0 0H36V7A5 5 0 0 0 36 17V24H0V17A5 5 0 0 0 0 7Z"/>
+      <path d="M24 2V22" stroke="#19354a" stroke-width="2" stroke-dasharray="3 2"/>
+      <path d="M9 9H19M9 14H16" stroke="#19354a" stroke-width="2"/>
+    </g>
+    <text x="110" y="58" fill="#f9f1df" font-size="37" font-weight="700">Sample ticket <tspan fill="#ffdb93">“Typo”</tspan></text>
+    <text x="916" y="57" text-anchor="end" font-size="39" font-weight="600" fill="#c4d7e6" letter-spacing="2.5">TICKET TRIAGE</text>
+    <path d="M42 86H918" stroke="#4b6479" stroke-width="2"/>
+    <g text-anchor="middle" font-size="44" font-weight="600" fill="#e2eaf2">
+      <text x="166" y="138">Customer</text>
+      <text x="480" y="138">Rule</text>
+      <text x="794" y="138">Agent</text>
+      <g font-weight="700" font-size="61">
+        <text x="166" y="207" fill="#ffab98">Urgent</text>
+        <text x="480" y="207" fill="#ffda8f">Low</text>
+        <text x="794" y="207" fill="#8ef1cb">High</text>
+      </g>
+    </g>
+    <g stroke-width="4" stroke-linecap="round">
+      <path d="M294 182H345L332 169M345 182 332 195M608 182H659L646 169M659 182 646 195" stroke="#acc8d9" fill="none"/>
+      <path class="tt-first" d="M118 230H214" stroke="#ffab98" opacity="0"/>
+      <path class="tt-next" d="M432 230H528" stroke="#ffda8f" opacity="0"/>
+      <path class="tt-last" d="M746 230H842" stroke="#8ef1cb" opacity="0"/>
+    </g>
+    <rect y="342" width="960" height="138" fill="#081624"/>
+    <path d="M480 369V452" stroke="#334b5a" stroke-width="2"/>
+    <g font-size="44" text-anchor="middle" font-weight="600" fill="#e3ecf3">
+      <text x="240" y="394">Original request</text>
+      <text x="720" y="394">After rerun</text>
+      <text x="240" y="449" fill="#ffab98" font-size="46" font-weight="700">Urgent</text>
+      <text x="720" y="449" fill="#8ef1cb" font-size="46" font-weight="700">High</text>
+    </g>
+  </g>
+</svg>

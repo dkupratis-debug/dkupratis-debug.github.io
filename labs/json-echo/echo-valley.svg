@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 240" role="img" aria-labelledby="arTitle arDesc">
+  <title id="arTitle">When 200 hides a bug</title>
+  <desc id="arDesc">JSON Echo Lab in Durango, Colorado. Try POST /api/echo. Last light catches the mountain ridges and lamps on a steel bridge reflect in the river.</desc>
+  <style>
+    @keyframes arGlow {0%,100%{opacity:.32}50%{opacity:.69}}
+    @keyframes arLantern {0%,64%,100%{opacity:.16}78%,87%{opacity:.86}}
+    @keyframes arGlint {
+      0%,100% {transform:translate(-4px,-1px);opacity:.14}
+      45% {transform:translate(2px,.3px);opacity:.93}
+      73% {transform:translate(5px,1px);opacity:.39}
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .ar-air {animation:arGlow 4.6s ease-in-out 1 both}
+      .ar-west {animation:arLantern 4s ease-in-out 1 both}
+      .ar-east {animation:arLantern 4.8s ease-in-out 1 both}
+      .ar-eddy {animation:arGlint 3.9s ease-in-out 1 both}
+      .ar-foam {animation:arGlint 3.4s ease-in-out 1 both}
+      .ar-current {animation:arGlint 4.3s ease-in-out 1 both}
+    }
+  </style>
+  <defs>
+    <linearGradient id="arSky" x2="0" y2="1">
+      <stop stop-color="#0b1e37"/><stop offset=".2" stop-color="#244566"/>
+      <stop offset=".46" stop-color="#656384"/><stop offset=".68" stop-color="#c77567"/>
+      <stop offset=".84" stop-color="#ffb876"/><stop offset="1" stop-color="#ffda9b"/>
+    </linearGradient>
+    <radialGradient id="arGlowSky">
+      <stop stop-color="#ffdd9e"/><stop offset=".43" stop-color="#fda46e" stop-opacity=".68"/><stop offset="1" stop-color="#ff8872" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="arLamp">
+      <stop stop-color="#fff6bd"/><stop offset=".12" stop-color="#ffce74" stop-opacity=".88"/>
+      <stop offset=".42" stop-color="#ff893c" stop-opacity=".42"/><stop offset="1" stop-color="#ff7638" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="arShine">
+      <stop stop-color="#fcda9f" stop-opacity=".5"/><stop offset="1" stop-color="#c1d4de" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arRiver" x2="0" y2="1">
+      <stop stop-color="#ddb588"/><stop offset=".23" stop-color="#4e8285"/>
+      <stop offset=".54" stop-color="#1a5462"/><stop offset="1" stop-color="#10283f"/>
+    </linearGradient>
+    <linearGradient id="arWake" x2="0" y2="1">
+      <stop stop-color="#ffdc89"/><stop offset=".4" stop-color="#f4945e"/><stop offset="1" stop-color="#7e4654" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="arFade">
+      <stop stop-color="#0a1424"/><stop offset=".6" stop-color="#0a1424"/>
+      <stop offset=".77" stop-color="#0a1424" stop-opacity=".93"/><stop offset="1" stop-color="#0a1424" stop-opacity="0"/>
+    </linearGradient>
+    <path id="arFir" d="M0-78l2 10 2 5-2-1 4 7-2-1 4 7-5-2 4 5-2-1 6 8-5-1 8 9-8-3 5 6-2-1 8 8-7-2 4 5-5-2 10 12-8-3 3 4-10-3-2 2v10h-4v-12l-8 3 1-2-10 4 9-10-3 1 5-7-10 4 9-10-3 1 5-7-7 3 6-9-4 2 6-8-4 1 5-8-3 1 4-8-2 1z"/>
+    <path id="arGrove" d="M0 0l4-14 2 8 2-4 1 3 4-14 2 8-1-1 4 8 2-7 3 8 4-18 2 9-1-1 2 5 2-6 3 11 4-17 2 7-1-1 3 9 3-11 3 11 2-3 4 9v6H0z"/>
+    <g id="arRidge">
+      <use xlink:href="#arGrove"/><use xlink:href="#arGrove" x="52" transform="scale(1 .72)"/>
+      <use xlink:href="#arGrove" x="104"/><use xlink:href="#arGrove" x="156" transform="scale(1 1.19)"/>
+    </g>
+    <g id="arHouse">
+      <path fill="#122a3a" d="M0 0v-16l13-11 10 9h13l9 8v10z"/>
+      <path fill="#091a2b" d="M24 0v-14l-11-13h21l12 13H29V0z"/>
+      <path d="M-3-13l16-15h23l12 14M13-28l13 15" stroke="#cc7954" stroke-width="1.2" fill="none"/>
+      <path fill="#ffc277" d="M5-11h3v6H5zm5 0h3v6h-3zm7 0h3v6h-3zm-6-8h4v3h-4zm22 8h4v4h-4zm6 0h3v4h-3z"/>
+      <circle cx="10" cy="-8" r="14" fill="url(#arLamp)" opacity=".7"/>
+    </g>
+    <g id="arPost">
+      <path d="M0 0v-19m-4 1h8" stroke="#0a1a2b" stroke-width="1.7"/>
+      <path d="M-3-17l3-5 3 5-1 5h-4z" fill="#0c1c2c"/>
+      <circle cy="-15" r="16" fill="url(#arLamp)"/>
+      <rect x="-1.2" y="-17" width="2.4" height="4" rx=".6" fill="#fff8c0"/>
+    </g>
+    <path id="arRipple" d="M-6 0h14L4 1h-8zm-4 3h13l-7 1zm9 3h14L2 7zm-6 5H9l-5 1h-9zm-8 4H4l-9 1zm10 5h21L3 21zm-9 7H2l-9 1zm16 6h20L6 34z"/>
+  </defs>
+
+  <!-- Copper light in a gap between the ridges -->
+  <rect width="1200" height="240" fill="#0a1424"/>
+  <path fill="url(#arSky)" d="M380 0h820v140H380z"/>
+  <ellipse class="ar-air" cx="944" cy="115" rx="225" ry="100" fill="url(#arGlowSky)" opacity=".51"/>
+  <g fill="#ffdfbc">
+    <circle cx="633" cy="13" r=".7"/><circle cx="684" cy="40" r="1"/>
+    <circle cx="727" cy="19" r=".6"/><circle cx="798" cy="30" r="1.1"/>
+    <circle cx="838" cy="11" r=".8"/><circle cx="869" cy="43" r=".65"/>
+    <circle cx="903" cy="23" r=".8"/><circle cx="998" cy="35" r=".65"/>
+    <circle cx="1036" cy="21" r=".8"/><circle cx="1120" cy="13" r=".75"/>
+    <circle cx="1153" cy="34" r=".8"/>
+    <path d="M1067 29l.7 3.2 3.3.8-3.3.7-.7 3.3-.8-3.3-3.2-.7 3.2-.8z"/>
+  </g>
+  <circle cx="950" cy="43" r="43" fill="url(#arShine)" opacity=".55"/>
+  <path d="M944 30.2a14 14 0 1 0 14.6 23.8A14.5 14.5 0 0 1 944 30.2Z" fill="#ffedc4"/>
+  <path d="M608 63l95-6 15 4 57 2zm85-20 34-5 13 1 51 2zm102 24 39-4 12 2 43-1zm60 13 55-5 15 2 72-4-81 7zm144-26 70-8 25 3 59-3zm-30 12 50-5 32 1-31 3z" fill="#ffb18a" opacity=".43"/>
+  <path d="M667 64l92-1-47 3zm185 18 78-3-40 3zm159-25 89-7-40 5z" fill="#ffd49b" opacity=".68"/>
+  <path fill="#a45f67" d="M541 114l114-22 64 4 52-29 69 25 27-4 14 5 13-3 19 12 16-5 9-6 18 8 57-21 63 19 62-45 62 23v90H541z"/>
+  <path fill="#6a506a" d="M440 33l98 12 35 22 24-16 34 16 56 21 61-39 24 12 10-5 25 17 10-2 41 23 8-2 15 11 26 7 18-6 23 6 48-19 13 1 47-24 9 3 36-28 25 17 25-18 49 12v126H440z"/>
+  <path fill="#dc7b5d" d="M678 94l70-45 24 12 10-5 25 17 10-2 41 23-42-15-7 6-18-17-7 6-5-13-10 9-15-14-18 21 3-11-19 11zm300 7 77-33 10 3 36-28 26 18-22-9-7 11-3-7-24 19-14-1-23 15 5-8z"/>
+  <path fill="#ffb674" d="M714 71l34-22 16 8-14-4-8 7 2-5-15 8 2 2-14 9zm49-5 19-10 18 12-17-7 3 6-6-6-9 8zm298 8 40-31 12 8-10-4-5 9-1-6-9 7 1 2-12 4z"/>
+  <path fill="#874f65" d="M735 77l18-20 11 16-10-8 5 10-6-5-12 11zm62-2 11 11 16-5-16 17zm286-9 12-9 5 7 10-10 17 13-16-7-10 20-6-15z"/>
+  <path fill="#413f5d" d="M439 27l105-10 67 23 50 39 24 6 26-7 9-4 14 10 19-5 36 15 11-2 11 8 22-2 61 25 43-3 36-9 60-25 10 4 29-16 49 14 37-33 42 19v115H439z"/>
+  <path d="M503 64l51-20 15 6 35 4 13-5 47 38 16 9 27 7 33 15 29-1 33 16 53 9 58-9 23 2 30-10 37-4 33-14 43-5 48-22 73-26v131H503z" fill="#1f364c"/>
+  <g fill="#1f364c">
+    <use xlink:href="#arRidge" transform="translate(570 46) skewY(26) scale(.8 .75)"/>
+    <use xlink:href="#arRidge" transform="translate(748 119) skewY(11) scale(.64 .44)"/>
+    <use xlink:href="#arRidge" transform="translate(971 129) skewY(-14) scale(.57 .45)"/>
+    <use xlink:href="#arRidge" transform="translate(1081 104) skewY(-24) scale(.66 .92)"/>
+  </g>
+  <!-- River and reflections -->
+  <path d="M543 146q241 5 360-9l39-3 42 6 216 6v94H543z" fill="url(#arRiver)"/>
+  <path d="M597 141l283 2 25 3-63 4 53 1-61 7 35 2-20 6 17 5-46 12-20 7-9 7 32 5-36 5 63 1-45 7H597zm603-4-221 5 74 9-46 7 15 2-24 3 78 4 7 14-57 3 35 4-27 4 32 1-35 4 16 3-91 13 94-5-35 10 42 22h143z" fill="#14374a" opacity=".9"/>
+  <path fill="url(#arWake)" opacity=".74" d="M926 135l26 1 12 7-21 2 12 3-13 2 14 1-23 5 24 3-37 5 21 1-33 3 4 3 26 2-23 4 23 5-11 2 24 4-9 2 28 4-16 3 49 3-47 5 30 1-28 4-22-1 12-7-39-6 23-4-21-3 8-3-39-5 21-1-19-2 21-4-17-2 26-6-20-2 25-3-15-1 19-6-17-3 21-5-16-2z"/>
+  <path fill="#95c0bd" opacity=".54" d="M727 188l132-3-25 3zm43-6 37-2h66zm84-16 40-2-20 3zm42-17 27-3 20 2zm56 4 42-4 60 3zm20 9 59-5-25 4zm-91 24 60-2-26 2zm83 5 43-4 39 2zm-29 25 36-2 46 1zm-86 12 70-2-35 3zm-66-30 36-3 26 1zm200 11 64-3-49 4z"/>
+  <g fill="#ffda98">
+    <use xlink:href="#arRipple" x="938" y="137"/>
+    <use xlink:href="#arRipple" x="894" y="166" opacity=".65"/>
+    <use xlink:href="#arRipple" x="962" y="183" opacity=".52"/>
+    <use xlink:href="#arRipple" x="833" y="159" opacity=".51"/>
+    <use xlink:href="#arRipple" x="1050" y="151" opacity=".62"/>
+  </g>
+  <g class="ar-eddy" fill="#ffcb81" opacity=".84">
+    <use xlink:href="#arRipple" x="900" y="151"/>
+    <use xlink:href="#arRipple" x="958" y="172"/>
+    <path d="M833 178h40l-23 2zm63 17h27l-17 2zm54 8h53l-32 2z"/>
+  </g>
+  <path class="ar-current" fill="#d3ecdf" opacity=".52" d="M800 192l39-2-13 2zm38 12 51-4-34 5zm18 5 55-1-43 3zm137-31 65-5-35 4zm-29 13 33-1-23 3zm-18 31 22-2 48 1-33 2zm-66 12 55-4-16 4z"/>
+  <path class="ar-foam" fill="#fff1cc" opacity=".78" d="M881 172l40-2-23 3zm35 6 33-2-21 3zm-27 3 21-1-10 2zm35 13 39-4-16 4zm40 4 43-2-12 3zm-30 8 23-3-7 3zM826 169h31l-15 2zm211-11h30l-15 2z"/>
+  <!-- Riverbank and small houses behind the abutments -->
+  <path fill="#102739" d="M416 78l145 11 68 23 72 21 59-3 59 8 33 11-42 10-110 11 91 8 10 5-116 14H416zm784 8-68 29-26 12-53 9-53 9 18 4 64 3-46 7 31 6 133-12z"/>
+  <g fill="#102739">
+    <use xlink:href="#arRidge" transform="translate(587 102) skewY(14) scale(.85 1.2)"/>
+    <use xlink:href="#arRidge" transform="translate(1069 142) skewY(-19) scale(.86 1.2)"/>
+  </g>
+  <g>
+    <use xlink:href="#arHouse" transform="translate(710 144) scale(.93)"/>
+    <use xlink:href="#arHouse" transform="translate(759 139) scale(.73)"/>
+    <use xlink:href="#arPost" x="797" y="147"/>
+  </g>
+  <g>
+    <use xlink:href="#arHouse" transform="translate(1074 134) scale(.67)"/>
+    <use xlink:href="#arHouse" transform="translate(1103 139) scale(1.04)"/>
+    <use xlink:href="#arPost" x="1086" y="145"/>
+  </g>
+  <g class="ar-west" opacity=".49" fill="url(#arLamp)">
+    <circle cx="719" cy="136" r="17"/><circle cx="767" cy="133" r="13"/>
+    <circle cx="796" cy="131" r="12"/>
+  </g>
+  <g class="ar-east" opacity=".5" fill="url(#arLamp)">
+    <circle cx="1086" cy="130" r="11"/><circle cx="1114" cy="130" r="18"/>
+  </g>
+  <!-- Riveted truss -->
+  <path fill="#193245" opacity=".55" d="M840 147h195l-54 3-21-1-22 2-21-1-31 2-17-2-27 2zm10 4 11 1 7 4h-16l5-2zm41-1-1 2 5 3-12 2 3-4-4-2zm98 0 5 3-3 3 8 4-16-3 4-4-8-2zm21 4 14-3-3 4h-14z"/>
+  <path fill="#ffd186" opacity=".66" d="M878 151h16l-6 2-6-1zm3 4h12l-4 1h-8zm98-5h16l-12 2zm7 5h10l-5 2-10-1zm-8 5h11l-4 2zm-100 0h7l-2 1z"/>
+  <path d="M684 142h502v5H684zM812 146h28l-3 12-25 3zm223-1h32v11l-27 1z" fill="#071726"/>
+  <path d="M810 145l43-40h170l43 40m-213-40v38l34-38 34 38 34-38 34 38 34-38v38m-136-38v38m34-38v38m34-38v38m34-38v38" stroke="#091929" stroke-width="4" fill="none"/>
+  <path d="M816 144l40-36h164l40 36M854 107l32 35 35-35 34 35 34-35 32 35" stroke="#162737" stroke-width="1.7" fill="none"/>
+  <path d="M810 142l42-39h172l42 39M684 142h502M835 146l3 11m199-11 4 11" stroke="#c78c60" stroke-width="1.2" fill="none"/>
+  <path d="M695 136h486m-485 3h472" stroke="#081927" fill="none"/>
+  <path d="M695 139h486" stroke="#081927" stroke-width="6" stroke-dasharray="1 7"/>
+  <g fill="#ffce79">
+    <circle cx="853" cy="105" r="1"/><circle cx="887" cy="105" r="1"/><circle cx="921" cy="105" r="1"/>
+    <circle cx="955" cy="105" r="1"/><circle cx="989" cy="105" r="1"/><circle cx="1023" cy="105" r="1"/>
+  </g>
+  <use xlink:href="#arPost" x="838" y="142"/>
+  <use xlink:href="#arPost" x="887" y="142"/>
+  <use xlink:href="#arPost" x="989" y="142"/>
+  <use xlink:href="#arPost" x="1038" y="142"/>
+  <!-- Near bank -->
+  <path fill="#0b2031" d="M0 102h496l128 21 59 19 41 12 32 2 21 6-62 8 74 3 44 10-78 10 55 24H0zm1200 22-69 13-47 12 37 8-97 4-67 14 52 5 134-1 57 12z"/>
+  <g fill="#0b2031">
+    <use xlink:href="#arRidge" transform="translate(571 120) skewY(14) scale(.91 1.22)"/>
+    <use xlink:href="#arFir" transform="translate(679 153) scale(.87)"/>
+    <use xlink:href="#arFir" transform="translate(696 153) scale(.49)"/>
+    <use xlink:href="#arFir" transform="translate(1155 135) scale(.83)"/>
+    <use xlink:href="#arFir" transform="translate(1165 158) scale(.72)"/>
+  </g>
+  <path fill="#081827" d="M380 111l117 2 129 32 81 35 61 2 48 12 49 4-60 12 34 8 48 22H380zm820 28-79 35-58 12 31 8 106 1z"/>
+  <path fill="#3e6068" d="M766 181l49 11 40 5-36-2-25-7zm215-9 32-9 37-1zm101 11 34-9 24-2-20 5z"/>
+  <path fill="#0b2031" d="M826 182l7-5 9-1 8 6zm187 6 4-4 6-1 6 5zm-167 24 9-7 6 2 5 5zm29 4 3-4 4 3z"/>
+  <path fill="#658e92" d="M823 182h32l-15 1zm188 6h24l-19 1zm-168 24h28l-16 2zm25 4h20l-7 1z"/>
+  <path fill="#81a9a2" d="M833 177l9-1-1 1zm13 35 9-7 6 2-6-1z"/>
+  <path fill="#061320" d="M0 119h525l110 30 95 58 32 1 52 20 45 12H0zm1200-12-47 51-45 23 32 10-56 14-26 12-47 8 31 7-40 8h198z"/>
+  <g fill="#061320">
+    <use xlink:href="#arFir" transform="translate(556 176) scale(1.23 1.86)"/>
+    <use xlink:href="#arFir" transform="translate(601 188) scale(1.42 2.33)"/>
+    <use xlink:href="#arFir" transform="translate(641 176) scale(1 1.41)"/>
+    <use xlink:href="#arFir" transform="translate(664 194) scale(.92 1.13)"/>
+    <use xlink:href="#arFir" transform="translate(698 203) scale(.79 .85)"/>
+    <use xlink:href="#arRidge" transform="translate(614 191) skewY(18) scale(.86 1.12)"/>
+    <use xlink:href="#arFir" transform="translate(1192 181) scale(1.33 2.18)"/>
+    <use xlink:href="#arFir" transform="translate(1166 204) scale(1.56 1.88)"/>
+    <use xlink:href="#arFir" transform="translate(1139 191) scale(.9 1.05)"/>
+    <use xlink:href="#arRidge" transform="translate(1037 233) skewY(-19) scale(.86 1.4)"/>
+  </g>
+  <path fill="url(#arFade)" d="M0 0h655v240H0z"/>
+  <g font-family="Arial, sans-serif" fill="#fdf6e7">
+    <text x="48" y="58" font-weight="bold" font-size="17" letter-spacing="3" fill="#ffd293">DURANGO, COLORADO</text>
+    <text x="45" y="135" font-family="Georgia,serif" font-size="55" letter-spacing="-1.3">When 200 hides <tspan font-style="italic" fill="#ffcf87">a bug.</tspan></text>
+    <path d="M49 185h33" stroke="#f3b469" stroke-width="3"/>
+    <text x="97" y="191" font-family="Consolas,monospace" font-size="20" fill="#d7eff8">POST /api/echo</text>
+  </g>
+</svg>

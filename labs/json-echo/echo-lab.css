@@ -1,0 +1,128 @@
+* { box-sizing:border-box }
+:root {
+  --ink:#112b41; --slate:#486071; --pine:#086758; --line:#cddadf;
+  --paper:#f4f6f5; --mono:ui-monospace,Consolas,"Liberation Mono",monospace;
+  font:16px/1.5 system-ui,sans-serif; color:var(--ink); background:var(--paper)
+}
+body { margin:0 auto; width:min(1024px,92%); padding-bottom:28px }
+header, footer, .brand, .intro, .line {
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px 14px
+}
+header,footer { padding:7px 2px; color:var(--slate); font-size:.9rem }
+.brand { gap:10px; justify-content:flex-start }
+a { color:var(--pine); text-decoration-thickness:1px; text-underline-offset:4px }
+.brand a { font-weight:750; color:var(--ink); text-decoration:none }
+.brand [aria-hidden] { color:#657981; margin-right:5px }
+.follow { font-weight:650 }
+.next-example { margin-top:22px; padding:4px 0 4px 16px; border-left:3px solid var(--pine) }
+.next-example h2 { font-size:1.34rem; margin-bottom:5px }
+.next-example p { max-width:72ch }
+.next-example a { display:inline-flex; align-items:center; gap:.4rem; min-height:2.75rem; margin-top:8px; font-weight:650 }
+header a, footer a { display:inline-flex; align-items:center; min-height:2.75rem }
+.note-links { display:flex; flex-wrap:wrap; gap:0 9px; align-items:center }
+a:hover { text-decoration:underline }
+h1,h2,h3,p,pre { margin:0 }
+h1 img { display:block; width:100%; height:auto; border-radius:15px }
+.intro { margin:20px 0 4px }
+h2 { font:600 clamp(1.5rem,3vw,2rem)/1.25 Georgia,serif; letter-spacing:-.025em }
+h3 { font-size:1.05rem; letter-spacing:-.025em }
+p { color:var(--slate); overflow-wrap:anywhere }
+.meta,#mode { font-size:.81rem; color:var(--slate); font-weight:550 }
+#mode { padding:4px 10px; border:1px solid var(--line); border-radius:6px; background:white }
+.work { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0 15px }
+.work[hidden] { display:none }
+.editor { container-type:inline-size }
+#worked-example { margin-top:16px }
+#worked-example p { margin-top:8px }
+section,details {
+  border-radius:15px; padding:18px 20px; border:1px solid var(--line);
+  background:white; min-width:0; box-shadow:0 3px 6px #17395305
+}
+pre,code,textarea,.samples button { font: .94rem/1.45 var(--mono) }
+code { color:var(--ink); background:#e9efef; border-radius:4px; padding:1px 3px }
+button,summary { font:inherit; font-weight:650; cursor:pointer }
+button {
+  font-size:.86rem; padding:6px 11px; color:var(--ink); background:white;
+  border:1px solid #abbfc7; border-radius:7px; min-height:34px
+}
+button:hover { background:#edf5f3; border-color:var(--pine) }
+button:disabled { cursor:default; opacity:.67 }
+.plain { background:none; color:var(--pine); border-color:transparent; padding:4px 6px }
+.samples { display:flex; gap:6px; flex-wrap:wrap; margin:11px 0 }
+.samples button { min-width:44px; min-height:44px; padding:5px 9px; font-size:.85rem }
+.samples [aria-pressed=true] {
+  background:#e1f4f0; color:#05594d; border-color:var(--pine); box-shadow:inset 0 -2px var(--pine)
+}
+textarea {
+  width:100%; display:block; resize:vertical; min-height:76px; background:#102b40; color:#fff7de;
+  font-size:1rem; padding:11px 13px; border-radius:8px; border:1px solid var(--ink)
+}
+#hint,#error,#copied { font-size:.84rem; margin:8px 0 }
+#error { font-weight:600; color:#9b2f29 }
+.run { width:100%; padding:10px; border-color:var(--pine); color:white; background:var(--pine); margin-top:4px; font-size:.96rem }
+.run:hover { background:#055246 }
+.results { display:flex; flex-direction:column }
+#responses:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:10px; flex:1; margin:15px 0 }
+.box { min-width:0; border-radius:9px; padding:11px; color:#723219; background:#fff2e8 }
+#now { color:#085749; background:#e5f5f0 }
+.box .line { font-size:.88rem; gap:3px 7px }
+.box span { font-size:.77rem }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; overflow:auto; max-height:240px }
+.box pre { margin-top:9px; color:var(--ink); font-size:.88rem }
+#finding { font-size:.93rem; color:var(--ink) }
+details { padding:0 20px; margin-top:10px }
+summary { padding:15px 0; color:var(--ink) }
+summary:hover { color:var(--pine) }
+summary::marker { color:var(--pine) }
+details p, details .line { margin:0 0 14px }
+#powershell { margin:0 0 14px; padding:0 12px; scroll-margin-top:10px; background:var(--paper) }
+#powershell summary { padding:11px 0; overflow-wrap:anywhere }
+#powershell .command {
+  display:block; margin-top:6px; padding:8px; font-size:.875rem;
+  background:var(--ink); color:#f1f7fd; -webkit-user-select:all; user-select:all
+}
+#snippet { background:#102b40; color:#f1f7fd; padding:15px; border-radius:8px; max-height:none }
+#python { scroll-margin-top:9px }
+#snippet { margin-bottom:15px }
+#copied { color:var(--pine); margin-bottom:14px }
+#copied:empty { margin:0 }
+:focus-visible { outline:3px solid #2866af; outline-offset:3px }
+@media (prefers-reduced-motion:no-preference) {
+  button { transition:background-color .16s,border-color .16s }
+  details[open] p { animation:open-in .2s ease-out }
+  @keyframes open-in { from { transform:translateY(2px) } }
+}
+@media(max-width:840px) {
+  .work { grid-template-columns:1fr; gap:12px }
+  .box pre { min-height:70px }
+}
+@media(max-width:560px) {
+  header { font-size:.83rem; padding:6px 0 }
+  header,footer { gap:0 12px }
+  .brand { flex-basis:100% }
+  h1 { overflow:hidden; border-radius:10px }
+  h1 img { width:120%; max-width:none }
+  .intro { margin:16px 0 9px }
+  section { padding:14px }
+  details { padding:0 14px }
+  .box { padding:9px }
+  .box pre { font-size:.8rem }
+  .box .line { display:grid }
+  .samples { gap:4px }
+  .samples button { font-size:.8rem; padding:4px 6px }
+  #reset, #copy, .run { min-height:44px }
+  #responses:not([hidden]) { gap:6px }
+  pre { font-size:.83rem }
+}
+@media(max-width:420px), (min-width:841px) and (max-width:960px) {
+  .samples { display:grid; grid-template-columns:1fr 1fr minmax(7.25rem,1.45fr) }
+}
+@media(max-width:360px) {
+  #responses:not([hidden]) { grid-template-columns:1fr }
+  .box pre { min-height:0 }
+}
+/* At larger text sizes the longest sample needs its own row. */
+@container (max-width:16rem) {
+  .samples { display:flex }
+  .samples button { flex:1 1 auto; max-width:100%; overflow-wrap:anywhere }
+}

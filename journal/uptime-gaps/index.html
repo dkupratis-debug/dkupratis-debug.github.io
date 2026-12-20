@@ -73,7 +73,7 @@ print(f"{uptime:.0%} uptime, {coverage:.2%} coverage")</code></pre>
 </section>
 <h2>What I’d say in a support update</h2>
 <blockquote>Our one recorded check succeeded. We have no observations for the other 287 five-minute periods. I’m checking the monitoring schedule before drawing conclusions about availability.</blockquote>
-<p>When a worker wakes up late, the <a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/src/status_monitor/checker.py#L225-L240">due-check logic</a> lets it record a current result. Filling earlier gaps with that success would create a history I never measured.</p>
+<p>When a worker wakes up late, the <a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/src/status_monitor/checker.py#L221-L239">due-check logic</a> lets it record a current result. Filling earlier gaps with that success would create a history I never measured.</p>
 <div class="actions"><a class="btn" href="/status-monitor/#example">Open the monitoring example →</a><a href="/journal/">All articles</a></div>
 </div>
 </article>

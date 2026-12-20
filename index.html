@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-RtLLWEoSvN7jcZX4s96zN7k2yduSbc45vZ3TRQsgfHM='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self' https://ticket-triage-service-9me2.onrender.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/style.css?v=15610d407f94" as="style" integrity="sha384-FWENQH+UJWT3wJHzfEjec8gWueA5LmFXPTtp8R9f5MtQ5gYOulR0/O9ydiekNM2y" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" href="/style.css?v=bf2e3010fe5c" as="style" integrity="sha384-vy4wEP5cnQnIdwCNnQhjY3t1s9odhWoI9Onoqikb3MV4ZbNCyK/ldAsnu/5CAtzI" crossorigin="anonymous" fetchpriority="high">
 <title>David Kupratis | Software Engineer · Python, TypeScript &amp; QA Automation</title>
 <meta name="description" content="David Kupratis builds Python APIs and TypeScript tools for support and QA automation. Try a debugging walkthrough and follow the code to the test.">
 <meta name="author" content="David Kupratis">
@@ -53,7 +53,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=15610d407f94" integrity="sha384-FWENQH+UJWT3wJHzfEjec8gWueA5LmFXPTtp8R9f5MtQ5gYOulR0/O9ydiekNM2y" crossorigin="anonymous" fetchpriority="high">
+<link rel="stylesheet" href="/style.css?v=bf2e3010fe5c" integrity="sha384-vy4wEP5cnQnIdwCNnQhjY3t1s9odhWoI9Onoqikb3MV4ZbNCyK/ldAsnu/5CAtzI" crossorigin="anonymous" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,7 +91,14 @@
 <div class="site-bar">
   <div class="wrap site-bar-inner">
     <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">DK</span> David Kupratis</a>
-    <nav class="site-nav" aria-label="Portfolio">
+    <button type="button" hidden id="portfolio-menu" aria-label="Portfolio menu" aria-controls="portfolio-links" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 4h14M2 9h14M2 14h14"/>
+        <path d="M3 3l12 12M3 15 15 3"/>
+      </svg>
+      <span>Menu</span>
+    </button>
+    <nav class="site-nav" id="portfolio-links" aria-label="Portfolio">
       <a href="#projects" aria-label="Featured work">Featured</a>
       <a href="#labs">Labs</a>
       <a href="#case-studies">Cases<span class="sr">, case studies</span></a>
@@ -124,7 +131,10 @@
   <div class="wrap hero-layout">
     <div class="hero-copy" id="tour-intro">
       <p class="hero-meta"><svg width="31" height="17" viewBox="0 0 46 23" aria-hidden="true"><path d="M1 21 17 1l10 11 5-5 13 14H1zM10 10l7 3 5-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg> Software engineering <span aria-hidden="true">/</span> Durango, Colorado</p>
-      <h1>I turn bug reports <em>into tests.</em></h1>
+      <h1>I turn bug reports <em>into tests.<svg class="pass-line" viewBox="0 0 360 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path pathLength="1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 11Q84 5 150 9T284 9L299 9L307 3L312 8L317 5L324 10L352 10"/>
+        <circle cx="354" cy="10" r="3.5" fill="currentColor"/>
+      </svg></em></h1>
       <p class="hero-intro">I’m <a href="/about-david-kupratis/">Dave Kupratis</a>, a software engineer. I work in Python and TypeScript, APIs, testing and QA, and automation. About 22 years in IT.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#projects">View projects</a>
@@ -139,7 +149,7 @@
           <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36" title="Ticket Triage API"><img src="/assets/stack/python.svg" width="24" height="24" alt="" decoding="async">Python</a>
           <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/api.ts#L1-L20" title="Typed API client"><img src="/assets/stack/typescript.svg" width="24" height="24" alt="" decoding="async">TypeScript</a>
           <a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/main/reconcile.mjs#L66" title="Invoice matching"><img src="/assets/stack/javascript.svg" width="24" height="24" alt="" decoding="async">JavaScript</a>
-          <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/tools/dashboard/collector.py#L222-L284" title="Dashboard queries"><img src="/assets/stack/sql.svg" width="24" height="24" alt="" decoding="async">SQL</a>
+          <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/tools/dashboard/collector.py#L270-L323" title="Dashboard queries"><img src="/assets/stack/sql.svg" width="24" height="24" alt="" decoding="async">SQL</a>
         </div>
         <a class="all-tools" href="#skills">Developer stack ↓</a>
         <button type="button" id="browse-roles" aria-haspopup="dialog" aria-controls="finder" hidden>Projects by role <span aria-hidden="true">→</span></button>
@@ -227,6 +237,8 @@
     </section>
   </div>
   <div class="sunset-stage">
+    <input class="sky-choice" type="checkbox" id="animas-evening" role="switch" aria-label="Night sky">
+    <label class="sky-label" for="animas-evening" title="Toggle night sky"><span>Night sky</span></label>
     <svg class="sunset" viewBox="0 148 1200 284" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Animated steam train crossing a trestle toward a station at sunset." focusable="false">
  <defs>
   <linearGradient id="dusk" x2="0" y2="1">
@@ -310,10 +322,27 @@
       <use href="#window" x="131" y="-42"/>
       <path d="M28-27q2-5 4-4a3 3 0 1 1 3 0l2 4m51 0q1-4 3-4a3.1 3.1 0 1 1 3 0l3 4" fill="#432925"/>
     </g>
+    <!-- Broken glints in the Animas, measured from the same origin as the engine. -->
+    <g id="coach-glints">
+      <ellipse cx="77" cy="21" rx="87" ry="13" fill="url(#halo)" opacity=".42"/>
+      <path fill="#ffce80" opacity=".74" d="M15 13h24l-15 2zm32 1h15l-6 2zm37-2h30l-21 2zm40 2h18l-8 2zM7 19h23l-9 2zm30 2h38l-24 2zm45-3h19l-7 2zm24 2h29l-17 2zM25 27h32l-8 2zm55 2h39l-26 2z"/>
+    </g>
+    <g id="reflected-train">
+      <use href="#coach-glints" x="-428"/><use href="#coach-glints" x="-267"/>
+      <ellipse cx="27" cy="20" rx="29" ry="12" fill="url(#halo)" opacity=".48"/>
+      <path fill="#ffc574" d="M9 13h30l-13 2zm10 6h27l-16 2zM6 24h24l-8 2zm20 7h11l-6 1z"/>
+      <ellipse cx="162" cy="23" rx="53" ry="15" fill="url(#halo)" opacity=".74"/>
+      <path fill="#ffbe68" d="M138 12h42l-23 2zm-5 10h34l-23 2zm40 1h22l-16 2zm-34 9h47l-14 2z"/>
+      <path fill="#fff0b5" d="M149 16h29l-11 2zm4 4h16l-8 2zm-7 6h29l-21 2zm9 3h15l-4 2z"/>
+    </g>
   <g id="locomotive">
          <!-- Steam and headlamp -->
       <g transform="translate(139 -68)">
-        <g class="trail">
+        <g aria-hidden="true" class="valley-embers" fill="#ffdd94" opacity="0">
+ <circle class="valley-ember" r="1.6"/><circle class="valley-ember valley-late" r="1.3"/>
+ <circle class="valley-ember valley-later" r="1.8"/>
+</g>
+  <g class="trail">
           <path fill="url(#vapour)" d="M-56-20q-8-15-24-14-3-17-29-13-12-14-28-3-30-12-54 2l-82 1 68 8q23 9 54 3 11 14 33 7 30 6 62 9"/>
         </g>
         <path fill="url(#vapour)" d="M5 2C0-4 10-13-8-18c2-9-8-14-22-14-9-13-20-12-33-9q-17-19-42-7-22-11-43 2l-50-2 45 10q16 9 42 3 18 12 42 6 11 9 25 9 7 12 22 10L-4 3z"/>
@@ -365,7 +394,46 @@
       </g>
       <path d="M129-20h17v13h-17z" fill="url(#bronze)" stroke="#151922" stroke-width="2"/>
   </g>
- </defs>
+ <linearGradient id="animasBlue" x2="0" y2="1">
+  <stop stop-color="#050f23"/><stop offset=".43" stop-color="#102749"/>
+  <stop offset=".67" stop-color="#264763"/><stop offset=".88" stop-color="#846682"/>
+  <stop offset="1" stop-color="#d38972"/>
+</linearGradient>
+<linearGradient id="animasShade" x2="0" y2="1">
+ <stop stop-color="#11213d" stop-opacity="0"/><stop offset=".47" stop-color="#081830" stop-opacity=".58"/>
+ <stop offset="1" stop-color="#061427" stop-opacity=".76"/>
+</linearGradient>
+<linearGradient id="animasSilk" x1=".1" y1=".2" x2=".9" y2=".8">
+  <stop stop-color="#471e31"/><stop offset=".32" stop-color="#a43e32"/>
+  <stop offset=".77" stop-color="#f8793f"/><stop offset="1" stop-color="#ffb359"/>
+</linearGradient>
+<linearGradient id="animasGold" x1="0" y1=".25" x2="1" y2="0">
+ <stop stop-color="#af5439"/><stop offset=".5" stop-color="#ffd482"/><stop offset="1" stop-color="#fff3c5"/>
+</linearGradient>
+<radialGradient id="animasFlame">
+ <stop stop-color="#fff8cf"/><stop offset=".4" stop-color="#ffb447" stop-opacity=".8"/><stop offset="1" stop-color="#ff5b27" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="animasMoon">
+ <stop stop-color="#e0f9ff" stop-opacity=".47"/><stop offset=".35" stop-color="#a9d4fb" stop-opacity=".17"/><stop offset="1" stop-color="#b7d1ff" stop-opacity="0"/>
+</radialGradient>
+<g id="animasBalloon">
+ <path d="M-6 20l2 13h8l2-13M-2 22v8m4-8v8" fill="none" stroke="#311c28" stroke-width=".85"/>
+ <path d="M-4.6 30.5h9.2l-1 6h-7.2z" fill="#502d32"/><path d="M-4 31h8" stroke="#ffbc6d" stroke-width="1.4"/>
+ <path d="M0-30C-15-30-24-20-23-6-22 6-14 12-7 23H7C14 12 22 6 23-6 24-20 15-30 0-30Z" fill="url(#animasSilk)" stroke="#ffbf7c" stroke-width=".7"/>
+ <path d="M-1-30C-14-28-20-19-18-6Q-17 5-6 22H-3Q-10 6-10-7Q-11-24-1-30M0-30C10-24 12-11 10-3Q9 8 3 22H6Q18 4 18-7Q19-23 0-30" fill="url(#animasGold)"/>
+ <path d="M0-30C-4-23-7-7-1 22H1C7-7 4-23 0-30" fill="#fdc569"/>
+ <path d="M-23-10Q-1-3 23-10L22-2Q0 6-22-2Z" fill="#102d43"/>
+ <path d="M-21-7l4 4 5-2 6 5 6-4 6 4 6-5 5 2 4-4" fill="none" stroke="#ffda99" stroke-width="1.3"/>
+ <path d="M-10 18h20l-3 6H-7z" fill="#802834"/>
+ <path d="M-7 23H7" stroke="#ffc86f" stroke-width="1.5"/>
+ <path d="M0-30C17-28 24-17 22.5-6" fill="none" stroke="#fff0bd" stroke-width=".8"/>
+ <g class="valley-burner" opacity=".27"><ellipse cy="17" rx="13" ry="16" fill="url(#animasFlame)"/><path d="M0 28q-4-4 0-11 4 7 0 11" fill="#fff2ba"/></g>
+</g>
+<g id="animasSwallow" fill="#152235">
+ <path class="valley-wing" d="M-11-3Q-5-4 0 .1 4-6 12-6 5-4 1 2L0 3Q-5-1-11-3"/>
+ <path d="M-3 2l4-2 3 1-4 1-4 2z"/>
+</g>
+  </defs>
  <rect width="1200" height="432" fill="url(#dusk)"/>
   <ellipse cx="575" cy="292" rx="490" ry="202" fill="url(#sunset)"/>
   <g fill="#ffeeda">
@@ -375,10 +443,23 @@
   <g class="comet" opacity="0" transform="translate(1600 -768)"><path d="M585 94l77-39-75 41z" fill="url(#beam)"/><use href="#yard-star" x="585" y="94" /></g>
   <circle cx="575" cy="277" r="116" fill="url(#halo)"/>
   <circle cx="575" cy="277" r="42" fill="url(#disc)"/>
+  <g class="valley-blue" opacity="0" aria-hidden="true">
+ <rect width="1200" height="370" fill="url(#animasBlue)"/>
+ <g><circle cx="566" cy="207" r="1" fill="#ffeccc" opacity="0.6"/><circle cx="830" cy="183" r="0.5" fill="#ffeccc" opacity="0.6"/><circle cx="429" cy="172" r="1.25" fill="#ffeccc" opacity="0.8"/><circle cx="1041" cy="199" r="0.85" fill="#ffeccc" opacity="0.8"/><circle cx="1053" cy="229" r="1.25" fill="#ffeccc" opacity="0.6"/><circle cx="286" cy="192" r="1.25" fill="#ffeccc" opacity="0.6"/><circle cx="130" cy="245" r="0.85" fill="#ffeccc" opacity="0.92"/><circle cx="14" cy="275" r="1.25" fill="#ffeccc" opacity="0.6"/><circle cx="390" cy="175" r="0.5" fill="#ffeccc" opacity="0.8"/><circle cx="486" cy="244" r="0.85" fill="#ffeccc" opacity="0.6"/><circle cx="614" cy="221" r="0.65" fill="#ffeccc" opacity="0.8"/><circle cx="1098" cy="285" r="0.85" fill="#ffeccc" opacity="0.92"/><circle cx="216" cy="187" r="1.25" fill="#ffeccc" opacity="0.6"/><circle cx="143" cy="170" r="0.85" fill="#ffeccc" opacity="0.8"/><circle cx="817" cy="198" r="1" fill="#ffeccc" opacity="0.8"/><circle cx="686" cy="209" r="0.5" fill="#ffeccc" opacity="0.6"/><circle cx="975" cy="182" r="1.25" fill="#ffeccc" opacity="0.92"/><circle cx="155" cy="251" r="0.5" fill="#ffeccc" opacity="0.92"/><circle cx="817" cy="227" r="0.85" fill="#ffeccc" opacity="0.92"/><circle cx="928" cy="237" r="0.85" fill="#ffeccc" opacity="0.92"/><circle cx="961" cy="248" r="0.5" fill="#ffeccc" opacity="0.8"/><circle cx="963" cy="179" r="1" fill="#ffeccc" opacity="0.8"/><circle cx="217" cy="232" r="1.25" fill="#ffeccc" opacity="0.6"/><circle cx="361" cy="172" r="0.65" fill="#ffeccc" opacity="0.92"/><circle cx="27" cy="189" r="0.65" fill="#ffeccc" opacity="0.92"/><circle cx="597" cy="165" r="1" fill="#ffeccc" opacity="0.8"/><circle cx="733" cy="215" r="1" fill="#ffeccc" opacity="0.92"/><circle cx="1051" cy="160" r="1" fill="#ffeccc" opacity="0.6"/><circle cx="498" cy="231" r="0.65" fill="#ffeccc" opacity="0.6"/><circle cx="612" cy="194" r="0.65" fill="#ffeccc" opacity="0.8"/><circle cx="1015" cy="232" r="1.25" fill="#ffeccc" opacity="0.8"/><circle cx="924" cy="232" r="1.25" fill="#ffeccc" opacity="0.6"/><circle cx="261" cy="169" r="0.85" fill="#ffeccc" opacity="0.6"/><circle cx="549" cy="246" r="1.25" fill="#ffeccc" opacity="0.8"/><circle cx="572" cy="196" r="0.85" fill="#ffeccc" opacity="0.8"/><circle cx="934" cy="158" r="1.25" fill="#ffeccc" opacity="0.92"/><circle cx="222" cy="250" r="1.25" fill="#ffeccc" opacity="0.92"/><circle cx="754" cy="277" r="0.5" fill="#ffeccc" opacity="0.6"/><circle cx="851" cy="180" r="0.5" fill="#ffeccc" opacity="0.8"/><circle cx="1146" cy="267" r="0.65" fill="#ffeccc" opacity="0.92"/><circle cx="479" cy="160" r="0.85" fill="#ffeccc" opacity="0.8"/><circle cx="613" cy="159" r="0.85" fill="#ffeccc" opacity="0.6"/><circle cx="989" cy="160" r="0.5" fill="#ffeccc" opacity="0.92"/><circle cx="1074" cy="259" r="0.5" fill="#ffeccc" opacity="0.8"/><circle cx="371" cy="159" r="0.5" fill="#ffeccc" opacity="0.8"/><circle cx="195" cy="175" r="1.25" fill="#ffeccc" opacity="0.8"/><circle cx="549" cy="252" r="0.5" fill="#ffeccc" opacity="0.92"/><circle cx="924" cy="183" r="1" fill="#ffeccc" opacity="0.8"/><circle cx="737" cy="246" r="0.85" fill="#ffeccc" opacity="0.8"/><circle cx="450" cy="281" r="0.85" fill="#ffeccc" opacity="0.8"/><circle cx="387" cy="230" r="0.65" fill="#ffeccc" opacity="0.8"/><circle cx="42" cy="228" r="0.85" fill="#ffeccc" opacity="0.92"/><circle cx="1005" cy="204" r="0.5" fill="#ffeccc" opacity="0.8"/><circle cx="84" cy="162" r="1.25" fill="#ffeccc" opacity="0.92"/><circle cx="374" cy="162" r="0.65" fill="#ffeccc" opacity="0.92"/><circle cx="749" cy="176" r="0.85" fill="#ffeccc" opacity="0.92"/><circle cx="603" cy="258" r="0.85" fill="#ffeccc" opacity="0.8"/><circle cx="1103" cy="153" r="0.85" fill="#ffeccc" opacity="0.6"/><circle cx="501" cy="235" r="0.5" fill="#ffeccc" opacity="0.92"/><circle cx="281" cy="196" r="0.5" fill="#ffeccc" opacity="0.8"/><circle cx="1049" cy="166" r="0.65" fill="#ffeccc" opacity="0.6"/><circle cx="70" cy="194" r="1" fill="#ffeccc" opacity="0.8"/><circle cx="831" cy="271" r="0.85" fill="#ffeccc" opacity="0.92"/><circle cx="441" cy="232" r="0.5" fill="#ffeccc" opacity="0.92"/><circle cx="1153" cy="189" r="0.85" fill="#ffeccc" opacity="0.6"/><circle cx="596" cy="233" r="0.5" fill="#ffeccc" opacity="0.92"/><circle cx="726" cy="154" r="0.85" fill="#ffeccc" opacity="0.8"/><circle cx="13" cy="215" r="0.65" fill="#ffeccc" opacity="0.8"/><circle cx="402" cy="240" r="0.65" fill="#ffeccc" opacity="0.92"/><circle cx="654" cy="232" r="0.5" fill="#ffeccc" opacity="0.8"/><circle cx="952" cy="188" r="1.25" fill="#ffeccc" opacity="0.8"/><circle cx="658" cy="192" r="1" fill="#ffeccc" opacity="0.92"/><circle cx="348" cy="158" r="0.65" fill="#ffeccc" opacity="0.92"/><circle cx="932" cy="234" r="0.65" fill="#ffeccc" opacity="0.92"/><circle cx="171" cy="163" r="0.65" fill="#ffeccc" opacity="0.92"/><circle cx="11" cy="186" r="0.5" fill="#ffeccc" opacity="0.92"/><circle cx="481" cy="161" r="0.85" fill="#ffeccc" opacity="0.92"/><circle cx="533" cy="248" r="0.5" fill="#ffeccc" opacity="0.92"/><circle cx="887" cy="226" r="0.5" fill="#ffeccc" opacity="0.8"/><circle cx="1137" cy="233" r="0.5" fill="#ffeccc" opacity="0.6"/><circle cx="109" cy="180" r="1" fill="#ffeccc" opacity="0.92"/><circle cx="1114" cy="224" r="0.65" fill="#ffeccc" opacity="0.6"/><circle cx="229" cy="284" r="0.85" fill="#ffeccc" opacity="0.8"/><circle cx="512" cy="211" r="1.25" fill="#ffeccc" opacity="0.6"/><circle cx="618" cy="278" r="0.5" fill="#ffeccc" opacity="0.8"/><circle cx="730" cy="161" r="1.25" fill="#ffeccc" opacity="0.8"/><circle cx="1127" cy="255" r="0.85" fill="#ffeccc" opacity="0.8"/><circle cx="342" cy="189" r="1" fill="#ffeccc" opacity="0.92"/><circle cx="48" cy="260" r="0.85" fill="#ffeccc" opacity="0.92"/><circle cx="786" cy="152" r="0.65" fill="#ffeccc" opacity="0.92"/><circle cx="59" cy="256" r="0.65" fill="#ffeccc" opacity="0.8"/><circle cx="130" cy="227" r="1.25" fill="#ffeccc" opacity="0.8"/><circle cx="35" cy="266" r="0.65" fill="#ffeccc" opacity="0.92"/><circle cx="1160" cy="282" r="0.5" fill="#ffeccc" opacity="0.8"/></g>
+ <g class="valley-moon" transform="translate(574 235)">
+  <circle r="110" fill="url(#animasMoon)"/>
+  <circle r="23" fill="#f6f4e3"/><g fill="#9cb1b6" opacity=".22"><circle cx="5" cy="7" r="6"/><circle cx="-10" cy="-8" r="4"/><circle cx="-7" cy="12" r="3"/><circle cx="12" cy="-8" r="3.4"/></g>
+ </g>
+</g>
   <g class="cloud" transform="translate(0)" fill="#ffa98d">
    <path d="M0 242h168l-52-4-33-5-34 4-17-1zm307 17h184l-81-4-17-3-12 1-19-3zm120 17h145l-42-3-38-5-29 4z" opacity=".59"/>
    <path d="M585 263h189l-72-6-19-3-14 2-31-1zm-79 27h145l-46-4-22-1zM933 267h292l-72-12-31 1-47-6z" opacity=".86"/>
   </g>
+  <g aria-hidden="true" class="valley-air">
+ <g transform="translate(747 237) scale(0.94)"><g class="valley-float"><use href="#animasBalloon" /></g></g>
+ <g transform="translate(317 229) scale(.45)"><g class="valley-distant"><use href="#animasBalloon" /></g></g>
+ <g transform="translate(427 229)"><g class="valley-flock"><g transform="translate(0 0) scale(1)" class="valley-bird-0"><use href="#animasSwallow" /></g><g transform="translate(27 -7) scale(0.79)" class="valley-bird-1"><use href="#animasSwallow" /></g><g transform="translate(-24 -8) scale(0.68)" class="valley-bird-2"><use href="#animasSwallow" /></g><g transform="translate(52 1) scale(0.57)" class="valley-bird-3"><use href="#animasSwallow" /></g><g transform="translate(-42 1) scale(0.58)" class="valley-bird-4"><use href="#animasSwallow" /></g></g></g>
+</g>
   <path d="M0 281l70-31 78 32 57-14 81 35 36-22 82-10 67 28 32-10 22 7 66-16 29 13 55-24 67 15 39-17 79 31 123-26 76 27 141-47v176H0z" fill="#ac606d"/>
   <g transform="translate(0 193) scale(1 2.03)">
      <path fill="#744f6f" d="M0 54l77-12 57 22 70-12 35 15 43-20 16 3 32-15 17 5 20-8 63 34 39-9 37 13 45-21 18 1 51-30 17 13 12-1 31 20 19-8 28 9 22-4 66 24 16-11 43 8 18-7 36 6 36-19 44 4 70-25 66 37 50-10v85H0z"/>
@@ -390,7 +471,8 @@
   <g transform="translate(0 231) scale(1 1.58)">
      <path fill="#203652" d="M0 67l85-20 56 16 48-4 92 23 41-9 13 2 34-14 69 21 98-20 85 19 50-10 46 13 46-12 51 12 53 15 50-5 64-21 85-5 51-25 65 32v55H0z"/>
   </g>
- <g transform="translate(0 276)">
+ <rect class="valley-haze" opacity="0" y="202" width="1200" height="230" fill="url(#animasShade)" aria-hidden="true"/>
+  <g transform="translate(0 276)">
      <path fill="#192d46" d="M-10 120l5-18 5 18M-4 120l7-33 7 33M4 120l7-31 7 31M11 120l7-31 7 31M17 120l8-35 8 35M25 120l5-20 5 20M34 120l8-36 8 36M44 120l8-34 8 34M52 120l7-28 7 28M58 120l8-34 8 34M68 120l8-35 8 35M74 120l6-27 6 27M84 120l6-27 6 27M93 120l6-25 6 25M102 120l6-26 6 26M112 120l9-42 9 42M122 120l8-36 8 36M131 120l9-40 9 40M138 120l8-35 8 35M144 120l7-33 7 33M150 120l9-43 9 43M159 120l10-46 10 46M166 120l10-45 10 45M172 120l11-51 11 51M181 120l9-39 9 39M187 120l8-38 8 38M195 120l10-47 10 47M203 120l9-41 9 41M209 120l11-54 11 54M216 120l9-43 9 43M225 120l9-44 9 44M235 120l10-48 10 48M244 120l7-32 7 32M254 120l10-45 10 45M262 120l9-44 9 44M272 120l6-26 6 26M280 120l7-29 7 29M287 120l8-34 8 34M297 120l6-24 6 24M307 120l6-23 6 23M316 120l5-17 5 17M323 120l6-23 6 23M332 120l7-28 7 28M339 120l7-28 7 28M346 120l7-31 7 31M354 120l6-23 6 23M361 120l7-31 7 31M367 120l7-31 7 31M376 120l7-30 7 30M385 120l5-19 5 19M395 120l5-21 5 21M404 120l8-37 8 37M410 120l8-37 8 37M417 120l6-23 6 23M425 120l6-25 6 25M431 120l8-38 8 38M439 120l8-35 8 35M447 120l7-32 7 32M454 120l7-30 7 30M462 120l7-31 7 31M468 120l9-43 9 43M475 120l7-33 7 33M485 120l7-30 7 30M491 120l9-44 9 44M499 120l9-43 9 43M509 120l10-45 10 45M518 120l8-37 8 37M524 120l9-39 9 39M530 120l9-40 9 40M540 120l8-36 8 36M549 120l9-44 9 44M557 120l9-41 9 41M564 120l9-42 9 42M574 120l9-44 9 44M582 120l10-46 10 46M591 120l9-40 9 40M600 120l9-40 9 40M609 120l9-41 9 41M615 120l9-44 9 44M624 120l8-34 8 34M632 120l9-41 9 41M641 120l7-33 7 33M651 120l7-33 7 33M658 120l8-35 8 35M666 120l8-36 8 36M672 120l7-32 7 32M681 120l7-28 7 28M690 120l5-21 5 21M700 120l6-27 6 27M706 120l5-22 5 22M714 120l6-25 6 25M722 120l6-27 6 27M731 120l6-25 6 25M737 120l6-23 6 23M747 120l7-29 7 29M755 120l6-24 6 24M765 120l6-24 6 24M772 120l6-27 6 27M778 120l6-27 6 27M788 120l7-33 7 33M797 120l7-28 7 28M805 120l8-34 8 34M813 120l9-40 9 40M821 120l9-40 9 40M828 120l8-34 8 34M836 120l8-37 8 37M845 120l8-38 8 38M852 120l8-37 8 37M859 120l9-39 9 39M868 120l8-38 8 38M877 120l9-39 9 39M885 120l10-49 10 49M894 120l10-46 10 46M902 120l8-36 8 36M912 120l9-40 9 40M920 120l9-43 9 43M927 120l7-32 7 32M936 120l7-31 7 31M945 120l8-34 8 34M951 120l8-34 8 34M961 120l7-31 7 31M968 120l9-44 9 44M974 120l7-33 7 33M984 120l9-39 9 39M993 120l8-38 8 38M999 120l7-31 7 31M1009 120l9-40 9 40M1016 120l9-41 9 41M1025 120l8-37 8 37M1033 120l9-44 9 44M1043 120l7-28 7 28M1052 120l7-29 7 29M1059 120l7-30 7 30M1067 120l7-28 7 28M1076 120l5-21 5 21M1084 120l7-33 7 33M1090 120l5-20 5 20M1100 120l5-21 5 21M1109 120l5-17 5 17M1116 120l5-20 5 20M1123 120l6-27 6 27M1130 120l7-30 7 30M1140 120l6-27 6 27M1146 120l6-24 6 24M1152 120l5-17 5 17M1159 120l6-26 6 26M1165 120l6-23 6 23M1174 120l6-25 6 25M1183 120l7-29 7 29M1193 120l7-32 7 32M1200 120l8-35 8 35M1210 120l8-34 8 34M1217 120l8-37 8 37"/>
   <path fill="#0e1d34" d="M-10 120l2-5 2 5M-1 120l4-16 4 16M5 120l5-17 5 17M11 120l3-9 3 9M17 120l4-16 4 16M24 120l4-14 4 14M32 120l4-14 4 14M40 120l3-10 3 10M49 120l3-11 3 11M55 120l5-17 5 17M61 120l4-13 4 13M68 120l3-9 3 9M74 120l3-10 3 10M82 120l3-10 3 10M88 120l4-12 4 12M93 120l5-18 5 18M101 120l5-18 5 18M109 120l4-13 4 13M118 120l5-17 5 17M123 120l5-22 5 22M132 120l4-15 4 15M137 120l5-22 5 22M145 120l6-24 6 24M154 120l5-19 5 19M161 120l7-29 7 29M170 120l5-22 5 22M178 120l7-33 7 33M187 120l7-31 7 31M194 120l7-29 7 29M202 120l6-25 6 25M211 120l6-27 6 27M217 120l7-31 7 31M226 120l6-26 6 26M233 120l7-30 7 30M242 120l5-21 5 21M251 120l5-19 5 19M256 120l5-18 5 18M264 120l4-14 4 14M272 120l5-18 5 18M281 120l3-11 3 11M290 120l4-12 4 12M295 120l3-8 3 8M300 120l4-13 4 13M308 120l3-8 3 8M315 120l3-9 3 9M322 120l2-5 2 5M331 120l3-6 3 6M336 120l4-12 4 12M341 120l3-7 3 7M346 120l2-2 2 2M352 120l3-7 3 7M361 120l2-5 2 5M367 120l3-9 3 9M372 120l3-11 3 11M379 120l3-8 3 8M386 120l4-15 4 15M391 120l2-5 2 5M396 120l4-15 4 15M401 120l3-7 3 7M406 120l4-16 4 16M411 120l3-8 3 8M419 120l3-9 3 9M428 120l5-20 5 20M435 120l5-21 5 21M441 120l5-21 5 21M450 120l5-20 5 20M456 120l5-19 5 19M465 120l6-25 6 25M473 120l6-23 6 23M479 120l5-20 5 20M488 120l6-25 6 25M494 120l5-22 5 22M499 120l6-23 6 23M507 120l5-19 5 19M512 120l5-20 5 20M518 120l5-19 5 19M527 120l5-22 5 22M534 120l6-26 6 26M541 120l5-22 5 22M547 120l5-18 5 18M554 120l5-22 5 22M562 120l6-23 6 23M569 120l6-24 6 24M574 120l6-26 6 26M583 120l7-31 7 31M590 120l5-21 5 21M597 120l7-28 7 28M603 120l6-27 6 27M608 120l5-22 5 22M614 120l5-19 5 19M619 120l6-26 6 26M626 120l6-24 6 24M634 120l5-19 5 19M640 120l5-18 5 18M649 120l5-22 5 22M657 120l5-18 5 18M665 120l4-13 4 13M674 120l3-10 3 10M683 120l3-11 3 11M692 120l3-11 3 11M698 120l3-6 3 6M705 120l3-7 3 7M712 120l3-10 3 10M719 120l3-10 3 10M726 120l3-8 3 8M735 120l3-9 3 9M744 120l2-4 2 4M753 120l3-10 3 10M760 120l2-3 2 3M768 120l4-12 4 12M775 120l2-4 2 4M782 120l4-14 4 14M789 120l2-5 2 5M798 120l4-15 4 15M807 120l4-14 4 14M815 120l4-12 4 12M824 120l5-21 5 21M832 120l4-14 4 14M840 120l5-20 5 20M846 120l7-28 7 28M854 120l7-28 7 28M862 120l5-21 5 21M870 120l6-26 6 26M877 120l5-19 5 19M883 120l6-27 6 27M889 120l6-25 6 25M894 120l6-26 6 26M903 120l5-22 5 22M908 120l5-22 5 22M915 120l7-29 7 29M920 120l5-22 5 22M928 120l6-23 6 23M934 120l6-23 6 23M942 120l7-28 7 28M951 120l6-27 6 27M960 120l5-21 5 21M965 120l6-27 6 27M972 120l6-27 6 27M980 120l6-27 6 27M987 120l5-19 5 19M994 120l5-21 5 21M1003 120l5-17 5 17M1010 120l5-21 5 21M1017 120l4-15 4 15M1023 120l5-21 5 21M1030 120l6-25 6 25M1037 120l4-16 4 16M1043 120l5-19 5 19M1052 120l5-22 5 22M1061 120l4-14 4 14M1068 120l5-19 5 19M1075 120l5-19 5 19M1081 120l4-16 4 16M1090 120l4-15 4 15M1098 120l3-9 3 9M1103 120l4-14 4 14M1109 120l2-3 2 3M1115 120l2-4 2 4M1120 120l3-8 3 8M1127 120l2-3 2 3M1132 120l3-7 3 7M1138 120l3-6 3 6M1143 120l3-8 3 8M1151 120l3-8 3 8M1156 120l2-2 2 2M1163 120l2-2 2 2M1170 120l3-9 3 9M1175 120l3-10 3 10M1182 120l2-5 2 5M1189 120l3-10 3 10M1198 120l3-9 3 9M1207 120l4-12 4 12M1216 120l5-20 5 20"/>
   <g fill="#102938">
@@ -405,6 +487,11 @@
   <path d="M0 114h1200v42H0z" fill="#345568"/>
   <path fill="#7d9194" d="M255 139h162l-78 2zm28 12h185l-123 2zm216-11h176l-82 2zm144 7h114l-50 2zm115-17h115l-94 2z"/>
   <path fill="#edac6c" d="M832 128h106l-66 2zm-29 10h118l-44 3zm62 6h83l-66 2zm-56 6h107l-36 3z"/>
+  <g transform="translate(421 117)">
+    <g class="river-lights" opacity=".78">
+      <use href="#reflected-train" x="0"/><use href="#reflected-train" x="-1930.195"/>
+    </g>
+  </g>
   <path fill="#0a1725" d="M0 111l156 2 68 12 32 17 66 14H0zm1200 1h-181l-66 14-45 30h292z"/>
      <!-- Timber trestle, continuous rail and station -->
   <g transform="translate(0 117)">
@@ -437,6 +524,16 @@
     <circle cx="54" cy="-20" r="34" fill="url(#halo)" opacity=".55"/>
     <path d="M-18 0h150" stroke="#ffc175" stroke-width="3"/>
   </g>
+  <g aria-hidden="true" transform="translate(1072 55)">
+ <g fill="#f6d9c5">
+  <path class="valley-smoke" opacity=".16" d="M-2 0C-2-14-45-9-37-31Q-36-17-14-16Q9-11 2 0"/>
+  <path class="valley-smoke valley-late" opacity=".14" d="M-1 0C-13-14-26-3-43-28Q-28-13-17-15Q0-12 1 0"/>
+ </g>
+</g>
+<g class="valley-windows" opacity=".44" aria-hidden="true">
+ <circle cx="1008" cy="97" r="27" fill="url(#halo)"/><circle cx="1078" cy="97" r="27" fill="url(#halo)"/>
+ <circle cx="1039" cy="98" r="32" fill="url(#halo)"/>
+</g>
   <g transform="translate(934 116)">
     <path d="M0 0v-60m-5 59v-50m0 9h5m-5 10h5m-5 10h5m-5 10h5" stroke="#081728" stroke-width="2.5"/>
     <path d="M0-57l22-17 4 6L2-51z" fill="#ed7645" stroke="#0a1827" stroke-width="1.6"/>
@@ -512,8 +609,8 @@
     <p class="links feature-action"><a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try it without signing in<span class="sr"> for Ticket Triage Service</span></a></p>
   </header>
   <figure class="feature-media">
-<a class="project-image" href="/assets/img/ticket-triage-service-1000.webp" data-project-title="Ticket Triage Service" aria-label="View the full-size Ticket Triage Service screenshot">
-<img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="389" alt="Demo ticket list with status, category, and priority filters" loading="lazy" decoding="async" fetchpriority="low">
+<a class="project-image" href="/assets/img/ticket-triage-service-1000.webp" data-project-title="Ticket Triage Service" aria-label="Enlarge Ticket Triage Service screenshot">
+<img src="/assets/img/ticket-triage-service.webp" srcset="/assets/img/ticket-triage-service.webp 680w, /assets/img/ticket-triage-service-1000.webp 1000w" sizes="auto, (min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="389" alt="Demo ticket list with status, category, and priority filters" loading="lazy" decoding="async" fetchpriority="low">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
 </a>
     <figcaption>Ticket queue with fictional sample data</figcaption>
@@ -563,8 +660,8 @@
 </article>
 
 <article class="card project-card project-card-secondary reveal fade-rise" id="invoice-reconciliation" tabindex="-1" aria-labelledby="invoice-reconciliation-heading">
-<a class="project-image" href="/assets/img/invoice-reconciliation.png" data-project-title="Invoice Reconciliation" aria-label="View the full-size Invoice Reconciliation screenshot">
-<img src="/assets/img/invoice-reconciliation.png" srcset="/assets/img/invoice-reconciliation-640.png 640w, /assets/img/invoice-reconciliation-960.png 960w, /assets/img/invoice-reconciliation.png 1280w" sizes="(max-width: 47rem) calc(100vw - 8.5vw), (max-width: 63rem) calc((100vw - 10.5vw) / 2), calc((min(100vw, 86rem) - 7.2rem - 2.8rem) / 3)" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low" alt="Fictional invoice reconciliation showing matched entries and five differences in the results table">
+<a class="project-image" href="/assets/img/invoice-reconciliation.png" data-project-title="Invoice Reconciliation" aria-label="Enlarge Invoice Reconciliation screenshot">
+<img src="/assets/img/invoice-reconciliation.png" srcset="/assets/img/invoice-reconciliation-640.png 640w, /assets/img/invoice-reconciliation-960.png 960w, /assets/img/invoice-reconciliation.png 1280w" sizes="auto, (max-width: 47rem) calc(100vw - 8.5vw), (max-width: 63rem) calc((100vw - 10.5vw) / 2), calc((min(100vw, 86rem) - 7.2rem - 2.8rem) / 3)" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low" alt="Fictional invoice reconciliation showing matched entries and five differences in the results table">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
 </a>
 <figure class="repo-demo">
@@ -579,7 +676,7 @@
 <p>Compare two invoice exports in the browser. The sample finds <strong>2 matches and 5 invoices to review</strong>, including duplicate rows and amount or currency differences.</p>
 <p class="project-stack">JavaScript &middot; CSV &middot; Integer-cent arithmetic</p>
 <div class="project-check">
-<a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/afbbb35e857acd5ae41daf9bfdb8cda5fd59909d/reconcile.test.mjs#L52-L65"><span class="check-mark" aria-hidden="true">✓</span>CSV validation test<span class="sr"> for Invoice Reconciliation</span> <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/afbbb35e857acd5ae41daf9bfdb8cda5fd59909d/reconcile.test.mjs#L52-L64"><span class="check-mark" aria-hidden="true">✓</span>CSV validation test<span class="sr"> for Invoice Reconciliation</span> <span aria-hidden="true">↗</span></a>
 <p>An invalid row produces a line number without repeating the row in the error.</p>
 </div>
 <p class="links">
@@ -591,8 +688,8 @@
 </article>
 
 <article class="card project-card project-card-secondary reveal fade-rise" id="status-monitor-project" tabindex="-1" aria-labelledby="status-monitor-project-heading">
-<a class="project-image" href="/assets/img/status-monitor-1000.webp" data-project-title="Status Monitor" aria-label="View the full-size Status Monitor screenshot">
-<img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="(min-width: 80rem) 36rem, (min-width: 50rem) 45vw, calc(100vw - 2rem)" width="680" height="379" alt="Public status page showing a healthy service and recent uptime checks" loading="lazy" decoding="async" fetchpriority="low">
+<a class="project-image" href="/assets/img/status-monitor-1000.webp" data-project-title="Status Monitor" aria-label="Enlarge Status Monitor screenshot">
+<img src="/assets/img/status-monitor.webp" srcset="/assets/img/status-monitor.webp 680w, /assets/img/status-monitor-1000.webp 1000w" sizes="auto, (max-width: 47rem) calc(100vw - 8.5vw), (max-width: 63rem) calc((100vw - 10.5vw) / 2), calc((min(100vw, 86rem) - 7.2rem - 2.8rem) / 3)" width="680" height="379" alt="Public status page showing a healthy service and recent uptime checks" loading="lazy" decoding="async" fetchpriority="low">
 <span class="image-action" aria-hidden="true">Enlarge &#8599;</span>
 </a>
 <figure class="repo-demo">
@@ -616,7 +713,7 @@
 <a href="#case-status-monitor">Case study<span class="sr"> for Status Monitor</span></a>
 <a href="/labs/signal-replay/">Replay an outage</a>
 <a href="#incident-example-heading">Incident example</a>
-<a href="https://github.com/dkupratis-debug/status-monitor/blob/ee6e8d168552a408bbe2edd93e6a2c7c47192f4d/web/src/App.test.tsx#L107-L233">Frontend tests<span class="sr"> for Status Monitor</span></a>
+<a href="https://github.com/dkupratis-debug/status-monitor/blob/ee6e8d168552a408bbe2edd93e6a2c7c47192f4d/web/src/App.test.tsx#L105-L233">Frontend tests<span class="sr"> for Status Monitor</span></a>
 </p>
 <details class="walkthrough">
 <summary><span class="walkthrough-start">Watch or read the walkthrough</span><span class="walkthrough-stop">Close the walkthrough</span><span class="sr"> for Status Monitor</span></summary>
@@ -696,7 +793,7 @@
 <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/d340e7720edb21d273e60724b501c476736c379b/tests/test_app.py#L21-L30"><span class="check-mark" aria-hidden="true">✓</span>Security header test<span class="sr"> for FlaskAppEnhanced</span> <span aria-hidden="true">↗</span></a>
 <p>The app home page sends nosniff, denies framing, and includes a request id.</p>
 </div>
-<p class="links"><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced">Code<span class="sr"> for FlaskAppEnhanced</span></a></p>
+<p class="links"><a href="/labs/json-echo/">Try the JSON lab<span class="sr"> for FlaskAppEnhanced</span></a> <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced">Code<span class="sr"> for FlaskAppEnhanced</span></a></p>
 </div>
 </article>
   </div>
@@ -714,9 +811,9 @@
         <p class="labs-tag">Hands-on labs</p>
         <h2 id="labs" tabindex="-1">Dispatch Board</h2>
       </div>
-      <p>Five browser labs with built-in examples. No login.</p>
+      <p>Six browser labs with built-in examples. No login.</p>
     </div>
-    <div class="lab-routes" aria-labelledby="labs">
+    <div class="lab-routes" role="group" aria-labelledby="labs">
       <a class="lab-route reveal" href="/labs/signal-replay/" aria-labelledby="kicker-signal-replay name-signal-replay summary-signal-replay action-signal-replay">
         <span class="lab-kicker" id="kicker-signal-replay">01 &nbsp;/&nbsp; Monitoring</span>
         <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path opacity=".35" d="M1 36h238M1 14h238M1 58h238"/><path class="drawing" pathLength="1" d="M2 36h30l7-9 8 18 12-40 10 62 12-41 9 10h28l9-9 7 14 12-24 8 38 8-19h60"/><circle cx="226" cy="36" r="6" fill="currentColor"/><circle cx="226" cy="36" r="12" opacity=".4"/></svg>
@@ -728,7 +825,7 @@
         <span class="lab-kicker" id="kicker-ci-coverage">02 &nbsp;/&nbsp; Test automation</span>
         <svg viewBox="0 0 240 72" class="instrument" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="none"><rect x="6" y="12" width="13" height="18" rx="2"/><rect x="6" y="40" width="13" height="18" rx="2"/><rect x="25.5" y="12" width="13" height="18" rx="2"/><rect x="25.5" y="40" width="13" height="18" rx="2"/><rect x="45" y="12" width="13" height="18" rx="2"/><rect x="45" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="64.5" y="12" width="13" height="18" rx="2"/><rect x="64.5" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="84" y="12" width="13" height="18" rx="2"/><rect x="84" y="40" width="13" height="18" rx="2" class="vacant"/><rect x="103.5" y="12" width="13" height="18" rx="2"/><rect x="103.5" y="40" width="13" height="18" rx="2"/><rect x="123" y="12" width="13" height="18" rx="2"/><rect x="123" y="40" width="13" height="18" rx="2"/><rect x="142.5" y="12" width="13" height="18" rx="2"/><rect x="142.5" y="40" width="13" height="18" rx="2"/><rect x="162" y="12" width="13" height="18" rx="2"/><rect x="162" y="40" width="13" height="18" rx="2"/><rect x="181.5" y="12" width="13" height="18" rx="2"/><rect x="181.5" y="40" width="13" height="18" rx="2"/><rect x="201" y="12" width="13" height="18" rx="2"/><rect x="201" y="40" width="13" height="18" rx="2"/><rect x="220.5" y="12" width="13" height="18" rx="2"/><rect x="220.5" y="40" width="13" height="18" rx="2"/></g></svg>
         <h3 id="name-ci-coverage">CI Coverage Diff</h3>
-        <p id="summary-ci-coverage">Both Playwright runs passed. Compare the test IDs to spot three missing checkout tests.</p>
+        <p id="summary-ci-coverage">Both Playwright runs passed. Find the three missing checkout tests, then try two ways to bring the count back to 12.</p>
         <span class="lab-route-action" id="action-ci-coverage">Compare the runs <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="lab-route reveal" href="/labs/incident-timeline/" aria-labelledby="kicker-incident-timeline name-incident-timeline summary-incident-timeline action-incident-timeline">
@@ -750,6 +847,12 @@
         <h3 id="name-recovery">Recovery Review</h3>
         <p id="summary-recovery">Three records before and three after. Find a changed file and an unexpected owner grant in two fictional cases.</p>
         <span class="lab-route-action" id="action-recovery">Compare records <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="lab-route recovery reveal" href="/labs/json-echo/" aria-labelledby="kicker-json name-json summary-json action-json">
+        <span class="lab-kicker" id="kicker-json">06 &nbsp;/&nbsp; Regression tests</span>
+        <h3 id="name-json">JSON Echo Lab</h3>
+        <p id="summary-json">A Flask request returned 200 but lost a value. Try a few JSON inputs and turn the bug into a pytest case.</p>
+        <span class="lab-route-action" id="action-json">Compare values <span aria-hidden="true">→</span></span>
       </a>
     </div>
     <div class="dispatch-scenario" id="invoice-export-walkthrough" tabindex="-1">
@@ -818,6 +921,24 @@
 <dd>A regression test reruns triage after an agent corrects the category and priority. It checks that both choices and the override message generated by the API survive the rerun.</dd>
 </div>
 </dl>
+<div class="ticket-trace" id="priority-trace" role="group" aria-labelledby="trace-title">
+  <p id="trace-title">Fictional ticket · Typo on a button</p>
+  <div class="decision-flow">
+    <div><span>Customer</span><strong>Urgent</strong></div>
+    <div><span>Rule</span><strong>Low</strong></div>
+    <div><span>Agent</span><strong>High</strong></div>
+  </div>
+  <div class="trace-step" hidden>
+    <p id="trace-outcome" role="status" aria-atomic="true"></p>
+    <button id="trace-next" type="button" aria-controls="trace-outcome">Set to High</button>
+  </div>
+</div>
+<details class="priority-example">
+  <summary>What happens to the customer’s original priority?</summary>
+  <p>In this sample ticket, the customer marks a typo <strong>Urgent</strong>. A rule suggests <strong>Low</strong> and an agent chooses <strong>High</strong>.</p>
+  <img src="/assets/img/priority-run.svg" width="960" height="480" loading="lazy" decoding="async" alt="A sample ticket passes three signals from the customer to the rule and then to the agent. The system keeps both the request and the decision.">
+  <p>Rerunning triage keeps the agent’s <strong>High</strong> priority. The original <strong>Urgent</strong> request stays on record. <a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/5a61969cb1eb6ef631dccbd27f8a20853c79fbdf/tests/test_tickets.py#L135-L173">Read the priority test</a></p>
+</details>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1">Try the Ticket Triage walkthrough</a>
 <a href="https://dkupratis-debug.github.io/ticket-triage-service/">Sign in to live demo</a>
@@ -851,10 +972,42 @@
 <dd>Reconciliation tests cover duplicates and a one-cent difference near the allowed limit. An interface test verifies that editing or clearing data removes stale results.</dd>
 </div>
 </dl>
+<fieldset class="invoice-check">
+  <legend>What would you flag?</legend>
+  <div class="invoice-choices">
+    <input type="radio" name="sample-invoice" id="source-101" checked aria-describedby="amount-data">
+    <label for="source-101">INV-101</label>
+    <input type="radio" name="sample-invoice" id="source-102" aria-describedby="currency-data">
+    <label for="source-102">INV-102</label>
+    <input type="radio" name="sample-invoice" id="source-105" aria-describedby="duplicate-data">
+    <label for="source-105">INV-105</label>
+    <div class="invoice-pair invoice-101" id="amount-data">
+      <span>Source <b>USD 89.03</b></span>
+      <span>Ledger <b>USD 89.30</b></span>
+    </div>
+    <div class="invoice-pair invoice-102" id="currency-data">
+      <span>Source <b>EUR 410.00</b></span>
+      <span>Ledger <b>USD 410.00</b></span>
+    </div>
+    <div class="invoice-pair invoice-105" id="duplicate-data">
+      <span>Source · 2 rows <b>USD 450.00 each</b></span>
+      <span>Ledger · 1 row <b>USD 450.00</b></span>
+    </div>
+    <details class="invoice-result">
+      <summary>See the finding</summary>
+      <div aria-live="polite" aria-atomic="true">
+        <p class="invoice-101"><strong>27 cents higher.</strong> The ledger shows 8,930 cents. The source shows 8,903. I compare whole cents to avoid rounding errors.</p>
+        <p class="invoice-102"><strong>Different currencies.</strong> Both amounts read 410.00. I flag the currency first because subtracting dollars from euros would be misleading.</p>
+        <p class="invoice-105"><strong>Duplicate ID.</strong> Two source rows share this ID. I flag the duplicate before comparing amounts so the same invoice doesn’t get counted twice.</p>
+      </div>
+    </details>
+    <a class="invoice-source" href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/33c6a8ec586bb99bd44afbdc35c6da913cd9d3e8/app.mjs#L12-L28">Sample data <span aria-hidden="true">↗</span></a>
+  </div>
+</fieldset>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/invoice-reconciliation/">Try the Invoice Reconciliation demo</a>
-<a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/afbbb35e857acd5ae41daf9bfdb8cda5fd59909d/reconcile.test.mjs#L7-L49">Reconciliation tests</a>
-<a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/afbbb35e857acd5ae41daf9bfdb8cda5fd59909d/app.test.mjs#L4-L41">Interface test</a>
+<a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/afbbb35e857acd5ae41daf9bfdb8cda5fd59909d/reconcile.test.mjs#L7-L50">Reconciliation tests</a>
+<a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/afbbb35e857acd5ae41daf9bfdb8cda5fd59909d/app.test.mjs#L4-L64">Interface test</a>
 </p>
 </div>
 </article>
@@ -884,7 +1037,7 @@
 </dl>
 <p class="links">
 <a class="demo-link" href="https://dkupratis-debug.github.io/status-monitor/">View Status Monitor</a>
-<a href="https://github.com/dkupratis-debug/status-monitor/blob/ee6e8d168552a408bbe2edd93e6a2c7c47192f4d/web/src/App.test.tsx#L107-L233">Read the frontend tests</a>
+<a href="https://github.com/dkupratis-debug/status-monitor/blob/ee6e8d168552a408bbe2edd93e6a2c7c47192f4d/web/src/App.test.tsx#L105-L233">Read the frontend tests</a>
 <a href="https://github.com/dkupratis-debug/status-monitor">Code<span class="sr"> for Status Monitor</span></a>
 </p>
 </div>
@@ -896,7 +1049,7 @@
 <p class="links">
 <a href="https://github.com/dkupratis-debug/status-monitor/actions/runs/48201055512">01:00 UTC run</a>
 <a href="https://github.com/dkupratis-debug/status-monitor/actions/runs/48302734166">12:32 UTC run</a>
-<a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/src/status_monitor/checker.py#L225-L240">How workers avoid duplicate checks</a>
+<a href="https://github.com/dkupratis-debug/status-monitor/blob/678222a97a6af6a8c7250375b86f21d720609a23/src/status_monitor/checker.py#L221-L239">How workers avoid duplicate checks</a>
 <a href="/journal/uptime-gaps/">What 100% uptime can hide</a>
 <a href="https://github.com/dkupratis-debug/status-monitor#how-missed-checks-recover">Recovery design</a>
 </p>
@@ -1144,7 +1297,7 @@
         <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36"><img src="/assets/stack/python.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Python<small>Ticket Triage API</small></span></a></li>
         <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/web/src/api.ts#L1-L20"><img src="/assets/stack/typescript.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>TypeScript<small>Typed API client</small></span></a></li>
         <li><a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/main/reconcile.mjs#L66"><img src="/assets/stack/javascript.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>JavaScript<small>Invoice matching</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/tools/dashboard/collector.py#L222-L284"><img src="/assets/stack/sql.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>SQL<small>Dashboard queries</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/tools/dashboard/collector.py#L270-L323"><img src="/assets/stack/sql.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>SQL<small>Dashboard queries</small></span></a></li>
       </ul>
     </div>
     <div class="stack-row">
@@ -1158,17 +1311,17 @@
     <div class="stack-row">
       <h3>APIs and data</h3>
       <ul>
-        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/main.py#L12-L36"><img src="/assets/stack/fastapi.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>FastAPI<small>Ticket routes</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/5a61969cb1eb6ef631dccbd27f8a20853c79fbdf/src/ticket_triage/routes.py#L72-L109"><img src="/assets/stack/fastapi.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>FastAPI<small>Ticket routes</small></span></a></li>
         <li><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/main/app/__init__.py#L8-L91"><img src="/assets/stack/flask.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Flask<small>Application setup</small></span></a></li>
         <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/postgresql.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>PostgreSQL<small>Test database</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/src/ticket_triage/db.py#L5-L19"><img src="/assets/stack/sqlalchemy.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>SQLAlchemy<small>Database sessions</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/5a61969cb1eb6ef631dccbd27f8a20853c79fbdf/src/ticket_triage/db.py#L27-L44"><img src="/assets/stack/sqlalchemy.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>SQLAlchemy<small>Database sessions</small></span></a></li>
       </ul>
     </div>
     <div class="stack-row">
       <h3>Testing and delivery</h3>
       <ul>
-        <li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/main/tests/test_checkout.py#L5-L40"><img src="/assets/stack/pytest.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>pytest<small>Checkout tests</small></span></a></li>
-        <li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/main/tests/test_checkout.py#L5-L40"><img src="/assets/stack/playwright.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Playwright<small>Browser automation</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/2bc10331dbb5084d280331838ef5af502be4007a/tests/test_checkout.py#L40-L77"><img src="/assets/stack/pytest.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>pytest<small>Checkout tests</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/playwright-qa-demo/blob/2bc10331dbb5084d280331838ef5af502be4007a/tests/test_checkout.py#L40-L77"><img src="/assets/stack/playwright.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Playwright<small>Browser automation</small></span></a></li>
         <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/githubactions.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>GitHub Actions<small>CI workflow</small></span></a></li>
         <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/main/Dockerfile"><img src="/assets/stack/docker.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Docker<small>API container</small></span></a></li>
         <li><a href="https://github.com/dkupratis-debug/status-monitor/blob/main/.github/workflows/ci.yml#L17-L58"><img src="/assets/stack/linux.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Linux<small>Ubuntu CI runner</small></span></a></li>
@@ -1191,14 +1344,189 @@
 
 <section class="section contact-panel studio-contact" aria-labelledby="contact">
   <div class="section-heading reveal fade-rise">
+    <p class="river-caption">Animas River <span aria-hidden="true">/</span> Durango, CO</p>
     <h2 id="contact" tabindex="-1">Get in touch</h2>
     <p class="section-intro">I’m open to software engineering, support engineering, and QA automation roles, including contract work.</p>
+    <div class="contact-actions">
+      <a href="https://www.linkedin.com/in/davidkupratis" aria-label="LinkedIn · David Kupratis">LinkedIn <span aria-hidden="true">&nearr;</span></a>
+      <a href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf" type="application/pdf">Project brief (PDF) <span aria-hidden="true">&nearr;</span></a>
+    </div>
+  </div>
+  <div class="river-sky">
+    <input class="river-pause" id="river-pause" type="checkbox">
+    <label for="river-pause"><span class="sr">Pause river lights</span></label>
+    <svg viewBox="0 0 1200 240" aria-hidden="true" focusable="false" class="river-art">
+  <defs>
+    <linearGradient id="arSky" x2="0" y2="1">
+      <stop stop-color="#0b1e37"/><stop offset=".2" stop-color="#244566"/>
+      <stop offset=".46" stop-color="#656384"/><stop offset=".68" stop-color="#c77567"/>
+      <stop offset=".84" stop-color="#ffb876"/><stop offset="1" stop-color="#ffda9b"/>
+    </linearGradient>
+    <radialGradient id="arGlowSky">
+      <stop stop-color="#ffdd9e"/><stop offset=".43" stop-color="#fda46e" stop-opacity=".68"/><stop offset="1" stop-color="#ff8872" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="arLamp">
+      <stop stop-color="#fff6bd"/><stop offset=".12" stop-color="#ffce74" stop-opacity=".88"/>
+      <stop offset=".42" stop-color="#ff893c" stop-opacity=".42"/><stop offset="1" stop-color="#ff7638" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="arShine">
+      <stop stop-color="#fcda9f" stop-opacity=".5"/><stop offset="1" stop-color="#c1d4de" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arRiver" x2="0" y2="1">
+      <stop stop-color="#ddb588"/><stop offset=".23" stop-color="#4e8285"/>
+      <stop offset=".54" stop-color="#1a5462"/><stop offset="1" stop-color="#10283f"/>
+    </linearGradient>
+    <linearGradient id="arWake" x2="0" y2="1">
+      <stop stop-color="#ffdc89"/><stop offset=".4" stop-color="#f4945e"/><stop offset="1" stop-color="#7e4654" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="arFade">
+      <stop stop-color="#0a1424"/><stop offset=".6" stop-color="#0a1424"/>
+      <stop offset=".77" stop-color="#0a1424" stop-opacity=".93"/><stop offset="1" stop-color="#0a1424" stop-opacity="0"/>
+    </linearGradient>
+    <path id="arFir" d="M0-78l2 10 2 5-2-1 4 7-2-1 4 7-5-2 4 5-2-1 6 8-5-1 8 9-8-3 5 6-2-1 8 8-7-2 4 5-5-2 10 12-8-3 3 4-10-3-2 2v10h-4v-12l-8 3 1-2-10 4 9-10-3 1 5-7-10 4 9-10-3 1 5-7-7 3 6-9-4 2 6-8-4 1 5-8-3 1 4-8-2 1z"/>
+    <path id="arGrove" d="M0 0l4-14 2 8 2-4 1 3 4-14 2 8-1-1 4 8 2-7 3 8 4-18 2 9-1-1 2 5 2-6 3 11 4-17 2 7-1-1 3 9 3-11 3 11 2-3 4 9v6H0z"/>
+    <g id="arRidge">
+      <use xlink:href="#arGrove"/><use xlink:href="#arGrove" x="52" transform="scale(1 .72)"/>
+      <use xlink:href="#arGrove" x="104"/><use xlink:href="#arGrove" x="156" transform="scale(1 1.19)"/>
+    </g>
+    <g id="arHouse">
+      <path fill="#122a3a" d="M0 0v-16l13-11 10 9h13l9 8v10z"/>
+      <path fill="#091a2b" d="M24 0v-14l-11-13h21l12 13H29V0z"/>
+      <path d="M-3-13l16-15h23l12 14M13-28l13 15" stroke="#cc7954" stroke-width="1.2" fill="none"/>
+      <path fill="#ffc277" d="M5-11h3v6H5zm5 0h3v6h-3zm7 0h3v6h-3zm-6-8h4v3h-4zm22 8h4v4h-4zm6 0h3v4h-3z"/>
+      <circle cx="10" cy="-8" r="14" fill="url(#arLamp)" opacity=".7"/>
+    </g>
+    <g id="arPost">
+      <path d="M0 0v-19m-4 1h8" stroke="#0a1a2b" stroke-width="1.7"/>
+      <path d="M-3-17l3-5 3 5-1 5h-4z" fill="#0c1c2c"/>
+      <circle cy="-15" r="16" fill="url(#arLamp)"/>
+      <rect x="-1.2" y="-17" width="2.4" height="4" rx=".6" fill="#fff8c0"/>
+    </g>
+    <path id="arRipple" d="M-6 0h14L4 1h-8zm-4 3h13l-7 1zm9 3h14L2 7zm-6 5H9l-5 1h-9zm-8 4H4l-9 1zm10 5h21L3 21zm-9 7H2l-9 1zm16 6h20L6 34z"/>
+  </defs>
+
+  <!-- Copper light in a gap between the ridges -->
+  <rect width="1200" height="240" fill="#0a1424"/>
+  <path fill="url(#arSky)" d="M380 0h820v140H380z"/>
+  <ellipse class="ar-air" cx="944" cy="115" rx="225" ry="100" fill="url(#arGlowSky)" opacity=".51"/>
+  <g fill="#ffdfbc">
+    <circle cx="633" cy="13" r=".7"/><circle cx="684" cy="40" r="1"/>
+    <circle cx="727" cy="19" r=".6"/><circle cx="798" cy="30" r="1.1"/>
+    <circle cx="838" cy="11" r=".8"/><circle cx="869" cy="43" r=".65"/>
+    <circle cx="903" cy="23" r=".8"/><circle cx="998" cy="35" r=".65"/>
+    <circle cx="1036" cy="21" r=".8"/><circle cx="1120" cy="13" r=".75"/>
+    <circle cx="1153" cy="34" r=".8"/>
+    <path d="M1067 29l.7 3.2 3.3.8-3.3.7-.7 3.3-.8-3.3-3.2-.7 3.2-.8z"/>
+  </g>
+  <circle cx="950" cy="43" r="43" fill="url(#arShine)" opacity=".55"/>
+  <path d="M944 30.2a14 14 0 1 0 14.6 23.8A14.5 14.5 0 0 1 944 30.2Z" fill="#ffedc4"/>
+  <path d="M608 63l95-6 15 4 57 2zm85-20 34-5 13 1 51 2zm102 24 39-4 12 2 43-1zm60 13 55-5 15 2 72-4-81 7zm144-26 70-8 25 3 59-3zm-30 12 50-5 32 1-31 3z" fill="#ffb18a" opacity=".43"/>
+  <path d="M667 64l92-1-47 3zm185 18 78-3-40 3zm159-25 89-7-40 5z" fill="#ffd49b" opacity=".68"/>
+  <path fill="#a45f67" d="M541 114l114-22 64 4 52-29 69 25 27-4 14 5 13-3 19 12 16-5 9-6 18 8 57-21 63 19 62-45 62 23v90H541z"/>
+  <path fill="#6a506a" d="M440 33l98 12 35 22 24-16 34 16 56 21 61-39 24 12 10-5 25 17 10-2 41 23 8-2 15 11 26 7 18-6 23 6 48-19 13 1 47-24 9 3 36-28 25 17 25-18 49 12v126H440z"/>
+  <path fill="#dc7b5d" d="M678 94l70-45 24 12 10-5 25 17 10-2 41 23-42-15-7 6-18-17-7 6-5-13-10 9-15-14-18 21 3-11-19 11zm300 7 77-33 10 3 36-28 26 18-22-9-7 11-3-7-24 19-14-1-23 15 5-8z"/>
+  <path fill="#ffb674" d="M714 71l34-22 16 8-14-4-8 7 2-5-15 8 2 2-14 9zm49-5 19-10 18 12-17-7 3 6-6-6-9 8zm298 8 40-31 12 8-10-4-5 9-1-6-9 7 1 2-12 4z"/>
+  <path fill="#874f65" d="M735 77l18-20 11 16-10-8 5 10-6-5-12 11zm62-2 11 11 16-5-16 17zm286-9 12-9 5 7 10-10 17 13-16-7-10 20-6-15z"/>
+  <path fill="#413f5d" d="M439 27l105-10 67 23 50 39 24 6 26-7 9-4 14 10 19-5 36 15 11-2 11 8 22-2 61 25 43-3 36-9 60-25 10 4 29-16 49 14 37-33 42 19v115H439z"/>
+  <path d="M503 64l51-20 15 6 35 4 13-5 47 38 16 9 27 7 33 15 29-1 33 16 53 9 58-9 23 2 30-10 37-4 33-14 43-5 48-22 73-26v131H503z" fill="#1f364c"/>
+  <g fill="#1f364c">
+    <use xlink:href="#arRidge" transform="translate(570 46) skewY(26) scale(.8 .75)"/>
+    <use xlink:href="#arRidge" transform="translate(748 119) skewY(11) scale(.64 .44)"/>
+    <use xlink:href="#arRidge" transform="translate(971 129) skewY(-14) scale(.57 .45)"/>
+    <use xlink:href="#arRidge" transform="translate(1081 104) skewY(-24) scale(.66 .92)"/>
+  </g>
+  <!-- River and reflections -->
+  <path d="M543 146q241 5 360-9l39-3 42 6 216 6v94H543z" fill="url(#arRiver)"/>
+  <path d="M597 141l283 2 25 3-63 4 53 1-61 7 35 2-20 6 17 5-46 12-20 7-9 7 32 5-36 5 63 1-45 7H597zm603-4-221 5 74 9-46 7 15 2-24 3 78 4 7 14-57 3 35 4-27 4 32 1-35 4 16 3-91 13 94-5-35 10 42 22h143z" fill="#14374a" opacity=".9"/>
+  <path fill="url(#arWake)" opacity=".74" d="M926 135l26 1 12 7-21 2 12 3-13 2 14 1-23 5 24 3-37 5 21 1-33 3 4 3 26 2-23 4 23 5-11 2 24 4-9 2 28 4-16 3 49 3-47 5 30 1-28 4-22-1 12-7-39-6 23-4-21-3 8-3-39-5 21-1-19-2 21-4-17-2 26-6-20-2 25-3-15-1 19-6-17-3 21-5-16-2z"/>
+  <path fill="#95c0bd" opacity=".54" d="M727 188l132-3-25 3zm43-6 37-2h66zm84-16 40-2-20 3zm42-17 27-3 20 2zm56 4 42-4 60 3zm20 9 59-5-25 4zm-91 24 60-2-26 2zm83 5 43-4 39 2zm-29 25 36-2 46 1zm-86 12 70-2-35 3zm-66-30 36-3 26 1zm200 11 64-3-49 4z"/>
+  <g fill="#ffda98">
+    <use xlink:href="#arRipple" x="938" y="137"/>
+    <use xlink:href="#arRipple" x="894" y="166" opacity=".65"/>
+    <use xlink:href="#arRipple" x="962" y="183" opacity=".52"/>
+    <use xlink:href="#arRipple" x="833" y="159" opacity=".51"/>
+    <use xlink:href="#arRipple" x="1050" y="151" opacity=".62"/>
+  </g>
+  <g class="ar-eddy" fill="#ffcb81" opacity=".84">
+    <use xlink:href="#arRipple" x="900" y="151"/>
+    <use xlink:href="#arRipple" x="958" y="172"/>
+    <path d="M833 178h40l-23 2zm63 17h27l-17 2zm54 8h53l-32 2z"/>
+  </g>
+  <path class="ar-current" fill="#d3ecdf" opacity=".52" d="M800 192l39-2-13 2zm38 12 51-4-34 5zm18 5 55-1-43 3zm137-31 65-5-35 4zm-29 13 33-1-23 3zm-18 31 22-2 48 1-33 2zm-66 12 55-4-16 4z"/>
+  <path class="ar-foam" fill="#fff1cc" opacity=".78" d="M881 172l40-2-23 3zm35 6 33-2-21 3zm-27 3 21-1-10 2zm35 13 39-4-16 4zm40 4 43-2-12 3zm-30 8 23-3-7 3zM826 169h31l-15 2zm211-11h30l-15 2z"/>
+  <!-- Riverbank and small houses behind the abutments -->
+  <path fill="#102739" d="M416 78l145 11 68 23 72 21 59-3 59 8 33 11-42 10-110 11 91 8 10 5-116 14H416zm784 8-68 29-26 12-53 9-53 9 18 4 64 3-46 7 31 6 133-12z"/>
+  <g fill="#102739">
+    <use xlink:href="#arRidge" transform="translate(587 102) skewY(14) scale(.85 1.2)"/>
+    <use xlink:href="#arRidge" transform="translate(1069 142) skewY(-19) scale(.86 1.2)"/>
+  </g>
+  <g>
+    <use xlink:href="#arHouse" transform="translate(710 144) scale(.93)"/>
+    <use xlink:href="#arHouse" transform="translate(759 139) scale(.73)"/>
+    <use xlink:href="#arPost" x="797" y="147"/>
+  </g>
+  <g>
+    <use xlink:href="#arHouse" transform="translate(1074 134) scale(.67)"/>
+    <use xlink:href="#arHouse" transform="translate(1103 139) scale(1.04)"/>
+    <use xlink:href="#arPost" x="1086" y="145"/>
+  </g>
+  <g class="ar-west" opacity=".49" fill="url(#arLamp)">
+    <circle cx="719" cy="136" r="17"/><circle cx="767" cy="133" r="13"/>
+    <circle cx="796" cy="131" r="12"/>
+  </g>
+  <g class="ar-east" opacity=".5" fill="url(#arLamp)">
+    <circle cx="1086" cy="130" r="11"/><circle cx="1114" cy="130" r="18"/>
+  </g>
+  <!-- Riveted truss -->
+  <path fill="#193245" opacity=".55" d="M840 147h195l-54 3-21-1-22 2-21-1-31 2-17-2-27 2zm10 4 11 1 7 4h-16l5-2zm41-1-1 2 5 3-12 2 3-4-4-2zm98 0 5 3-3 3 8 4-16-3 4-4-8-2zm21 4 14-3-3 4h-14z"/>
+  <path fill="#ffd186" opacity=".66" d="M878 151h16l-6 2-6-1zm3 4h12l-4 1h-8zm98-5h16l-12 2zm7 5h10l-5 2-10-1zm-8 5h11l-4 2zm-100 0h7l-2 1z"/>
+  <path d="M684 142h502v5H684zM812 146h28l-3 12-25 3zm223-1h32v11l-27 1z" fill="#071726"/>
+  <path d="M810 145l43-40h170l43 40m-213-40v38l34-38 34 38 34-38 34 38 34-38v38m-136-38v38m34-38v38m34-38v38m34-38v38" stroke="#091929" stroke-width="4" fill="none"/>
+  <path d="M816 144l40-36h164l40 36M854 107l32 35 35-35 34 35 34-35 32 35" stroke="#162737" stroke-width="1.7" fill="none"/>
+  <path d="M810 142l42-39h172l42 39M684 142h502M835 146l3 11m199-11 4 11" stroke="#c78c60" stroke-width="1.2" fill="none"/>
+  <path d="M695 136h486m-485 3h472" stroke="#081927" fill="none"/>
+  <path d="M695 139h486" stroke="#081927" stroke-width="6" stroke-dasharray="1 7"/>
+  <g fill="#ffce79">
+    <circle cx="853" cy="105" r="1"/><circle cx="887" cy="105" r="1"/><circle cx="921" cy="105" r="1"/>
+    <circle cx="955" cy="105" r="1"/><circle cx="989" cy="105" r="1"/><circle cx="1023" cy="105" r="1"/>
+  </g>
+  <use xlink:href="#arPost" x="838" y="142"/>
+  <use xlink:href="#arPost" x="887" y="142"/>
+  <use xlink:href="#arPost" x="989" y="142"/>
+  <use xlink:href="#arPost" x="1038" y="142"/>
+  <!-- Near bank -->
+  <path fill="#0b2031" d="M0 102h496l128 21 59 19 41 12 32 2 21 6-62 8 74 3 44 10-78 10 55 24H0zm1200 22-69 13-47 12 37 8-97 4-67 14 52 5 134-1 57 12z"/>
+  <g fill="#0b2031">
+    <use xlink:href="#arRidge" transform="translate(571 120) skewY(14) scale(.91 1.22)"/>
+    <use xlink:href="#arFir" transform="translate(679 153) scale(.87)"/>
+    <use xlink:href="#arFir" transform="translate(696 153) scale(.49)"/>
+    <use xlink:href="#arFir" transform="translate(1155 135) scale(.83)"/>
+    <use xlink:href="#arFir" transform="translate(1165 158) scale(.72)"/>
+  </g>
+  <path fill="#081827" d="M380 111l117 2 129 32 81 35 61 2 48 12 49 4-60 12 34 8 48 22H380zm820 28-79 35-58 12 31 8 106 1z"/>
+  <path fill="#3e6068" d="M766 181l49 11 40 5-36-2-25-7zm215-9 32-9 37-1zm101 11 34-9 24-2-20 5z"/>
+  <path fill="#0b2031" d="M826 182l7-5 9-1 8 6zm187 6 4-4 6-1 6 5zm-167 24 9-7 6 2 5 5zm29 4 3-4 4 3z"/>
+  <path fill="#658e92" d="M823 182h32l-15 1zm188 6h24l-19 1zm-168 24h28l-16 2zm25 4h20l-7 1z"/>
+  <path fill="#81a9a2" d="M833 177l9-1-1 1zm13 35 9-7 6 2-6-1z"/>
+  <path fill="#061320" d="M0 119h525l110 30 95 58 32 1 52 20 45 12H0zm1200-12-47 51-45 23 32 10-56 14-26 12-47 8 31 7-40 8h198z"/>
+  <g fill="#061320">
+    <use xlink:href="#arFir" transform="translate(556 176) scale(1.23 1.86)"/>
+    <use xlink:href="#arFir" transform="translate(601 188) scale(1.42 2.33)"/>
+    <use xlink:href="#arFir" transform="translate(641 176) scale(1 1.41)"/>
+    <use xlink:href="#arFir" transform="translate(664 194) scale(.92 1.13)"/>
+    <use xlink:href="#arFir" transform="translate(698 203) scale(.79 .85)"/>
+    <use xlink:href="#arRidge" transform="translate(614 191) skewY(18) scale(.86 1.12)"/>
+    <use xlink:href="#arFir" transform="translate(1192 181) scale(1.33 2.18)"/>
+    <use xlink:href="#arFir" transform="translate(1166 204) scale(1.56 1.88)"/>
+    <use xlink:href="#arFir" transform="translate(1139 191) scale(.9 1.05)"/>
+    <use xlink:href="#arRidge" transform="translate(1037 233) skewY(-19) scale(.86 1.4)"/>
+  </g>
+  <path fill="url(#arFade)" d="M0 0h655v240H0z"/>
+</svg>
   </div>
   <ul class="studio-contact-links reveal fade-rise" aria-label="Contact and portfolio links">
     <li><a href="/about-david-kupratis/">About David Kupratis <span aria-hidden="true">→</span></a></li>
-    <li><a href="https://www.linkedin.com/in/davidkupratis">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
     <li><a href="https://github.com/dkupratis-debug">Follow on GitHub <span aria-hidden="true">&nearr;</span></a></li>
-    <li><a href="https://github.com/dkupratis-debug/dkupratis-debug/raw/main/assets/david-kupratis-project-brief.pdf">Project brief (PDF) <span aria-hidden="true">&nearr;</span></a></li>
     <li><a href="/journal/">Engineering blog <span aria-hidden="true">&nearr;</span></a></li>
     <li><a href="/dave/">Project notes &amp; RSS <span aria-hidden="true">&nearr;</span></a></li>
   </ul>
@@ -1206,20 +1534,33 @@
 </main>
 
 <dialog class="finder" id="finder" aria-labelledby="finder-title">
-  <header><h2 id="finder-title">Find a project</h2><button type="button" class="btn" id="close-finder">Close</button></header>
+  <header>
+    <h2 id="finder-title">Find a project</h2>
+    <a id="finder-contact" href="#contact">Contact</a>
+    <button type="button" class="btn" id="close-finder">Close</button>
+  </header>
   <label for="project-query">Search by project, role or technology</label>
-  <input type="search" id="project-query" placeholder="Try API testing, SDET or cybersecurity" autocomplete="off" aria-controls="matches" aria-describedby="finder-keys" autofocus>
-  <div class="role-picks" role="group" aria-label="Explore by role">
-    <button type="button" data-role-query="Software engineering" aria-pressed="false">Software engineering</button>
-    <button type="button" data-role-query="QA automation" aria-pressed="false">QA automation</button>
-    <button type="button" data-role-query="Support engineering" aria-pressed="false">Support engineering</button>
-    <button type="button" data-role-query="Defensive security" aria-pressed="false">Defensive security</button>
-  </div>
+  <input type="search" id="project-query" spellcheck="false" autocapitalize="off" placeholder="Try API testing, SDET or cybersecurity" autocomplete="off" aria-controls="matches" aria-describedby="finder-keys" autofocus>
+  <details id="role-options" open>
+    <summary>Explore by role</summary>
+    <div class="role-picks" role="group" aria-label="Explore by role">
+      <button type="button" data-role-query="Software engineering" aria-pressed="false">Software engineering</button>
+      <button type="button" data-role-query="QA automation" aria-pressed="false">QA automation</button>
+      <button type="button" data-role-query="Support engineering" aria-pressed="false">Support engineering</button>
+      <button type="button" data-role-query="Defensive security" aria-pressed="false">Defensive security</button>
+    </div>
+  </details>
   <div class="finder-controls">
     <label for="project-group" class="sr">Project category</label>
     <select id="project-group" aria-controls="matches"><option value="">All categories</option></select>
     <button type="button" id="finder-clear" hidden>Clear filters</button>
   </div>
+  <div class="finder-summary">
+    <p role="status"><button type="button" id="match-count" aria-controls="matches"></button></p>
+    <p id="finder-keys">↑ ↓ Browse · Enter Open · Esc Close</p>
+    <button type="button" id="copy-role" aria-live="polite" hidden>Copy role link</button>
+  </div>
+  <input type="text" id="role-url" aria-label="Select and copy this role link" readonly hidden>
   <section class="role-example" data-focus-role="Software engineering" hidden aria-label="Software engineering example">
     <h3>Ticket Triage Service</h3>
     <p>In this sample, rerunning triage preserves the agent’s category and priority.</p>
@@ -1240,12 +1581,6 @@
     <p>Three grants were approved and three are active. In this fictional export, one account gained owner access.</p>
     <div><a href="/labs/recovery-review/#access">Review access <span aria-hidden="true">→</span></a><a href="https://github.com/dkupratis-debug/access-review-diff/blob/317438106688aff28ede7a1e24e5621bf261cd86/tests/test_published_example.py#L21-L28">Reproduction test <span aria-hidden="true">↗</span></a><a href="/cybersecurity/">Read the walkthrough <span aria-hidden="true">→</span></a></div>
   </section>
-  <button type="button" id="copy-role" aria-live="polite" hidden>Copy role link</button>
-  <input type="text" id="role-url" aria-label="Select and copy this role link" readonly hidden>
-  <div class="finder-summary">
-    <p id="match-count" role="status"></p>
-    <p id="finder-keys">↑ ↓ Browse · Enter Open · Esc Close</p>
-  </div>
   <ul id="matches" aria-label="Matching projects"></ul>
 </dialog>
 
@@ -1259,6 +1594,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>. <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/SECURITY.md#report-an-issue-privately">Report a security issue privately</a>.</p></footer>
-<script src="/main.js?v=65781a6edd3b" integrity="sha384-ZXgabt07obtIcoMIuDfsMsPUkKGFfxpuswAXB8Yut+IguiEI5vkYhXLZvmp4au+k" defer></script>
+<script src="/main.js?v=c83a57bf8dff" integrity="sha384-yDpXv43/waKbhezbV4uxpEfaCmbGFNp0zQnZMe2b6Fh2Wg4y/ka9Ma2rxTfRKt76" defer></script>
 </body>
 </html>
