@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-RtLLWEoSvN7jcZX4s96zN7k2yduSbc45vZ3TRQsgfHM='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self' https://ticket-triage-service-9me2.onrender.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/style.css?v=bf2e3010fe5c" as="style" integrity="sha384-vy4wEP5cnQnIdwCNnQhjY3t1s9odhWoI9Onoqikb3MV4ZbNCyK/ldAsnu/5CAtzI" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" href="/style.css?v=301cff36a841" as="style" integrity="sha384-MBz/NqhBB502ZcSJ21oloArZZb2nlCc8w+UFsRb4GlWlQtVNRCbAlCylQ7GqLpm0" crossorigin="anonymous" fetchpriority="high">
 <title>David Kupratis | Software Engineer · Python, TypeScript &amp; QA Automation</title>
 <meta name="description" content="David Kupratis builds Python APIs and TypeScript tools for support and QA automation. Try a debugging walkthrough and follow the code to the test.">
 <meta name="author" content="David Kupratis">
@@ -53,7 +53,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=bf2e3010fe5c" integrity="sha384-vy4wEP5cnQnIdwCNnQhjY3t1s9odhWoI9Onoqikb3MV4ZbNCyK/ldAsnu/5CAtzI" crossorigin="anonymous" fetchpriority="high">
+<link rel="stylesheet" href="/style.css?v=301cff36a841" integrity="sha384-MBz/NqhBB502ZcSJ21oloArZZb2nlCc8w+UFsRb4GlWlQtVNRCbAlCylQ7GqLpm0" crossorigin="anonymous" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -802,6 +802,59 @@
     <li><a href="#case-invoice-reconciliation"><strong>5 invoices flagged for review</strong><span>Invoice Reconciliation demo sample</span></a></li>
     <li><a href="#ci-regression-report"><strong>3 missing checkout checks found</strong><span>CI Regression Report example</span></a></li>
   </ul>
+</section>
+
+<section class="section evidence-route" id="evidence-route" aria-labelledby="evidence-route-title">
+  <div class="evidence-route__heading">
+    <div>
+      <p class="evidence-route__eyebrow">FlaskAppEnhanced &middot; A bug-to-test trail</p>
+      <h2 id="evidence-route-title">A fix, with a trail of evidence.</h2>
+      <p>A valid JSON value disappeared. Follow the original handler, the correction, and the regression tests.</p>
+    </div>
+    <div class="evidence-route__controls">
+      <button type="button" id="evidence-route-toggle" aria-controls="evidence-route-art" aria-describedby="evidence-route-status" hidden>Play route</button>
+      <p id="evidence-route-status" role="status">All three steps are available below.</p>
+    </div>
+  </div>
+  <div class="evidence-route__landscape" id="evidence-route-art" aria-hidden="true">
+    <svg viewBox="0 0 1000 174" aria-hidden="true" focusable="false">
+      <path class="evidence-route__ridge-back" d="M0 108 75 61 123 83 205 22 263 67 312 44 388 93 459 37 515 65 581 14 652 72 716 43 790 91 865 34 931 77 1000 46V174H0Z"/>
+      <path class="evidence-route__ridge-front" d="M0 130 94 101 166 112 253 67 340 116 439 91 525 112 617 57 708 105 792 80 900 112 1000 94V174H0Z"/>
+      <path class="evidence-route__rail" d="M80 130Q290 130 500 108T920 130"/>
+      <path class="evidence-route__trace" pathLength="1" d="M80 130Q290 130 500 108T920 130"/>
+      <g class="evidence-route__station evidence-route__station--one"><circle cx="80" cy="130" r="12"/><circle class="evidence-route__core" cx="80" cy="130" r="5"/></g>
+      <g class="evidence-route__station evidence-route__station--two"><circle cx="500" cy="108" r="12"/><circle class="evidence-route__core" cx="500" cy="108" r="5"/></g>
+      <g class="evidence-route__station evidence-route__station--three"><circle cx="920" cy="130" r="12"/><circle class="evidence-route__core" cx="920" cy="130" r="5"/></g>
+    </svg>
+    <span>Durango-inspired ridgeline</span>
+  </div>
+  <ol class="evidence-route__steps">
+    <li>
+      <span class="evidence-route__number" aria-hidden="true">01</span>
+      <h3>Reproduce</h3>
+      <p>The original echo handler turned top-level <code>false</code> into <code>{}</code>. A successful response still lost the value.</p>
+      <p class="evidence-route__sample"><span>Input <code>false</code></span><span>Before <code>{"received": {}}</code></span></p>
+      <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/d340e7720edb21d273e60724b501c476736c379b/app/__init__.py#L197-L202">Read the original handler <span aria-hidden="true">&nearr;</span></a>
+      <a href="/labs/json-echo/">Try the local JSON example <span aria-hidden="true">&rarr;</span></a>
+    </li>
+    <li>
+      <span class="evidence-route__number" aria-hidden="true">02</span>
+      <h3>Protect</h3>
+      <p>The corrected handler preserves valid JSON values and types. Invalid JSON returns 400; an unsupported content type returns 415.</p>
+      <p class="evidence-route__sample"><span>Input <code>false</code></span><span>After <code>{"received": false}</code></span></p>
+      <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/97077cd00d52f4619c87888d8fce3b7f968539ba/app/__init__.py#L198-L208">Read the corrected handler <span aria-hidden="true">&nearr;</span></a>
+      <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/pull/118">Review merged PR #118 <span aria-hidden="true">&nearr;</span></a>
+    </li>
+    <li>
+      <span class="evidence-route__number" aria-hidden="true">03</span>
+      <h3>Verify</h3>
+      <p>Regression tests check value and type preservation, parsing errors, accepted JSON media types, and the existing rate and request-size limits.</p>
+      <p class="evidence-route__sample"><span>Evidence</span><span><code>tests/test_json_echo.py</code></span></p>
+      <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/97077cd00d52f4619c87888d8fce3b7f968539ba/tests/test_json_echo.py#L13-L94">Read the regression tests <span aria-hidden="true">&nearr;</span></a>
+      <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/commit/97077cd00d52f4619c87888d8fce3b7f968539ba">Inspect the merged change <span aria-hidden="true">&nearr;</span></a>
+    </li>
+  </ol>
+  <p class="evidence-route__note">A recorded project change, illustrated locally. The route does not run the API or represent a live test result.</p>
 </section>
 
 <section class="section labs-section" aria-labelledby="labs">
@@ -1595,6 +1648,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>. <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/SECURITY.md#report-an-issue-privately">Report a security issue privately</a>.</p></footer>
-<script src="/main.js?v=c83a57bf8dff" integrity="sha384-yDpXv43/waKbhezbV4uxpEfaCmbGFNp0zQnZMe2b6Fh2Wg4y/ka9Ma2rxTfRKt76" defer></script>
+<script src="/main.js?v=898c0fb825cc" integrity="sha384-iYwPuCXMI1pWzG0ZWVNk9WjPE5YLxypWePl8Gx6C/zcxf+Jg0wQAyfXZC9mUSYcq" defer></script>
 </body>
 </html>

@@ -7,6 +7,12 @@ Personal site for David (Dave) Kupratis, served by GitHub Pages at https://dkupr
 - The homepage uses an original, Colorado-inspired model railroad illustration, a center-cab switcher drawing, and an animated steam train. Both SVGs have a still presentation for reduced motion. The Dispatch Board includes the railroad film and its playback controls. The film does not autoplay under `prefers-reduced-motion`.
 - SEO: title, meta description, canonical URL, Open Graph and Twitter tags, social preview image, JSON-LD `Person`, `robots.txt`, `sitemap.xml`, `404.html`, favicon, and web manifest.
 
+## Source-to-test evidence route
+
+The homepage's **Reproduce → Protect → Verify** route follows the Flask JSON echo correction in [merged PR #118](https://github.com/dkupratis-debug/FlaskAppEnhanced/pull/118). Its three summaries and links to the original handler, corrected handler, and regression tests remain readable without JavaScript. The Durango-inspired ridgeline is decorative; it does not execute tests or report a live API result.
+
+The four-second trace runs once when at least 55% of its illustration is visible, unless reduced motion or data saving is requested. **Pause route** keeps the visitor's choice across scrolling and document hiding; **Play route** resumes, and **Replay route** explicitly restarts a completed trace. Offscreen and hidden documents suspend playback. Enabling reduced motion stops the trace at its completed still view without removing the focused control; turning the preference off does not replay it. Data saving permits playback only after an explicit play request. There are no new animation dependencies, background requests, or persistent settings.
+
 ## Homepage investigations
 
 Tests uses the saved Chromium test IDs. Outage uses the fictional five-minute checks in Signal Replay. Access compares the fictional grants in Recovery Review. Each example opens its full lab. The three selections and their results stay in memory until the page reloads. The test comparison has a static link when scripts are unavailable.

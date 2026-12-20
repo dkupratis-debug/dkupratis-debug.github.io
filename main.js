@@ -835,6 +835,92 @@
   }
   mountPriority(document.getElementById("priority-trace"));
 
+  // A finite illustration of linked evidence. Reading the evidence never needs playback.
+  var evidenceRoute = document.getElementById("evidence-route");
+  if (evidenceRoute) {
+    var routeToggle = document.getElementById("evidence-route-toggle");
+    var routeStatus = document.getElementById("evidence-route-status");
+    var routeTrace = evidenceRoute.querySelector(".evidence-route__trace");
+    var routeVisible = !("IntersectionObserver" in window);
+    var routeEnoughVisible = false;
+    var routeStarted = false;
+    var routeFinished = false;
+    var routeWanted = false;
+    var routeManual = false;
+    var routeAutomatic = "IntersectionObserver" in window && !reduce.matches;
+    var routeConnection = navigator.connection;
+
+    function routeSaveData() { return !!(routeConnection && routeConnection.saveData); }
+
+    function syncEvidenceRoute() {
+      if (reduce.matches && routeStarted) {
+        routeFinished = true;
+        routeWanted = false;
+      }
+      if (reduce.matches) routeAutomatic = false;
+      if (!routeStarted && routeAutomatic && routeEnoughVisible && !document.hidden && !routeSaveData()) {
+        routeStarted = true;
+        routeWanted = true;
+        routeAutomatic = false;
+      }
+      var running = routeStarted && !routeFinished && routeWanted && routeVisible &&
+        !document.hidden && !reduce.matches && (routeManual || !routeSaveData());
+      var state = routeFinished ? "complete" : !routeStarted ? "idle" : running ? "running" : "paused";
+      evidenceRoute.dataset.motion = state;
+      routeToggle.textContent = running ? "Pause route" : routeFinished ? "Replay route" : "Play route";
+      routeToggle.setAttribute("aria-disabled", String(reduce.matches));
+      routeStatus.textContent = reduce.matches ? "Motion is off for your reduced-motion preference." :
+        routeFinished ? "Route complete. Explore the evidence below." :
+        running ? "Four-second route playing. Evidence stays available." :
+        routeStarted ? "Route paused. Evidence stays available." :
+        "All three steps are available below.";
+    }
+
+    routeToggle.addEventListener("click", function () {
+      if (reduce.matches) return;
+      routeAutomatic = false;
+      if (evidenceRoute.dataset.motion === "running") {
+        routeWanted = false;
+      } else {
+        if (routeFinished) {
+          // Remove the completed animation before starting a deliberate replay.
+          evidenceRoute.dataset.motion = "idle";
+          void evidenceRoute.offsetWidth;
+        }
+        routeStarted = true;
+        routeFinished = false;
+        routeWanted = true;
+        routeManual = true;
+      }
+      syncEvidenceRoute();
+    });
+    routeTrace.addEventListener("animationend", function (event) {
+      if (event.target !== routeTrace || event.animationName !== "evidence-route-trace" ||
+          evidenceRoute.dataset.motion !== "running") return;
+      routeFinished = true;
+      routeWanted = false;
+      syncEvidenceRoute();
+    });
+    if ("IntersectionObserver" in window) {
+      var routeObserver = new IntersectionObserver(function (entries) {
+        var latest = entries[entries.length - 1];
+        if (!latest) return;
+        // Edge adjacency can intersect at ratio 0 without another event before .55.
+        // Honor that intersection for manual play; the separate gate limits autoplay.
+        routeVisible = latest.isIntersecting;
+        routeEnoughVisible = latest.isIntersecting && latest.intersectionRatio >= 0.55;
+        syncEvidenceRoute();
+      }, { threshold: [0, 0.55] });
+      routeObserver.observe(document.getElementById("evidence-route-art"));
+    }
+    document.addEventListener("visibilitychange", syncEvidenceRoute);
+    if (reduce.addEventListener) reduce.addEventListener("change", syncEvidenceRoute);
+    else if (reduce.addListener) reduce.addListener(syncEvidenceRoute);
+    if (routeConnection && routeConnection.addEventListener) routeConnection.addEventListener("change", syncEvidenceRoute);
+    routeToggle.hidden = false;
+    syncEvidenceRoute();
+  }
+
   // One health check for the public ticket-triage demo. Failure, timeout, and
   // a CORS block all stay on the neutral label already in the page.
   if (window.fetch && window.AbortController && typeof document.querySelector === "function") {
