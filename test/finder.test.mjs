@@ -6,6 +6,55 @@ import { runInNewContext } from "node:vm";
 const main = readFileSync(new URL("../main.js", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
+// Read text runs from checked-in, tag-delimited fixture markup for the DOM stub.
+// This is not an HTML parser or sanitizer, and its result is never rendered as HTML.
+const staticFixtureText = markup => Array.from(markup.matchAll(/>([^<]*)</g),
+  ([, text]) => text).join("");
+const staticFixtureLinks = markup => Array.from(markup.matchAll(/<a\b[^>]*?\shref="([^"]+)"/gi),
+  ([, href]) => href);
+
+function repositoryEvidenceLink(href, repository) {
+  try {
+    const url = new URL(href);
+    const [, owner, name, kind, revision, ...file] = url.pathname.split("/");
+    return url.origin === "https://github.com" && !url.username && !url.password && !url.search &&
+      owner === "dkupratis-debug" && name === repository && kind === "blob" &&
+      /^[a-f0-9]{40}$/.test(revision ?? "") && file.length > 0 && file.every(Boolean);
+  } catch {
+    return false;
+  }
+}
+
+test("the DOM stub reads visible fixture text without indexing attributes", () => {
+  const fixture = '<article data-search="Unrelated"><h3>Visible <span>title</span></h3>' +
+    '<p>Tail &amp; text</p></article>';
+  assert.equal(staticFixtureText(fixture), "Visible titleTail &amp; text");
+});
+
+test("role evidence requires the exact GitHub host, owner and repository", () => {
+  const revision = "a".repeat(40);
+  const path = "/dkupratis-debug/ticket-triage-service/blob/" + revision + "/tests/test_tickets.py";
+  assert.equal(repositoryEvidenceLink("https://github.com" + path + "#L1-L2", "ticket-triage-service"), true);
+  for (const href of [
+    "https://github.com.example.org" + path,
+    "https://example.org/https://github.com" + path,
+    "https://github.com@evil.example" + path,
+    "http://github.com" + path,
+    "https://github.com:444" + path,
+    "https://visitor@github.com" + path,
+    "https://github.com" + path.replace("/dkupratis-debug/", "/dkupratis-debug-extra/"),
+    "https://github.com" + path.replace("/ticket-triage-service/", "/ticket-triage-service-extra/"),
+    "https://github.com" + path.replace("/blob/", "/tree/"),
+    "https://github.com" + path.replace(revision, "main"),
+    "https://github.com" + path + "?redirect=https://evil.example",
+    "/dkupratis-debug/ticket-triage-service",
+  ]) {
+    assert.equal(repositoryEvidenceLink(href, "ticket-triage-service"), false, href);
+  }
+  const plainText = '<p>https://github.com' + path + '</p>';
+  assert.deepEqual(staticFixtureLinks(plainText), []);
+});
+
 test("project queries opt out of completion, capitalization and spelling suggestions", () => {
   const input = html.match(/<input\b[^>]*\bid="project-query"[^>]*>/)[0];
   for (const field of ['autocomplete="off"', 'autocapitalize="off"', 'spellcheck="false"']) {
@@ -23,7 +72,7 @@ function finder(extraSources = [], hash = "", clipboard) {
     ([, href, name]) => source(href, name));
   const cards = Array.from(html.matchAll(/<a class="lab-route [^>]+>[\s\S]*?<\/a>|<article class="[^"]*(?:project-card|studio-security-item|studio-archive-item)[^"]*"[^>]*>[\s\S]*?<\/article>/g), ([card]) => ({
     id: card.match(/ id="([^"]+)"/)?.[1],
-    textContent: card.replace(/<[^>]*>/g, ""),
+    textContent: staticFixtureText(card),
     matches: () => card.startsWith("<a "),
     getAttribute: () => card.match(/href="([^"]+)"/)[1],
     querySelector: () => ({ id: card.match(/<h3 id="([^"]+)"/)?.[1], textContent: card.match(/<h3[^>]*>([^<]+)/)[1] }),
@@ -180,17 +229,25 @@ test("direct role links open the right recommendations and share only canonical 
 });
 
 test("each role links to its standalone guide and still offers the interactive demo", () => {
-  const paths = ["software-engineer", "qa-automation", "support-engineer", "cybersecurity"];
+  const roles = [
+    ["/software-engineer/", "ticket-triage-service", "https://dkupratis-debug.github.io/ticket-triage-service/?walkthrough=1"],
+    ["/qa-automation/", "ci-regression-report", "https://dkupratis-debug.github.io/labs/ci-coverage/"],
+    ["/support-engineer/", "status-monitor", "https://dkupratis-debug.github.io/status-monitor/#example"],
+    ["/cybersecurity/", "access-review-diff", "/labs/recovery-review/#access"],
+  ];
   const view = finder();
-  assert.equal(view.picks.length, paths.length);
+  assert.equal(view.picks.length, roles.length);
   view.picks.forEach((button, i) => {
     button.click();
     const name = button.dataset.roleQuery;
     assert.deepEqual(view.current(), [name]);
     const section = html.split('data-focus-role="' + name + '"')[1].split("</section>")[0];
-    assert.ok(section.includes('href="/' + paths[i] + '/"'), name);
-    assert.ok(section.includes("https://github.com/dkupratis-debug/"), name);
-    assert.ok(section.includes(i === 3 ? 'href="/labs/recovery-review/#access"' : 'href="https://dkupratis-debug.github.io/'));
+    const [guide, repository, demo] = roles[i];
+    const destinations = new Set(staticFixtureLinks(section));
+    assert.ok(destinations.has(guide), name + " guide");
+    assert.ok(destinations.has(demo), name + " demo");
+    assert.equal([...destinations].filter(href => repositoryEvidenceLink(href, repository)).length,
+      1, name + " evidence");
   });
 });
 
