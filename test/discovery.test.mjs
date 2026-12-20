@@ -6,7 +6,24 @@ const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8"
 const origin = "https://dkupratis-debug.github.io";
 const paths = ["/software-engineer/", "/qa-automation/", "/support-engineer/",
   "/cybersecurity/", "/about-david-kupratis/"];
-const links = html => [...html.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/gi)].map(match => match[1]);
+// These links come from checked-in static pages, not arbitrary user HTML.
+const links = html => new Set([...html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/gi)].map(match => match[1]));
+const profile = "https://github.com/dkupratis-debug";
+
+test("follow destinations require an exact anchor URL, not similar hosts, owners or page text", () => {
+  assert.equal(links('<a href="' + profile + '">Follow</a>').has(profile), true);
+  for (const href of [
+    "https://github.com.example.org/dkupratis-debug",
+    "https://github.com/dkupratis-debug-extra",
+    "https://github.com/dkupratis-debug/repositories",
+    "https://example.org/?next=" + profile,
+    "https://github.com@evil.example/dkupratis-debug",
+  ]) {
+    assert.equal(links('<a href="' + href + '">Follow</a>').has(profile), false, href);
+  }
+  assert.equal(links('<p>' + profile + '</p>').has(profile), false);
+  assert.equal(links('<a data-href="' + profile + '">Missing destination</a>').has(profile), false);
+});
 
 test("the live demos appear once in the sitemap", () => {
   const locations = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -19,7 +36,7 @@ test("the homepage links directly to every guide and each appears once in the si
   const home = links(read("index.html"));
   const locations = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   for (const path of paths) {
-    assert.ok(home.includes(path), path);
+    assert.ok(home.has(path), path);
     assert.equal(locations.filter(url => url === origin + path).length, 1, path);
   }
 });
@@ -39,7 +56,7 @@ test("each guide has distinct search text, a matching share URL and direct links
     assert.ok(html.includes('property="og:url" content="' + origin + path + '"'), path);
     assert.doesNotMatch(html, /<meta\b[^>]*\bnoindex\b/i);
     const destinations = links(html);
-    assert.ok(destinations.includes("https://github.com/dkupratis-debug"), path);
-    assert.ok(destinations.includes("/journal/"), path);
+    assert.ok(destinations.has(profile), path);
+    assert.ok(destinations.has("/journal/"), path);
   }
 });
