@@ -1,0 +1,66 @@
+{
+  "groups": [
+    {
+      "cases": [
+        {
+          "classname": "tests.test_export",
+          "name": "test_export",
+          "source": "junit-sample.xml",
+          "suite": [
+            "Fictional invoice checks"
+          ]
+        }
+      ],
+      "count": 1,
+      "outcome": "error",
+      "types": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "cases": [
+        {
+          "classname": "tests.test_invoice",
+          "name": "test_discount",
+          "source": "junit-sample.xml",
+          "suite": [
+            "Fictional invoice checks"
+          ]
+        },
+        {
+          "classname": "tests.test_invoice",
+          "name": "test_total",
+          "source": "junit-sample.xml",
+          "suite": [
+            "Fictional invoice checks"
+          ]
+        }
+      ],
+      "count": 2,
+      "outcome": "failure",
+      "types": [
+        "AssertionError"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "sources": [
+    {
+      "name": "junit-sample.xml",
+      "suites": 1,
+      "tests": 6
+    }
+  ],
+  "summary": {
+    "error": 1,
+    "failure": 2,
+    "failure_groups": 2,
+    "files": 1,
+    "passed": 2,
+    "skipped": 1,
+    "suites": 1,
+    "tests": 6,
+    "unknown": 0
+  },
+  "warnings": []
+}

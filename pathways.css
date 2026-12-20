@@ -111,3 +111,43 @@ footer { background: var(--ink); color: var(--paper) }
 @media (max-width: 22rem) {
   .role-contact .contact-name { display: none }
 }
+
+/* The JUnit walkthrough stays readable without scripts or motion. */
+.junit-workbench { margin: .5rem 0 3rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--card); overflow: hidden; scroll-margin-top: 1rem }
+.junit-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; padding: clamp(1.35rem, 4vw, 2.7rem); align-items: center }
+.junit-intro h2 { font-size: clamp(2rem, 4vw, 3rem) }
+.junit-intro p:not(.eyebrow) { margin-top: 1rem; color: var(--sub); max-width: 48ch }
+.junit-signal { min-width: 0; padding: 1.35rem; border-radius: .85rem; background: #10283d; color: #f6f3eb }
+.junit-ridge { display: block; width: 100%; height: 3.5rem; stroke: #91c9be; stroke-width: 1.4; stroke-linejoin: round }
+.junit-ridge .junit-trace { stroke: #efbc7b; stroke-width: 2 }
+.junit-signal p.junit-caption { margin: .8rem 0 .5rem; color: #d2dee5; font: .82rem var(--mono) }
+.junit-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem }
+.junit-totals div { display: block; border-color: #446074; padding-block: .65rem }
+.junit-totals div:last-child { padding-bottom: .65rem; color: inherit }
+.junit-totals dt { font-size: .82rem }
+.junit-totals dd { font: 600 1.7rem/1.3 var(--mono) }
+.junit-steps { padding-inline: clamp(1.35rem, 4vw, 2.7rem) }
+.junit-steps details { padding: 0; border-bottom: 0 }
+.junit-steps summary { padding: 1rem 0; min-height: 3rem }
+.junit-step { display: inline-block; color: var(--sub); font: .8rem var(--mono); margin-right: .55rem }
+.junit-detail { padding: 0 0 1.35rem; min-width: 0; color: var(--sub) }
+.junit-detail p { max-width: 75ch }
+.junit-code { max-width: 100%; overflow-x: auto; border-radius: .65rem; padding: 1.15rem; background: #10283d; color: #e8f3ef; font: .83rem/1.7 var(--mono); tab-size: 2 }
+.junit-code code { padding: 0; background: none; color: inherit; font: inherit }
+.junit-findings li { padding: .65rem 0 }
+.junit-findings strong { color: var(--ink) }
+.junit-findings p { margin-top: .25rem }
+.junit-boundary { border-left: 3px solid #bb7b3b; padding-left: 1rem; margin-top: .75rem }
+.junit-foot { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem 2rem; flex-wrap: wrap; padding: 1.25rem clamp(1.35rem, 4vw, 2.7rem); border-top: 1px solid var(--line); font-size: .88rem; color: var(--sub) }
+.junit-foot a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 650 }
+@media (max-width: 43rem) {
+  .junit-intro { grid-template-columns: minmax(0, 1fr); gap: 1.35rem }
+  .junit-signal { padding: 1.15rem }
+  .junit-foot { gap: .2rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .junit-steps details[open] .junit-detail { animation: junit-reveal .22s ease-out }
+  .junit-workbench:target .junit-trace { animation: junit-trace .8s ease-out both }
+}
+@keyframes junit-reveal { from { opacity: .4; transform: translateY(-.2rem) } to { opacity: 1; transform: translateY(0) } }
+@keyframes junit-trace { from { stroke-dasharray: 1; stroke-dashoffset: 1 } to { stroke-dasharray: 1; stroke-dashoffset: 0 } }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional data for the portfolio QA walkthrough. -->
+<testsuite name="Fictional invoice checks" tests="6">
+  <testcase classname="tests.test_access" name="test_sign_in" />
+  <testcase classname="tests.test_invoice" name="test_total">
+    <failure type="AssertionError" />
+  </testcase>
+  <testcase classname="tests.test_invoice" name="test_discount">
+    <failure type="AssertionError" />
+  </testcase>
+  <testcase classname="tests.test_export" name="test_export">
+    <error type="TimeoutError" />
+  </testcase>
+  <testcase classname="tests.test_receipt" name="test_email">
+    <skipped />
+  </testcase>
+  <testcase classname="tests.test_health" name="test_health" />
+</testsuite>

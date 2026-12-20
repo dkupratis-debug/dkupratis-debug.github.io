@@ -52,6 +52,12 @@ The [guided invoice export walkthrough](labs/incident-timeline/?scenario=invoice
 
 Each lab has sample data and runs entirely in the browser without a backend. To try the site from a checkout, run `python -m http.server 8000` from the repository root and open `http://localhost:8000/#labs` in a browser. Run the project regression tests with `node --test test/*.test.mjs` (Node.js 22 or later).
 
+## JUnit report walkthrough
+
+The additive example at `/qa-automation/#junit-triage` uses fictional JUnit XML to distinguish assertion failures, test errors, and skipped checks. Native disclosures work without JavaScript; the small reveal and ridge-line transitions run only when reduced motion is not requested. The homepage links to the example without replacing any existing lab or artwork.
+
+`qa-automation/junit-sample.xml` is the downloadable sample: six test cases, with two passed, two failed, one errored, and one skipped. Its generated Markdown and JSON summaries sit alongside it and are linked in the handoff. A fresh CLI run verified those totals and both problem groups. Regenerate the summaries when the sample changes. The section links to the public [JUnit Triage repository](https://github.com/dkupratis-debug/junit-triage), whose source and README were checked after publication. The sample remains explicitly fictional.
+
 ## Edit
 
 Edit `index.html`, `style.css`, `main.js`, or `tour.mjs` in a pull request. Pages redeploys after the changes land on `main`.

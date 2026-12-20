@@ -93,6 +93,66 @@
 </ul>
 </aside>
 </div>
+<section class="junit-workbench" id="junit-triage" aria-labelledby="junit-title">
+<div class="junit-intro">
+<div>
+<p class="eyebrow">JUnit Triage · From XML to a handoff</p>
+<h2 id="junit-title">A red build.<br>Where do you start?</h2>
+<p>Read the individual test results before rerunning everything. In this fictional report, two assertions failed, one test errored, and one was skipped. They need different next steps.</p>
+</div>
+<div class="junit-signal" aria-label="Fictional test report totals">
+<svg class="junit-ridge" viewBox="0 0 240 56" fill="none" aria-hidden="true" focusable="false"><path d="M1 45 39 17l23 13L95 3l40 39 27-21 31 24 22-11 24 11"/><path class="junit-trace" d="M1 52h238" pathLength="1"/></svg>
+<p class="junit-caption">Six reported test cases</p>
+<dl class="junit-totals">
+<div><dt>Passed</dt><dd>2</dd></div>
+<div><dt>Failed</dt><dd>2</dd></div>
+<div><dt>Errored</dt><dd>1</dd></div>
+<div><dt>Skipped</dt><dd>1</dd></div>
+</dl>
+</div>
+</div>
+<div class="junit-steps">
+<details>
+<summary><span class="junit-step" aria-hidden="true">01</span> Inspect the XML</summary>
+<div class="junit-detail">
+<p>Count the <code>testcase</code> elements. A <code>failure</code> records an assertion problem; an <code>error</code> records a test error. A skipped test is not a pass.</p>
+<pre class="junit-code" tabindex="0" role="region" aria-label="Fictional JUnit XML sample"><code>&lt;testsuite name="Fictional invoice checks" tests="6"&gt;
+  &lt;testcase classname="tests.test_access" name="test_sign_in" /&gt;
+  &lt;testcase classname="tests.test_invoice" name="test_total"&gt;
+    &lt;failure type="AssertionError" /&gt;
+  &lt;/testcase&gt;
+  &lt;testcase classname="tests.test_invoice" name="test_discount"&gt;
+    &lt;failure type="AssertionError" /&gt;
+  &lt;/testcase&gt;
+  &lt;testcase classname="tests.test_export" name="test_export"&gt;
+    &lt;error type="TimeoutError" /&gt;
+  &lt;/testcase&gt;
+  &lt;testcase classname="tests.test_receipt" name="test_email"&gt;
+    &lt;skipped /&gt;
+  &lt;/testcase&gt;
+  &lt;testcase classname="tests.test_health" name="test_health" /&gt;
+&lt;/testsuite&gt;</code></pre>
+<a href="/qa-automation/junit-sample.xml" download>Download the fictional XML sample</a>
+</div>
+</details>
+<details>
+<summary><span class="junit-step" aria-hidden="true">02</span> Turn the result into a handoff</summary>
+<div class="junit-detail">
+<ul class="junit-findings">
+<li><strong>AssertionError · 2 failures</strong><p>Inspect <code>test_total</code> and <code>test_discount</code>. A shared exception type helps organize the investigation; it does not prove a shared cause.</p></li>
+<li><strong>TimeoutError · 1 error</strong><p>Inspect <code>test_export</code> and its environment before deciding whether a retry is useful.</p></li>
+<li><strong>Skipped · 1 test</strong><p>Find out why <code>test_email</code> did not run. Keep that coverage gap visible in the handoff.</p></li>
+</ul>
+<div class="resources"><a href="/qa-automation/junit-sample-summary.md" download>CLI output (Markdown)</a><a href="/qa-automation/junit-sample-summary.json" download>CLI output (JSON)</a></div>
+<p class="junit-boundary">Keep raw failure messages, captured output, and environment details in the private report. Review test names too before sharing a summary.</p>
+</div>
+</details>
+</div>
+<div class="junit-foot">
+<p>Fictional sample generated with <a href="https://github.com/dkupratis-debug/junit-triage">JUnit Triage</a>, a Python CLI for one test run. No report upload or sign-in.</p>
+<a href="https://github.com/dkupratis-debug">Follow Dave on GitHub <span aria-hidden="true">↗</span></a>
+</div>
+</section>
 <nav class="roles" aria-label="Portfolio by focus">
 <a href="/software-engineer/">Software engineering</a>
 <a aria-current="page" href="/qa-automation/">QA automation</a>
