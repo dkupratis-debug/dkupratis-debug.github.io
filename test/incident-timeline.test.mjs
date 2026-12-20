@@ -43,7 +43,23 @@ test("intersects filters and escapes untrusted text when generating the handoff"
 test("keeps parsing within the advertised input limits", () => {
   assert.deepEqual(parseLogs("\r\n \r\n"), { events: [], skipped: [] });
   assert.throws(() => parseLogs("x".repeat(120_001)), /120,000 characters/);
-  assert.throws(() => parseLogs("x\n".repeat(500)), /500 lines/);
+  assert.throws(() => parseLogs("x\n".repeat(501)), /500 lines/);
+});
+
+test("accepts 500 terminated log records consistently across supported line endings", () => {
+  const line = "2026-12-11T18:00:00Z INFO api Sample event";
+  for (const ending of ["\n", "\r\n", "\r"]) {
+    const records = Array(500).fill(line).join(ending);
+    assert.deepEqual(parseLogs(records + ending), parseLogs(records));
+    assert.equal(parseLogs(records + ending).events.length, 500);
+    assert.throws(() => parseLogs(records + ending + line + ending), /500 lines/);
+  }
+});
+
+test("ignored blank lines retain skipped-line positions when the input has a final terminator", () => {
+  const result = parseLogs("2026-12-11T18:00:00Z INFO api Sample\r\n\r\ninvalid\r\n");
+  assert.equal(result.events.length, 1);
+  assert.deepEqual(result.skipped.map(({ line }) => line), [3]);
 });
 
 test("editing logs clears the previous timeline and prevents stale downloads until a rebuild", async (t) => {
@@ -98,4 +114,19 @@ test("editing logs clears the previous timeline and prevents stale downloads unt
   get("download-export").click();
   assert.equal(preview.value, "");
   assert.equal(download.mock.callCount(), 1);
+
+  for (const [filter, value] of [["level-filter", "ERROR"], ["source-filter", "worker"]]) {
+    get("source-filter").value = "";
+    get("load-sample").click();
+    get("prepare-export").click();
+    assert.match(preview.value, /Export timed out/);
+    logs.value = "2026-12-11T18:00:00Z INFO queue Restored input without an event";
+    get(filter).value = value;
+    get(filter).change();
+    assert.equal(preview.value, "", filter + " must not regenerate a stale preview");
+    assert.equal(get("timeline-export").hidden, true);
+    assert.equal(get("timeline-export-actions").hidden, true);
+    assert.equal(get("timeline-events").children.length, 0);
+    assert.match(get("timeline-summary").textContent, /Build the timeline again/);
+  }
 });

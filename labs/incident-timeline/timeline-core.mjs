@@ -35,6 +35,8 @@ function normalizeTimestamp(value) {
 export function parseLogs(input) {
   if (input.length > INPUT_LIMIT) throw new RangeError("Use 120,000 characters or fewer per timeline.");
   const lines = input.split(/\r\n|\n|\r/);
+  // A final line terminator ends the last record; it does not create another line.
+  if (lines.at(-1) === "") lines.pop();
   if (lines.length > LINE_LIMIT) throw new RangeError("Use 500 lines or fewer per timeline.");
 
   const events = [];

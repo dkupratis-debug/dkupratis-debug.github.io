@@ -94,6 +94,37 @@
 </ul>
 </aside>
 </div>
+<section class="booking-workbench" id="workshop-booking" aria-labelledby="booking-title">
+<div class="booking-intro">
+<div>
+<p class="eyebrow">Workshop Booking &middot; Concurrency and retries</p>
+<h2 id="booking-title">Two requests.<br>One workbench.</h2>
+<p>A fictional model-railroad workshop in Durango gives a small API a concrete problem: two people can ask for the same hour. A disabled browser button alone cannot protect that reservation.</p>
+<p class="booking-boundary">This is a local application with selectable fictional actors, not a public appointment service or an authentication demo.</p>
+</div>
+<div class="booking-signal" aria-label="Illustrative concurrent booking result">
+<svg class="booking-ridge" viewBox="0 0 260 70" fill="none" aria-hidden="true" focusable="false"><path d="M1 47 33 22l26 17L91 6l44 42 30-25 34 25 28-13 32 17"/><path class="booking-track" d="M1 63h258" pathLength="1"/></svg>
+<p>Illustrative two-request race</p>
+<dl><div><dt>One request</dt><dd>201 &middot; Created</dd></div><div><dt>The competing request</dt><dd>409 &middot; Conflict</dd></div><div><dt>Active reservations</dt><dd>1</dd></div></dl>
+<p>Either actor can win. The app displays the actual responses, including a busy database or an uncertain network outcome.</p>
+</div>
+</div>
+<div class="booking-steps">
+<details>
+<summary><span aria-hidden="true">01</span> Protect the database invariant</summary>
+<div class="booking-detail"><p>A write transaction checks availability and saves the reservation together. A partial unique index independently enforces one active reservation for each predefined slot.</p><div class="resources"><a href="https://github.com/dkupratis-debug/workshop-booking/blob/7feddd2d61aefbbc1b4cf546b2bb45a9741f04d5/src/workshop_booking/storage.py">Read the storage implementation</a><a href="https://github.com/dkupratis-debug/workshop-booking/blob/7feddd2d61aefbbc1b4cf546b2bb45a9741f04d5/tests/test_concurrency.py">Inspect the concurrent HTTP tests</a></div></div>
+</details>
+<details>
+<summary><span aria-hidden="true">02</span> Retry without duplicating a successful booking</summary>
+<div class="booking-detail"><p>Keep the same actor, slot and request key when a response is uncertain. If that request succeeded, a retry returns the same reservation ID. Reusing a successful key for a different slot returns a conflict.</p><p>An earlier failed attempt can succeed later; failed requests do not reserve their keys. That distinction is part of the documented contract.</p><a href="https://github.com/dkupratis-debug/workshop-booking/blob/7feddd2d61aefbbc1b4cf546b2bb45a9741f04d5/docs/api.md">Read the API contract</a></div>
+</details>
+<details>
+<summary><span aria-hidden="true">03</span> Preserve cancellation history</summary>
+<div class="booking-detail"><p>Cancellation keeps the original record and key. Replaying that original request returns its cancelled status; it does not recreate the booking. A genuinely new booking needs a new key.</p><p>The tradeoff is deliberate: SQLite serializes writers, and this demo uses predefined slots. It does not claim production throughput or general overlapping-calendar support.</p><a href="https://github.com/dkupratis-debug/workshop-booking/blob/7feddd2d61aefbbc1b4cf546b2bb45a9741f04d5/docs/architecture.md">Read the design tradeoffs</a></div>
+</details>
+</div>
+<div class="booking-foot"><a class="button" href="https://github.com/dkupratis-debug/workshop-booking#run-locally">Run the local demo <span aria-hidden="true">&nearr;</span></a><a href="https://github.com/dkupratis-debug/workshop-booking">Source and setup</a><a href="https://github.com/dkupratis-debug">Follow Dave on GitHub</a></div>
+</section>
 <nav class="roles" aria-label="Portfolio by focus">
 <a aria-current="page" href="/software-engineer/">Software engineering</a>
 <a href="/qa-automation/">QA automation</a>

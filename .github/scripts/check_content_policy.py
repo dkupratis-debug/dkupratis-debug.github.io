@@ -206,7 +206,10 @@ class ScriptlessPage(Page):
 def asset_metadata():
     metadata = {}
     for tag, filename in ASSET_FILES.items():
-        digest = hashlib.sha384((SITE_ROOT / filename).read_bytes()).digest()
+        content = (SITE_ROOT / filename).read_bytes()
+        if filename == "main.js" and b"\r" in content:
+            raise ValueError("main.js must use LF line endings before computing deployed integrity")
+        digest = hashlib.sha384(content).digest()
         integrity = "sha384-" + base64.b64encode(digest).decode("ascii")
         metadata[tag] = (f"/{filename}?v={digest.hex()[:12]}", integrity)
     return metadata

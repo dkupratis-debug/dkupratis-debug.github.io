@@ -142,6 +142,16 @@ class ContentPolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "dynamic import"):
             policy.check_tour_version()
 
+    def test_main_integrity_rejects_bytes_git_would_normalize(self):
+        self.write("style.css", "body {}\r\n")  # style.css is explicitly -text in Git.
+        for newline in ("\r\n", "\r"):
+            self.write("main.js", "const ready = true;" + newline)
+            with self.subTest(newline=newline), self.assertRaisesRegex(ValueError, "LF line endings"):
+                policy.asset_metadata()
+        self.write("main.js", "const ready = true;\n")
+        assets = policy.asset_metadata()
+        self.assertEqual(assets["script"][0], "/main.js?v=" + hashlib.sha384(b"const ready = true;\n").hexdigest()[:12])
+
 
 if __name__ == "__main__":
     unittest.main()

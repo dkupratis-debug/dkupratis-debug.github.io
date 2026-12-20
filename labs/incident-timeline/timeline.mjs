@@ -109,8 +109,8 @@ form.addEventListener("submit", (event) => {
 });
 find("load-sample").addEventListener("click", loadSample);
 input.addEventListener("input", isCurrent);
-level.addEventListener("change", () => renderTimeline());
-source.addEventListener("change", () => renderTimeline());
+level.addEventListener("change", () => { if (isCurrent()) renderTimeline(); });
+source.addEventListener("change", () => { if (isCurrent()) renderTimeline(); });
 find("prepare-export").addEventListener("click", () => {
   if (!isCurrent() || !visibleEvents.length) return;
   writeExport();

@@ -220,6 +220,107 @@ test("changing motion preferences preserves pause and only moves focus off a dis
   assert.equal(document.activeElement, bar);
 });
 
+function yard() {
+  const scene = Object.assign(element(), { hidden: false });
+  const plan = Object.assign(element(), { hidden: true });
+  const pause = Object.assign(element(), { hidden: true });
+  const view = Object.assign(element(), { hidden: false, parentElement: element() });
+  const canvas = Object.assign(element(), { getContext: () => ({}) });
+  const train = element(), bar = element(), other = element();
+  const stage = Object.assign(element(), { nextElementSibling: bar });
+  train.closest = () => stage;
+  scene.classList.toggle = (key, on) => { scene[key] = on; };
+  const reduce = Object.assign(element(), { matches: false });
+  const nodes = {
+    "tour-nav": bar, "train-motion": element(), "animas-evening": element(),
+    landscape: scene, plan, snow: canvas, "yard-motion": pause, "switch-view": view,
+  };
+  const document = Object.assign(element(), {
+    documentElement: element(), hidden: false, activeElement: other,
+    getElementById: id => nodes[id],
+    querySelector: selector => selector === ".sunset" ? train : null,
+  });
+  let focusMoves = 0, observation, nextFrame = 0;
+  const frames = new Map();
+  view.focus = options => {
+    assert.equal(pause.hidden, false, "move focus before hiding the old control");
+    assert.equal(view.hidden || view.parentElement.hidden, false);
+    assert.equal(options.preventScroll, true);
+    focusMoves++;
+    document.activeElement = view;
+  };
+  class IntersectionObserver {
+    constructor(callback) { this.deliver = callback; }
+    observe(target) { if (target === scene) observation = this; }
+    disconnect() {}
+  }
+  const window = { IntersectionObserver, matchMedia: q => q.includes("reduced-motion") ? reduce : element() };
+  runInNewContext(main, {
+    document, window, navigator: {}, IntersectionObserver,
+    requestAnimationFrame(callback) { const id = ++nextFrame; frames.set(id, callback); return id; },
+    cancelAnimationFrame(id) { frames.delete(id); },
+  });
+  return {
+    scene, plan, pause, view, canvas, document, other,
+    get frames() { return frames.size; },
+    get focusMoves() { return focusMoves; },
+    visible(isIntersecting) { observation.deliver([{ isIntersecting }]); },
+    reduce(matches) { reduce.matches = matches; reduce.emit("change"); },
+    hide(hidden) { document.hidden = hidden; document.emit("visibilitychange"); },
+  };
+}
+
+test("yard reduced motion moves focus before hiding its focused control and preserves a deliberate pause", () => {
+  const yardView = yard();
+  yardView.visible(true);
+  assert.equal(yardView.frames, 1);
+  yardView.document.activeElement = yardView.pause;
+  yardView.pause.click();
+  assert.equal(yardView.frames, 0);
+  yardView.reduce(true);
+  assert.equal(yardView.pause.hidden, true);
+  assert.equal(yardView.canvas.hidden, true);
+  assert.equal(yardView.document.activeElement, yardView.view);
+  assert.equal(yardView.focusMoves, 1);
+  yardView.reduce(false);
+  assert.equal(yardView.pause.hidden, false);
+  assert.equal(yardView.pause["aria-label"], "Resume scenery");
+  assert.equal(yardView.scene["scenery-paused"], true);
+  assert.equal(yardView.frames, 0);
+  assert.equal(yardView.document.activeElement, yardView.view);
+  yardView.pause.click();
+  assert.equal(yardView.frames, 1);
+  assert.equal(yardView.focusMoves, 1);
+});
+
+test("yard environmental pauses leave other focus alone and resume only when visible", () => {
+  const yardView = yard();
+  yardView.visible(true);
+  yardView.reduce(true);
+  assert.equal(yardView.frames, 0);
+  assert.equal(yardView.document.activeElement, yardView.other);
+  yardView.visible(false);
+  yardView.reduce(false);
+  assert.equal(yardView.frames, 0);
+  assert.equal(yardView.pause.hidden, false);
+  yardView.document.activeElement = yardView.pause;
+  yardView.hide(true);
+  yardView.visible(true);
+  assert.equal(yardView.frames, 0);
+  assert.equal(yardView.document.activeElement, yardView.pause);
+  yardView.hide(false);
+  assert.equal(yardView.frames, 1);
+  yardView.document.activeElement = yardView.view;
+  yardView.view.click();
+  assert.equal(yardView.plan.hidden, false);
+  assert.equal(yardView.pause.hidden, true);
+  assert.equal(yardView.frames, 0);
+  yardView.view.click();
+  assert.equal(yardView.frames, 1);
+  assert.equal(yardView.document.activeElement, yardView.view);
+  assert.equal(yardView.focusMoves, 0);
+});
+
 function compactNav(media = Object.assign(element(), { matches: true })) {
   const button = element(), links = element(), first = links.querySelector("a");
   button.getAttribute = name => button[name];
@@ -368,4 +469,90 @@ test("the three invoice examples preserve the public sample and have distinct fi
   }
   assert.ok(card.includes("33c6a8ec586bb99bd44afbdc35c6da913cd9d3e8/app.mjs#L12-L28"));
   assert.equal(Math.round(89.30 * 100) - Math.round(89.03 * 100), 27);
+});
+
+
+test("a queued reveal observation is harmless after reduced motion disconnects it", () => {
+  const reduce = Object.assign(element(), { matches: false });
+  const root = element(), reveal = element();
+  const classes = new Set();
+  reveal.classList = {
+    add: name => classes.add(name), remove: name => classes.delete(name),
+    contains: name => classes.has(name),
+  };
+  reveal.getBoundingClientRect = () => ({ top: 1000, bottom: 1100 });
+  const observers = [];
+  class IntersectionObserver {
+    constructor(callback) { this.deliver = callback; observers.push(this); }
+    observe() {}
+    unobserve() {}
+    disconnect() { this.disconnected = true; }
+  }
+  const document = Object.assign(element(), {
+    documentElement: root, getElementById: () => null, querySelector: () => null,
+    querySelectorAll: selector => selector === ".reveal" ? [reveal] : [],
+  });
+  const window = {
+    IntersectionObserver, innerHeight: 600,
+    matchMedia: query => query.includes("reduced-motion") ? reduce : element(),
+  };
+  runInNewContext(main, { document, window, navigator: {}, IntersectionObserver });
+  assert.equal(classes.has("pending"), true);
+  reduce.matches = true;
+  reduce.emit("change");
+  assert.equal(observers[0].disconnected, true);
+  assert.equal(classes.has("pending"), false);
+  assert.equal(classes.has("is-in"), true);
+  // Disconnect removes observations, but an already queued delivery can still arrive.
+  assert.doesNotThrow(() => observers[0].deliver([{ target: reveal, isIntersecting: true }]));
+  assert.equal(classes.has("is-in"), true, "content must remain available without motion");
+});
+
+
+test("a delayed close event cannot empty a newly reopened project preview or steal focus", () => {
+  const dialog = Object.assign(element(), {
+    open: false,
+    showModal() { this.open = true; },
+    close() { this.open = false; },
+  });
+  const media = element(), title = element(), original = element(), close = element();
+  media.replaceChildren = (...children) => { media.children = children; };
+  const links = ["First project", "Second project"].map((name, index) => {
+    const link = element({ projectTitle: name });
+    link.href = "https://portfolio.example/screenshot-" + index + ".png";
+    link.querySelector("img").alt = name + " screenshot";
+    return link;
+  });
+  const nodes = {
+    "project-preview": dialog, "project-preview-title": title, "project-preview-media": media,
+    "project-preview-original": original, "project-preview-close": close,
+  };
+  const document = Object.assign(element(), {
+    documentElement: element(), getElementById: id => nodes[id], querySelector: () => null,
+    querySelectorAll: selector => selector === ".project-image" ? links : [],
+  });
+  const window = { matchMedia: () => Object.assign(element(), { matches: true }) };
+  runInNewContext(main, { document, window, navigator: {}, Image: class {} });
+  const activate = link => {
+    let prevented = false;
+    link.emit("click", { button: 0, preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
+  };
+  activate(links[0]);
+  close.click();
+  assert.equal(dialog.open, false);
+  activate(links[1]);
+  assert.equal(dialog.open, true);
+  // Native dialog.close() queues its close event; reopening can precede delivery.
+  dialog.emit("close");
+  assert.equal(media.children.length, 1);
+  assert.equal(media.children[0].src, links[1].href);
+  assert.equal(media.children[0].alt, links[1].querySelector("img").alt);
+  assert.equal(title.textContent, "Second project");
+  assert.equal(original.href, links[1].href);
+  assert.equal(links[1].focused, undefined);
+  close.click();
+  dialog.emit("close");
+  assert.equal(media.children.length, 0);
+  assert.equal(links[1].focused, true, "the actual close still returns focus to its opener");
 });
