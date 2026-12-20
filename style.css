@@ -3663,8 +3663,8 @@ section.studio-about > figure.mountain {
 @keyframes evidence-route-signal { from { opacity: .3; transform: scale(.55); } to { opacity: 1; transform: scale(1); } }
 @media (max-width: 45rem) {
   .evidence-route__heading { display: block; }
-  .evidence-route__controls { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; }
-  .evidence-route #evidence-route-status { min-height: 0; margin: 0; }
+  .evidence-route__controls { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1rem; }
+  .evidence-route #evidence-route-status { flex: 1 1 10rem; min-width: 0; min-height: 0; margin: 0; }
   #evidence-route-toggle { flex: none; }
   .evidence-route__steps { grid-template-columns: minmax(0,1fr); }
   .evidence-route__steps > li + li { border-left: 0; border-top: 1px solid var(--line); }
