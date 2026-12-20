@@ -25,6 +25,11 @@ function element() {
 
 function mount({ reduced = false, saveData = false, observer = true } = {}) {
   const route = element(), toggle = element(), status = element(), trace = element(), art = element();
+  let statusText = "", statusUpdates = 0;
+  Object.defineProperty(status, "textContent", {
+    get() { return statusText; },
+    set(value) { statusText = value; statusUpdates++; },
+  });
   const reduce = Object.assign(element(), { matches: reduced });
   const connection = Object.assign(element(), { saveData });
   const nodes = { "evidence-route": route, "evidence-route-toggle": toggle,
@@ -46,6 +51,7 @@ function mount({ reduced = false, saveData = false, observer = true } = {}) {
   runInNewContext(script, { document, window, navigator: { connection }, IntersectionObserver });
   return {
     route, toggle, status, document,
+    get statusUpdates() { return statusUpdates; },
     get resets() { return resets; },
     visible(...ratios) { observation.fn(ratios.map(ratio => ({ isIntersecting: ratio > 0, intersectionRatio: ratio }))); },
     intersection(isIntersecting, intersectionRatio) { observation.fn([{ isIntersecting, intersectionRatio }]); },
@@ -155,6 +161,31 @@ test("reduced motion stops the route without hiding its focused control or later
   assert.equal(view.toggle["aria-disabled"], "false");
   view.click();
   assert.equal(view.route.dataset.motion, "running");
+});
+
+test("completed route visibility events do not repeat announcements, but real changes still announce", () => {
+  const view = mount();
+  view.visible(1);
+  view.finish();
+  const completedUpdates = view.statusUpdates;
+  assert.equal(view.status.textContent, "Route complete. Explore the evidence below.");
+  for (let repeat = 0; repeat < 2; repeat++) {
+    view.visible(0);
+    view.visible(1);
+    view.hide(true);
+    view.hide(false);
+    view.finish();
+  }
+  assert.equal(view.statusUpdates, completedUpdates);
+  view.click();
+  assert.equal(view.statusUpdates, completedUpdates + 1);
+  assert.equal(view.status.textContent, "Four-second route playing. Evidence stays available.");
+  view.click();
+  assert.equal(view.statusUpdates, completedUpdates + 2);
+  assert.equal(view.status.textContent, "Route paused. Evidence stays available.");
+  view.visible(0);
+  view.visible(1);
+  assert.equal(view.statusUpdates, completedUpdates + 2);
 });
 
 test("an initial reduced-motion preference keeps a still view until an explicit request", () => {

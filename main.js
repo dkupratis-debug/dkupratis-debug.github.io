@@ -869,11 +869,12 @@
       evidenceRoute.dataset.motion = state;
       routeToggle.textContent = running ? "Pause route" : routeFinished ? "Replay route" : "Play route";
       routeToggle.setAttribute("aria-disabled", String(reduce.matches));
-      routeStatus.textContent = reduce.matches ? "Motion is off for your reduced-motion preference." :
+      var routeStatusText = reduce.matches ? "Motion is off for your reduced-motion preference." :
         routeFinished ? "Route complete. Explore the evidence below." :
         running ? "Four-second route playing. Evidence stays available." :
         routeStarted ? "Route paused. Evidence stays available." :
         "All three steps are available below.";
+      if (routeStatus.textContent !== routeStatusText) routeStatus.textContent = routeStatusText;
     }
 
     routeToggle.addEventListener("click", function () {
