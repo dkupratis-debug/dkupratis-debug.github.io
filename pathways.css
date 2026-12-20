@@ -139,7 +139,7 @@ footer { background: var(--ink); color: var(--paper) }
 .junit-findings p { margin-top: .25rem }
 .junit-boundary { border-left: 3px solid #bb7b3b; padding-left: 1rem; margin-top: .75rem }
 .junit-foot { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem 2rem; flex-wrap: wrap; padding: 1.25rem clamp(1.35rem, 4vw, 2.7rem); border-top: 1px solid var(--line); font-size: .88rem; color: var(--sub) }
-.junit-foot a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 650 }
+.junit-foot > a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 650 }
 @media (max-width: 43rem) {
   .junit-intro { grid-template-columns: minmax(0, 1fr); gap: 1.35rem }
   .junit-signal { padding: 1.15rem }
