@@ -179,6 +179,60 @@ test("a current clipboard rejection still selects the right link for manual copy
   assert.equal(input.selected, "https://preview.example/#tour-triage/1");
 });
 
+for (const olderOutcome of ["resolve", "reject"]) {
+  test("case copy ignores an older " + olderOutcome + " after the latest attempt finishes", async t => {
+    t.mock.timers.enable({ apis: ["setTimeout"] });
+    const older = Promise.withResolvers();
+    const newer = Promise.withResolvers();
+    const attempts = [older, newer];
+    const { get } = mobileTour(t, () => attempts.shift().promise);
+    const copy = get("copy-case"), fallback = get("case-url");
+    const oldPending = copy.click();
+    const newPending = copy.click();
+    const newerOutcome = olderOutcome === "resolve" ? "reject" : "resolve";
+    newer[newerOutcome]();
+    await newPending;
+    const expectedLabel = newerOutcome === "resolve" ? "Copied \u2713" : "Copy case";
+    assert.equal(copy.textContent, expectedLabel);
+    assert.equal(fallback.hidden, newerOutcome === "resolve");
+    const newestFocus = fallback.focused;
+    older[olderOutcome]();
+    await oldPending;
+    assert.equal(copy.textContent, expectedLabel);
+    assert.equal(fallback.hidden, newerOutcome === "resolve");
+    assert.equal(fallback.focused, newestFocus, "an older rejection must not steal focus");
+  });
+}
+
+test("case copy retry clears the previous manual-copy fallback and confirmation", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const attempts = [];
+  const { get } = mobileTour(t, () => {
+    const attempt = Promise.withResolvers();
+    attempts.push(attempt);
+    return attempt.promise;
+  });
+  const copy = get("copy-case"), fallback = get("case-url");
+  let pending = copy.click();
+  attempts[0].reject();
+  await pending;
+  assert.equal(fallback.hidden, false);
+  assert.equal(fallback.selected, fallback.value);
+  pending = copy.click();
+  assert.equal(fallback.hidden, true, "a retry hides the obsolete failure input");
+  attempts[1].resolve();
+  await pending;
+  assert.equal(copy.textContent, "Copied \u2713");
+  pending = copy.click();
+  assert.equal(copy.textContent, "Copy case", "a pending retry cannot retain a success claim");
+  t.mock.timers.tick(2000);
+  assert.equal(copy.textContent, "Copy case");
+  attempts[2].reject();
+  await pending;
+  assert.equal(fallback.hidden, false);
+  assert.equal(copy.textContent, "Copy case");
+});
+
 const page = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 test("changing motion preferences preserves pause and only moves focus off a disappearing control", () => {
@@ -264,11 +318,31 @@ function yard() {
     scene, plan, pause, view, canvas, document, other,
     get frames() { return frames.size; },
     get focusMoves() { return focusMoves; },
-    visible(isIntersecting) { observation.deliver([{ isIntersecting }]); },
+    visible(...states) { observation.deliver(states.map(isIntersecting => ({ isIntersecting }))); },
     reduce(matches) { reduce.matches = matches; reduce.emit("change"); },
     hide(hidden) { document.hidden = hidden; document.emit("visibilitychange"); },
   };
 }
+
+for (const latestVisible of [false, true]) {
+  test("yard uses the latest batched visibility when it becomes " + (latestVisible ? "visible" : "hidden"), () => {
+    const yardView = yard();
+    yardView.visible(!latestVisible, latestVisible);
+    assert.equal(yardView.frames, latestVisible ? 1 : 0);
+    assert.equal(yardView.scene["scenery-paused"], !latestVisible);
+    assert.equal(yardView.focusMoves, 0);
+  });
+}
+
+test("yard ignores an empty visibility batch without changing its motion state", () => {
+  const yardView = yard();
+  for (const visible of [true, false]) {
+    yardView.visible(visible);
+    assert.doesNotThrow(() => yardView.visible());
+    assert.equal(yardView.frames, visible ? 1 : 0);
+    assert.equal(yardView.scene["scenery-paused"], !visible);
+  }
+});
 
 test("yard reduced motion moves focus before hiding its focused control and preserves a deliberate pause", () => {
   const yardView = yard();

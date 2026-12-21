@@ -73,7 +73,7 @@ test('the fictional retest does not replace a result with verified evidence alre
   }), undefined);
 });
 
-test('restored form values require review before exporting a release handoff', async t => {
+async function mountRelease(t) {
   const controls = new Map();
   const cards = [];
   function element() {
@@ -98,7 +98,12 @@ test('restored form values require review before exporting a release handoff', a
   t.after(() => { delete globalThis.document; delete globalThis.window; });
   const download = t.mock.method(URL, 'createObjectURL', () => 'blob:test');
   t.mock.method(globalThis, 'setTimeout', () => {});
-  await import('../labs/release-readiness/release.mjs');
+  await import(`../labs/release-readiness/release.mjs?case=${encodeURIComponent(t.name)}`);
+  return { get, cards, download };
+}
+
+test('restored form values require review before exporting a release handoff', async t => {
+  const { get, cards, download } = await mountRelease(t);
 
   // The result changed without an event. Evidence from the old block cannot clear the gate.
   cards[1].select.value = 'pass';
@@ -118,4 +123,28 @@ test('restored form values require review before exporting a release handoff', a
   assert.doesNotMatch(report, /A viewer can see the assignment control/);
   get('#reset-release').click();
   assert.equal(get('#release-verdict').textContent, 'Blocked');
+});
+
+test('failed release downloads retain manual text and invalidate it on edits or restored values', async t => {
+  const { get, cards } = await mountRelease(t);
+  t.mock.method(URL, 'createObjectURL', () => { throw new Error('Download unavailable'); });
+  assert.doesNotThrow(() => get('#download-handoff').click());
+  assert.match(get('#action-status').textContent, /could not start.*copy/i);
+  assert.equal(get('#report-copy').hidden, false);
+  assert.equal(get('#report-copy').open, true);
+  assert.equal(get('#report-content').value, buildHandoff(sampleRelease));
+  cards[0].textarea.value = 'Updated evidence';
+  cards[0].textarea.input();
+  assert.equal(get('#report-content').value, '');
+  assert.equal(get('#report-copy').hidden, true);
+  get('#download-handoff').click();
+  assert.match(get('#report-content').value, /Updated evidence/);
+  cards[1].select.value = 'pass';
+  get('#download-handoff').click();
+  assert.match(get('#action-status').textContent, /Review the updated results/);
+  assert.equal(get('#report-content').value, '');
+  assert.equal(get('#report-copy').hidden, true);
+  get('#download-handoff').click();
+  get('#reset-release').click();
+  assert.equal(get('#report-content').value, '');
 });

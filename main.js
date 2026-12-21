@@ -257,7 +257,9 @@
       sync();
     });
     var watch = new IntersectionObserver(function (entries) {
-      visible = entries[0].isIntersecting;
+      var latest = entries[entries.length - 1];
+      if (!latest) return;
+      visible = latest.isIntersecting;
       sync();
     });
     watch.observe(scene);
@@ -268,7 +270,7 @@
   }
 
   if (document.getElementById("tour-nav")) {
-    import("./tour.mjs?v=be6c43c77bfb").then(function (module) { module.mountTour(); }).catch(function () {
+    import("./tour.mjs?v=3f79950c8c61").then(function (module) { module.mountTour(); }).catch(function () {
       // Existing demo links and the project index work without the optional tour.
     });
     addWeather(document.getElementById("snow"), document.getElementById("yard-motion"));

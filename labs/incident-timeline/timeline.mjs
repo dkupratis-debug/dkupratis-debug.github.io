@@ -1,4 +1,5 @@
 import { buildMarkdown, FICTIONAL_LOGS, filterEvents, parseLogs } from "./timeline-core.mjs";
+import { requestDownload } from "../download.mjs";
 
 const find = (id) => document.getElementById(id);
 const input = find("log-input");
@@ -36,7 +37,14 @@ function renderEvent(event) {
   return row;
 }
 
+function moveExportFocus(target) {
+  if ([find("prepare-export"), find("download-export"), exportContent].includes(document.activeElement)) {
+    target.focus();
+  }
+}
+
 function renderTimeline({ animate = false, notice } = {}) {
+  find("download-status").textContent = "";
   visibleEvents = filterEvents(parsed.events, level.value, source.value);
   list.classList.toggle("timeline-rebuilt", animate);
   list.replaceChildren(...visibleEvents.map(renderEvent));
@@ -44,13 +52,17 @@ function renderTimeline({ animate = false, notice } = {}) {
   const skippedText = skippedCount === 1 ? "1 line skipped." : `${skippedCount} lines skipped.`;
   summary.textContent = notice ?? `Showing ${visibleEvents.length} of ${parsed.events.length} events. ${skippedText}`;
   find("timeline-empty").hidden = parsed.events.length === 0 || visibleEvents.length !== 0;
+  if (visibleEvents.length === 0) {
+    moveExportFocus(parsed.events.length ? level : input);
+    exportPanel.hidden = true;
+  }
   find("timeline-export-actions").hidden = visibleEvents.length === 0;
-  if (visibleEvents.length === 0) exportPanel.hidden = true;
   if (exportPanel.hidden) exportContent.value = "";
   else writeExport();
 }
 
 function replaceTimeline(result, notice) {
+  moveExportFocus(input);
   parsed = result;
   exportPanel.hidden = true;
   const sources = [...new Set(parsed.events.map((event) => event.source))].sort();
@@ -112,22 +124,22 @@ input.addEventListener("input", isCurrent);
 level.addEventListener("change", () => { if (isCurrent()) renderTimeline(); });
 source.addEventListener("change", () => { if (isCurrent()) renderTimeline(); });
 find("prepare-export").addEventListener("click", () => {
-  if (!isCurrent() || !visibleEvents.length) return;
+  if (!isCurrent()) return;
+  renderTimeline();
+  if (!visibleEvents.length) return;
   writeExport();
   exportPanel.hidden = false;
   exportContent.focus();
 });
 find("download-export").addEventListener("click", () => {
-  if (!isCurrent() || exportPanel.hidden || !visibleEvents.length) return;
+  if (!isCurrent() || exportPanel.hidden) return;
+  renderTimeline();
+  if (!visibleEvents.length) return;
   writeExport();
-  const download = document.createElement("a");
-  const url = URL.createObjectURL(new Blob([exportContent.value], { type: "text/markdown;charset=utf-8" }));
-  download.href = url;
-  download.download = "incident-timeline.md";
-  document.body.append(download);
-  download.click();
-  download.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
+  const requested = requestDownload(exportContent.value, "incident-timeline.md", "text/markdown;charset=utf-8");
+  find("download-status").textContent = requested
+    ? "Download requested. You can also copy the report above."
+    : "Download could not start. You can copy the report above.";
 });
 
 if (new URLSearchParams(window.location.search).get("scenario") === "invoice-export") {

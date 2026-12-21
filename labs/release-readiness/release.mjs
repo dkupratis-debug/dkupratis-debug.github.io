@@ -2,6 +2,7 @@ import {
   buildHandoff, checkState, evaluateRelease, invoiceExportRelease,
   invoiceRetestEvidence, sampleRelease, stateLabels, verdictLabels,
 } from './model.mjs';
+import { requestDownload } from '../download.mjs';
 
 const guided = new URLSearchParams(window.location.search).get('scenario') === 'invoice-export';
 const initialRelease = guided ? invoiceExportRelease : sampleRelease;
@@ -83,6 +84,9 @@ function resetInputs() {
 }
 
 function render() {
+  document.querySelector('#report-copy').hidden = true;
+  document.querySelector('#report-copy').open = false;
+  document.querySelector('#report-content').value = '';
   for (const { check, card, marker, status } of gates) {
     const state = checkState(check);
     if (card.dataset.state === state) continue;
@@ -147,15 +151,13 @@ document.querySelector('#download-handoff').addEventListener('click', () => {
     return;
   }
   const markdown = buildHandoff(release);
-  const url = URL.createObjectURL(new Blob([markdown], { type: 'text/markdown;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'release-readiness-handoff.md';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  actionStatus.textContent = 'Markdown handoff prepared.';
+  document.querySelector('#report-content').value = markdown;
+  document.querySelector('#report-copy').hidden = false;
+  const requested = requestDownload(markdown, 'release-readiness-handoff.md', 'text/markdown;charset=utf-8');
+  document.querySelector('#report-copy').open = !requested;
+  actionStatus.textContent = requested
+    ? 'Download requested. You can also copy the handoff below.'
+    : 'Download could not start. You can copy the handoff below.';
 });
 
 resetInputs();
