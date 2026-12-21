@@ -39,11 +39,18 @@ test("selected work leads with the pinned repos, ahead of the labs", () => {
   assert.doesNotMatch(home, /In progress\. A GitHub Action/);
 });
 
-test("the homepage links directly to Follow and offers RSS separately", () => {
+test("the homepage offers hiring actions, Follow and RSS without repeated instructions", () => {
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const intro = home.split('id="tour-intro"')[1].split("</header>")[0];
+  const intro = home.split('id="tour-intro"')[1].split('id="run-card"')[0];
+  const actions = intro.match(/<div class="cta">([\s\S]*?)<\/div>/)[1];
+  assert.match(actions, /href="#projects">View projects</);
+  assert.match(actions, /href="https:\/\/github\.com\/dkupratis-debug\/dkupratis-debug\/raw\/main\/assets\/david-kupratis-project-brief\.pdf" type="application\/pdf">Project brief \(PDF\)</);
+  assert.match(actions, /href="#contact">Contact</);
   assert.match(intro, /href="https:\/\/github\.com\/dkupratis-debug"[^>]*>Follow on GitHub/);
-  assert.match(intro, /id="github-hint">Select <strong>Follow<\/strong> under my photo/);
+  assert.match(intro, /id="github-hint"/);
+  assert.doesNotMatch(home, /Select <strong>Follow<\/strong> under my photo/);
+  assert.equal((home.match(/>Follow on GitHub</g) || []).length, 1);
+  assert.match(intro, /id="start-tour" href="\/ticket-triage-service\/\?walkthrough=1"/);
   const notes = readFileSync(new URL("../dave/index.html", import.meta.url), "utf8");
   assert.match(intro, /href="\/dave\/#updates-title">Project notes/);
   assert.match(intro, /href="\/dave\/#rss">RSS/);

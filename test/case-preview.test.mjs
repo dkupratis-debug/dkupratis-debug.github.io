@@ -53,5 +53,5 @@ test("the page keeps a working lab link before scripts load and offers notes at 
   assert.match(home, /href="\/labs\/ci-coverage\/" id="case-lab"/);
   const finish = home.split('id="case-finish"')[1].split("</p>")[0];
   assert.match(finish, /href="\/dave\/"/);
-  assert.match(finish, /href="https:\/\/github\.com\/dkupratis-debug"/);
+  assert.doesNotMatch(finish, /follow me/i);
 });
