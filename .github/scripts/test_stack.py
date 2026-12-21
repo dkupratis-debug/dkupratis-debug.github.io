@@ -30,14 +30,15 @@ class StackLinks(HTMLParser):
 
 
 class StackTests(unittest.TestCase):
-    def test_language_shortcut_and_all_sixteen_technologies(self):
+    def test_all_sixteen_technologies_appear_once_with_code_links(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         links = StackLinks()
         links.feed(page)
         ids = [Path(src).stem for src, _, _ in links.items]
         self.assertEqual(ids[:4], LANGUAGES)
-        self.assertEqual(len(ids), 4 + len(EXPECTED))
-        self.assertEqual(set(ids[4:]), EXPECTED)
+        self.assertEqual(len(ids), len(EXPECTED))
+        self.assertEqual(set(ids), EXPECTED)
+        self.assertIn('href="#skills"', page)
         for i, (src, href, alt) in enumerate(links.items):
             self.assertEqual(src, "/assets/stack/" + ids[i] + ".svg")
             self.assertIsNotNone(alt)
@@ -49,8 +50,10 @@ class StackTests(unittest.TestCase):
                 target = {"fastapi": "routes.py#L72-L109", "sqlalchemy": "db.py#L27-L44"}[ids[i]]
                 self.assertEqual(href, "https://github.com/dkupratis-debug/ticket-triage-service/blob/"
                                        "5a61969cb1eb6ef631dccbd27f8a20853c79fbdf/src/ticket_triage/" + target)
-            elif i >= 4:
-                self.assertRegex(href, r"^https://github\.com/dkupratis-debug/[\w.-]+/blob/main/")
+            else:
+                self.assertRegex(href, r"^https://github\.com/dkupratis-debug/[\w.-]+/blob/(?:main|[0-9a-f]{40})/")
+            if '#L' in href:
+                self.assertRegex(href, r'/blob/[0-9a-f]{40}/')
 
     def test_icons_are_static_and_self_contained(self):
         root = ROOT / "assets/stack"
