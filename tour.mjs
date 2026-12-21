@@ -211,9 +211,12 @@ function mountComparison(byId) {
     history.replaceState(history.state, "", location.pathname + location.search + hash);
   }
   copy.addEventListener("click", async () => {
-    const before = revision;
+    const before = ++revision;
     const label = selected.has(key) ? "Copy result" : "Copy case";
     const url = caseLinks(key, selected.has(key)).share;
+    clearTimeout(notification);
+    fallback.hidden = true;
+    copy.textContent = label;
     try {
       await navigator.clipboard.writeText(url);
       if (before !== revision) return;

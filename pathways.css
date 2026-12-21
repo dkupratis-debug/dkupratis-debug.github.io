@@ -151,3 +151,34 @@ footer { background: var(--ink); color: var(--paper) }
 }
 @keyframes junit-reveal { from { opacity: .4; transform: translateY(-.2rem) } to { opacity: 1; transform: translateY(0) } }
 @keyframes junit-trace { from { stroke-dasharray: 1; stroke-dashoffset: 1 } to { stroke-dasharray: 1; stroke-dashoffset: 0 } }
+
+/* The booking example is usable with native disclosures and no JavaScript. */
+.booking-workbench { margin: .5rem 0 3rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--card); overflow: hidden; scroll-margin-top: 1rem }
+.booking-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; padding: clamp(1.35rem, 4vw, 2.7rem); align-items: center }
+.booking-intro h2 { font-size: clamp(2rem, 4vw, 3rem) }
+.booking-intro p:not(.eyebrow) { margin-top: 1rem; color: var(--sub); max-width: 50ch }
+.booking-boundary { border-left: 3px solid #bb7b3b; padding-left: 1rem; font-size: .94rem }
+.booking-signal { min-width: 0; padding: 1.35rem; border-radius: .85rem; background: #10283d; color: #f6f3eb }
+.booking-ridge { display: block; width: 100%; height: 4rem; stroke: #91c9be; stroke-width: 1.4; stroke-linejoin: round }
+.booking-track { stroke: #efbc7b; stroke-width: 2 }
+.booking-signal p:not(.eyebrow) { color: #d2dee5; font-size: .85rem; margin: .75rem 0 }
+.booking-signal dl { font-size: .94rem }
+.booking-signal dd { margin: 0 }
+.booking-steps { padding-inline: clamp(1.35rem, 4vw, 2.7rem) }
+.booking-steps details { padding: 0; border-bottom: 0 }
+.booking-steps summary { padding: 1rem 0; min-height: 3rem }
+.booking-steps summary span { color: var(--sub); font: .8rem var(--mono); margin-right: .55rem }
+.booking-detail { padding: 0 0 1.35rem; color: var(--sub); min-width: 0 }
+.booking-detail p { margin-bottom: .75rem; max-width: 75ch }
+.booking-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; padding: 1.5rem clamp(1.35rem, 4vw, 2.7rem); border-top: 1px solid var(--line); font-weight: 650; font-size: .94rem }
+.booking-foot > a { min-height: 2.75rem; display: inline-flex; align-items: center }
+@media (max-width: 43rem) {
+  .booking-intro { grid-template-columns: minmax(0, 1fr); gap: 1.35rem }
+  .booking-signal { padding: 1.15rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .booking-workbench:target .booking-track { animation: booking-trace .85s ease-out both }
+  .booking-steps details[open] .booking-detail { animation: booking-reveal .2s ease-out }
+}
+@keyframes booking-trace { from { stroke-dasharray: 1; stroke-dashoffset: 1 } to { stroke-dasharray: 1; stroke-dashoffset: 0 } }
+@keyframes booking-reveal { from { opacity: .4; transform: translateY(-.2rem) } to { opacity: 1; transform: translateY(0) } }

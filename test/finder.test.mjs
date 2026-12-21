@@ -397,10 +397,14 @@ test("API testing, SDET and backend queries point to relevant work", () => {
   assert.deepEqual(search("SDET"), search("QA automation"));
   assert.ok(search("SDET Playwright").includes("#project-playwright-qa-demo"));
   for (const phrase of ["backend", "Back-End", "back end developer"]) {
-    assert.deepEqual(search(phrase), ["#ticket-triage", "#status-monitor-project", "#project-flaskappenhanced"]);
+    const matches = search(phrase);
+    assert.deepEqual(matches.filter(id => id !== "#project-workshop-booking"),
+      ["#ticket-triage", "#status-monitor-project", "#project-flaskappenhanced"]);
+    assert.ok(matches.includes("#project-workshop-booking"));
   }
   assert.deepEqual(search("backend", "Interactive labs"), []);
-  assert.deepEqual(search("backend Flask"), ["#project-flaskappenhanced"]);
+  assert.deepEqual(new Set(search("backend Flask")),
+    new Set(["#project-flaskappenhanced", "#project-workshop-booking"]));
   assert.deepEqual(search("API testing", "Defensive security"), []);
 });
 
@@ -555,4 +559,21 @@ test("clearing or narrowing a forwarded role removes the outdated fragment witho
     assert.equal(view.controls.get("copy-role").hidden, true);
     assert.equal(view.location.href, "https://preview.example/?via=private", action);
   }
+});
+
+
+test("Workshop Booking is searchable by its booking contract without replacing primary role recommendations", () => {
+  const { search, enter } = finder();
+  for (const term of ["Workshop Booking", "workshop_booking", "SQLite concurrency", "reservation idempotency", "retry TypeScript"]) {
+    assert.deepEqual(search(term), ["#project-workshop-booking"], term);
+    assert.equal(enter(), "#project-workshop-booking");
+    assert.deepEqual(search(term, "Interactive labs"), []);
+  }
+  const projects = search("software engineering");
+  assert.deepEqual(projects.slice(0, 4), [
+    "#ticket-triage", "#invoice-reconciliation", "#status-monitor-project", "#project-flaskappenhanced",
+  ]);
+  assert.equal(projects[4], "#project-workshop-booking");
+  assert.ok(projects.includes("/labs/json-echo/"));
+  assert.equal(enter(), "#ticket-triage");
 });

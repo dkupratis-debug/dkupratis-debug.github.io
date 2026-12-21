@@ -93,6 +93,26 @@ async function mountLab(t) {
   return { get, download };
 }
 
+test('failed downloads preserve a complete manual report and clear it when the comparison changes', async t => {
+  const { get } = await mountLab(t);
+  t.mock.method(URL, 'createObjectURL', () => { throw new Error('Download unavailable'); });
+  assert.doesNotThrow(() => get('download').click());
+  assert.match(get('notice').textContent, /could not start.*copy/i);
+  assert.equal(get('report-copy').hidden, false);
+  assert.equal(get('report-copy').open, true);
+  assert.equal(get('report-content').value, reportText(compareIds(sample.baseline, sample.candidate), 'Recorded Chromium runs'));
+  get('swap').click();
+  assert.equal(get('report-copy').hidden, true);
+  assert.equal(get('report-content').value, '');
+  get('download').click();
+  assert.match(get('report-content').value, /Simulation/);
+  get('edit').click();
+  assert.equal(get('report-copy').hidden, true);
+  assert.equal(get('report-content').value, '');
+  get('download').click();
+  assert.equal(get('report-content').value, '');
+});
+
 test('an unfinished or invalid comparison cannot export the previous test IDs', async t => {
   const { get, download } = await mountLab(t);
 

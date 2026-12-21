@@ -1,4 +1,5 @@
 import { compareIds, reportText, sample } from './model.mjs';
+import { requestDownload } from '../download.mjs';
 
 const byId = id => document.getElementById(id);
 const labels = { missing: '− Missing', added: '+ Added', shared: '= Shared' };
@@ -66,6 +67,9 @@ function renderTracks(rows, previous) {
 }
 
 function setEditing(editing) {
+  byId('report-copy').hidden = true;
+  byId('report-copy').open = false;
+  byId('report-content').value = '';
   byId('notice').textContent = '';
   byId('error').textContent = '';
   byId('editor').hidden = !editing;
@@ -133,16 +137,15 @@ byId('compare').addEventListener('click', () => {
   byId('verdict').focus();
 });
 byId('download').addEventListener('click', () => {
+  if (byId('download').disabled) return;
   const report = reportText(current.result, origins[current.origin]);
-  const url = URL.createObjectURL(new Blob([report], { type: 'text/plain;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'ci-coverage-diff.txt';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  byId('notice').textContent = 'Report prepared with all test IDs.';
+  byId('report-content').value = report;
+  byId('report-copy').hidden = false;
+  const requested = requestDownload(report, 'ci-coverage-diff.txt');
+  byId('report-copy').open = !requested;
+  byId('notice').textContent = requested
+    ? 'Download requested with all test IDs. You can also copy the report below.'
+    : 'Download could not start. You can copy the full report below.';
 });
 
 show('sample', sample);

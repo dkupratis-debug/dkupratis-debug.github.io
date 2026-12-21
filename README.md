@@ -64,11 +64,17 @@ The additive example at `/qa-automation/#junit-triage` uses fictional JUnit XML 
 
 `qa-automation/junit-sample.xml` is the downloadable sample: six test cases, with two passed, two failed, one errored, and one skipped. Its generated Markdown and JSON summaries sit alongside it and are linked in the handoff. A fresh CLI run verified those totals and both problem groups. Regenerate the summaries when the sample changes. The section links to the public [JUnit Triage repository](https://github.com/dkupratis-debug/junit-triage), whose source and README were checked after publication. The sample remains explicitly fictional.
 
+## Workshop Booking walkthrough
+
+The additive example at `/software-engineer/#workshop-booking` explains the published local demo's transaction, retry and cancellation contract. Its 201/409/one-reservation panel is explicitly illustrative, not a live result. Native disclosures work without JavaScript. The short ridge trace and disclosure reveal run only when reduced motion is not requested. Source links are pinned to the published demo commit; local proposed test improvements are not claimed as released evidence.
+
 ## Edit
 
 Edit `index.html`, `style.css`, `main.js`, or `tour.mjs` in a pull request. Pages redeploys after the changes land on `main`.
 
 Run `python .github/scripts/check_content_policy.py` from the repository root. It checks every HTML page for the Content Security Policy and `no-referrer`, including the follow page. It also checks local resources, responsive images and the versioned tour import. Run `python -B -m unittest discover -s .github/scripts` to exercise the policy with deliberately invalid examples. If you edit a homepage inline script or style block, use the printed source list to update just that directive and run the check again.
+
+Keep `main.js` in LF format, as required by `.gitattributes`; the content policy check rejects carriage returns before calculating integrity metadata. This avoids producing a hash for Windows line endings that Git would later normalize. Preserve the existing binary treatment of `style.css`.
 
 After editing `main.js` or `style.css`, run the same check. It prints the expected versioned URL and SHA-384 integrity value for the changed file. Update its tag in both `index.html` and `404.html`. The browser uses the version to fetch the current file and verifies its bytes before using it.
 

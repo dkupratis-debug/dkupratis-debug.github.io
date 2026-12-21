@@ -12,6 +12,7 @@ test('each featured example links to a test in the matching repository at a fixe
     'status-monitor-project': 'status-monitor',
     'project-playwright-qa-demo': 'playwright-qa-demo',
     'ci-regression-report': 'ci-regression-report',
+    'project-workshop-booking': 'workshop-booking',
     'project-flaskappenhanced': 'FlaskAppEnhanced',
   };
   assert.deepEqual(cards.map(([, id]) => id), Object.keys(repos));

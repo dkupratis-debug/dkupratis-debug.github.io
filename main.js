@@ -75,16 +75,18 @@
     });
     root.classList.add("motion");
 
-    observer = new IntersectionObserver(
+    var revealObserver = new IntersectionObserver(
       function (entries) {
+        if (observer !== revealObserver) return;
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-in");
-          observer.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         });
       },
       { rootMargin: "0px 0px -5% 0px", threshold: 0.12 }
     );
+    observer = revealObserver;
     nodes.forEach(function (el) {
       if (el.classList.contains("pending") && !el.classList.contains("is-in")) observer.observe(el);
     });
@@ -238,6 +240,9 @@
       var idle = disabled || reduce.matches || document.hidden || !visible || scene.hidden;
       scene.classList.toggle("scenery-paused", idle);
       canvas.hidden = reduce.matches;
+      if ((reduce.matches || scene.hidden) && document.activeElement === pause) {
+        viewButton?.focus({ preventScroll: true });
+      }
       pause.hidden = reduce.matches || scene.hidden;
       if (idle) {
         cancelAnimationFrame(frame);
@@ -252,7 +257,9 @@
       sync();
     });
     var watch = new IntersectionObserver(function (entries) {
-      visible = entries[0].isIntersecting;
+      var latest = entries[entries.length - 1];
+      if (!latest) return;
+      visible = latest.isIntersecting;
       sync();
     });
     watch.observe(scene);
@@ -263,7 +270,7 @@
   }
 
   if (document.getElementById("tour-nav")) {
-    import("./tour.mjs?v=be6c43c77bfb").then(function (module) { module.mountTour(); }).catch(function () {
+    import("./tour.mjs?v=3f79950c8c61").then(function (module) { module.mountTour(); }).catch(function () {
       // Existing demo links and the project index work without the optional tour.
     });
     addWeather(document.getElementById("snow"), document.getElementById("yard-motion"));
@@ -370,6 +377,7 @@
       ["ticket-triage", "backend REST API regression testing"],
       ["status-monitor-project", "backend uptime monitoring incident response"],
       ["project-flaskappenhanced", "backend JSON"],
+      ["project-workshop-booking", "backend API SQLite concurrency reservation idempotency retry TypeScript Flask"],
       ["project-playwright-qa-demo", "browser testing"],
       ["ci-regression-report", "Playwright testing JSON"],
       ["name-ci-coverage", "Playwright testing"],
@@ -414,7 +422,7 @@
     // Each list starts with the example shown in the finder. Search stays local.
     var roles = [
       { name: "software engineering", hash: "#role-software", aliases: ["software engineer", "software developer"],
-        projects: ["ticket-triage", "invoice-reconciliation", "status-monitor-project", "project-flaskappenhanced", "name-json"] },
+        projects: ["ticket-triage", "invoice-reconciliation", "status-monitor-project", "project-flaskappenhanced", "project-workshop-booking", "name-json"] },
       { name: "qa automation", hash: "#role-qa",
         aliases: ["qa engineer", "quality assurance", "test automation", "sdet", "automated test", "automated testing", "automation testing", "automated qa"],
         projects: ["ci-regression-report", "project-playwright-qa-demo", "project-api-test-suite", "project-support-qa-toolkit", "name-ci-coverage", "name-json"] },
@@ -707,6 +715,7 @@
       projectPreview.close();
     });
     projectPreview.addEventListener("close", function () {
+      if (projectPreview.open) return;
       previewMedia.replaceChildren();
       if (previewOpener) previewOpener.focus({ preventScroll: true });
     });
