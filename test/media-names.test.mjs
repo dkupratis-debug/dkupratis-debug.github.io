@@ -101,3 +101,24 @@ test("screenshot commands start with the visible action and name the project", (
     assert.equal(name, `${visible} ${project} screenshot`);
   }
 });
+
+test("More projects keeps local animated demos, reduced-motion posters, and JUnit Triage", () => {
+  const home = readFileSync(new URL("index.html", root), "utf8");
+  const archive = home.split('id="more-projects"')[1].split('id="security-projects"')[0];
+  for (const [id, animated, poster, alt] of [
+    ["project-support-qa-toolkit", "/assets/img/demos/support-qa-toolkit.webp", "/assets/img/demos/support-qa-toolkit-poster.webp", "Recorded Support QA Toolkit demo."],
+    ["project-log-watcher", "/assets/img/demos/log-watcher.webp", "/assets/img/demos/log-watcher-poster.webp", "Recorded Log Watcher demo."],
+  ]) {
+    const card = archive.split(`id="${id}"`)[1].split("</article>")[0];
+    assert.match(card, new RegExp(`<source media="\\(prefers-reduced-motion: reduce\\)" type="image/webp" srcset="${poster}">`));
+    assert.match(card, new RegExp(`<img src="${animated}"[^>]*alt="${alt}`));
+    assert.ok(readFileSync(new URL("." + animated, root)).length > 0, animated);
+    assert.ok(readFileSync(new URL("." + poster, root)).length > 0, poster);
+  }
+  const junit = archive.split('id="project-junit-triage"')[1].split("</article>")[0];
+  assert.match(junit, /<h3>JUnit Triage<\/h3>/);
+  assert.match(junit, /Summarizes one JUnit XML run as Markdown or JSON, grouping failures and errors by exception type while omitting raw diagnostic logs\./);
+  assert.match(junit, /href="https:\/\/github\.com\/dkupratis-debug\/junit-triage"/);
+  assert.equal(archive.includes("https://github.com/dkupratis-debug/support-qa-toolkit/raw"), false);
+  assert.doesNotMatch(archive, /raw\.githubusercontent\.com/);
+});

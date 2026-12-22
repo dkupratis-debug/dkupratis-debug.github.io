@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-RtLLWEoSvN7jcZX4s96zN7k2yduSbc45vZ3TRQsgfHM='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self' https://ticket-triage-service-9me2.onrender.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/style.css?v=4f406d038b62" as="style" integrity="sha384-T0BtA4tiSL7RJ1tHBNawGJO8Qu2njb5hgsNCW1FLm0qsz0y4+lSiwm0wbBp349BY" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" href="/style.css?v=75f8a64568c2" as="style" integrity="sha384-dfimRWjC8URwWecVhY2ShTAX/tZBQAUJZzcDvcaYqTIwtypgeooild3AjW7YW8jw" crossorigin="anonymous" fetchpriority="high">
 <title>David Kupratis | Software Engineer · Python, TypeScript &amp; QA Automation</title>
 <meta name="description" content="David Kupratis builds Python APIs and TypeScript tools for support and QA automation. Try a debugging walkthrough and follow the code to the test.">
 <meta name="author" content="David Kupratis">
@@ -53,7 +53,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=4f406d038b62" integrity="sha384-T0BtA4tiSL7RJ1tHBNawGJO8Qu2njb5hgsNCW1FLm0qsz0y4+lSiwm0wbBp349BY" crossorigin="anonymous" fetchpriority="high">
+<link rel="stylesheet" href="/style.css?v=75f8a64568c2" integrity="sha384-dfimRWjC8URwWecVhY2ShTAX/tZBQAUJZzcDvcaYqTIwtypgeooild3AjW7YW8jw" crossorigin="anonymous" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1149,10 +1149,17 @@
 </section>
 
 <section class="section studio-archive" aria-labelledby="more-projects">
-  <div class="section-heading studio-heading reveal fade-rise"><h2 id="more-projects" tabindex="-1">More projects</h2><p class="section-intro">Smaller public tools for tickets, API checks, and log spikes.</p></div>
+  <div class="section-heading studio-heading reveal fade-rise"><h2 id="more-projects" tabindex="-1">More projects</h2><p class="section-intro">Smaller public tools for tickets, API checks, JUnit reports, and log spikes.</p></div>
   <div class="studio-archive-grid">
     <article class="studio-archive-item reveal fade-rise" id="project-support-qa-toolkit" tabindex="-1">
       <h3>Support QA Toolkit</h3>
+      <figure class="repo-demo">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/support-qa-toolkit-poster.webp">
+          <img src="/assets/img/demos/support-qa-toolkit.webp" width="1017" height="675" alt="Recorded Support QA Toolkit demo. sqt ticket2bug turns the fictional Paperlane export ticket into a Markdown bug report with High severity, then sqt triage summarizes api-morning.log with 8 errors, a TimeoutError spike, and one ValidationError." loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
+        <figcaption>Repository demo of the sample ticket and log</figcaption>
+      </figure>
       <p>Turns sample support tickets into bug reports and application logs into error summaries.</p>
       <ul class="tags" aria-label="Technologies">
         <li>Python</li>
@@ -1173,6 +1180,13 @@
     </article>
     <article class="studio-archive-item reveal fade-rise" id="project-log-watcher" tabindex="-1">
       <h3>Log Watcher</h3>
+      <figure class="repo-demo">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/log-watcher-poster.webp">
+          <img src="/assets/img/demos/log-watcher.webp" width="894" height="371" alt="Recorded Log Watcher demo. logwatcher follow prints connection refused errors from a fictional sample.log, flags a spike of 3, then continues after the file is replaced and prints worker restarted." loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
+        <figcaption>Repository demo of follow mode on a sample log</figcaption>
+      </figure>
       <p>Follows a growing log and flags spikes in errors. On Windows it releases the file between reads so the application can rotate it.</p>
       <ul class="tags" aria-label="Technologies">
         <li>Python</li>
@@ -1188,6 +1202,16 @@
         <li>GitHub Actions</li>
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/log-spike-action/releases/tag/v1">Release v1<span class="sr"> of Log Spike Action</span></a> · <a href="https://github.com/dkupratis-debug/log-spike-action">Code<span class="sr"> for Log Spike Action</span></a></p>
+    </article>
+    <article class="studio-archive-item reveal fade-rise" id="project-junit-triage" tabindex="-1">
+      <h3>JUnit Triage</h3>
+      <p>Summarizes one JUnit XML run as Markdown or JSON, grouping failures and errors by exception type while omitting raw diagnostic logs.</p>
+      <ul class="tags" aria-label="Technologies">
+        <li>Python</li>
+        <li>CLI</li>
+        <li>JUnit</li>
+      </ul>
+      <p class="links"><a href="https://github.com/dkupratis-debug/junit-triage">Code<span class="sr"> for junit-triage</span></a></p>
     </article>
   </div>
 </section>
