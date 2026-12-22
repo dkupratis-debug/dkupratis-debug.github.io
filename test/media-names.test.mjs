@@ -144,3 +144,59 @@ test("More projects keeps local animated demos, reduced-motion posters, and JUni
     }
   }
 });
+
+test("Defensive security keeps local animated demos and reduced-motion posters", () => {
+  const home = readFileSync(new URL("index.html", root), "utf8");
+  const security = home.split('id="security-projects"')[1].split('id="exp"')[0];
+  const attrs = tag => Object.fromEntries(Array.from(tag.matchAll(/(\w+)="([^"]+)"/g), entry => [entry[1], entry[2]]));
+  for (const [id, animated, poster, alt] of [
+    ["certificate-renewal-planner", "/assets/img/demos/certificate-renewal-planner.webp", "/assets/img/demos/certificate-renewal-planner-poster.webp", "Recorded Certificate Renewal Planner demo."],
+    ["mfa-coverage-review", "/assets/img/demos/mfa-coverage-review.webp", "/assets/img/demos/mfa-coverage-review-poster.webp", "Recorded MFA Coverage Review demo."],
+    ["restore-drill", "/assets/img/demos/restore-drill.webp", "/assets/img/demos/restore-drill-poster.webp", "Recorded Restore Drill demo."],
+    ["access-review-diff", "/assets/img/demos/access-review-diff.webp", "/assets/img/demos/access-review-diff-poster.webp", "Recorded Access Review Diff demo."],
+  ]) {
+    const card = security.split(`id="${id}"`)[1].split("</article>")[0];
+    const source = attrs(card.match(/<source\b[^>]*>/)[0]);
+    const image = attrs(card.match(/<img\b[^>]*>/)[0]);
+    assert.equal(source.media, "(prefers-reduced-motion: reduce)");
+    assert.equal(source.type, "image/webp");
+    assert.equal(source.srcset, poster);
+    assert.equal(image.src, animated);
+    assert.equal(image.alt.startsWith(alt), true);
+    assert.ok(readFileSync(new URL("." + animated, root)).length > 0, animated);
+    assert.ok(readFileSync(new URL("." + poster, root)).length > 0, poster);
+  }
+  const renewal = security.split('id="certificate-renewal-planner"')[1].split("</article>")[0];
+  assert.equal(renewal.includes("<h3 id=\"renewal-heading\">Certificate Renewal Planner</h3>"), true);
+  assert.equal(renewal.includes("Sort an offline inventory by expiry date and identify renewals without owners."), true);
+  const mfa = security.split('id="mfa-coverage-review"')[1].split("</article>")[0];
+  assert.equal(mfa.includes("<h3 id=\"mfa-heading\">MFA Coverage Review</h3>"), true);
+  assert.equal(mfa.includes("Compare enrollment with enforcement and check when an exception expires."), true);
+  const restore = security.split('id="restore-drill"')[1].split("</article>")[0];
+  assert.equal(restore.includes("<h3 id=\"restore-drill-heading\">Restore Drill</h3>"), true);
+  assert.equal(restore.includes("Three files went in and three came back. A SHA-256 comparison reveals a change to the read-only setting."), true);
+  const access = security.split('id="access-review-diff"')[1].split("</article>")[0];
+  assert.equal(access.includes("<h3 id=\"access-review-heading\">Access Review Diff</h3>"), true);
+  assert.equal(access.includes("Three grants were approved and three are active. One account has owner access in place of its approved maintainer role."), true);
+  for (const tag of security.match(/<(?:img|source)\b[^>]*>/g) || []) {
+    const media = attrs(tag);
+    for (const url of [media.src, media.srcset].filter(Boolean)) {
+      assert.equal(url.startsWith("/assets/img/demos/"), true, url);
+    }
+  }
+});
+
+test("the homepage hosts fifteen local recorded demos", () => {
+  const home = readFileSync(new URL("index.html", root), "utf8");
+  const animated = [...home.matchAll(/<img\b[^>]*\ssrc="(\/assets\/img\/demos\/[^"]+\.webp)"/g)]
+    .map(match => match[1])
+    .filter(src => !src.endsWith("-poster.webp"));
+  assert.equal(animated.length, 15);
+  assert.equal(new Set(animated).size, 15);
+  for (const src of animated) {
+    assert.ok(readFileSync(new URL("." + src, root)).length > 0, src);
+    const poster = src.replace(/\.webp$/, "-poster.webp");
+    assert.ok(home.includes(poster), poster);
+    assert.ok(readFileSync(new URL("." + poster, root)).length > 0, poster);
+  }
+});

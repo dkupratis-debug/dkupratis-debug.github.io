@@ -1763,6 +1763,11 @@ main > .labs-section { padding-top: clamp(1.8rem,3.6vw,3.5rem); }
 .studio-security-item .evidence code { color: #f2d0a8; }
 .studio-security-item .evidence summary { color: var(--ink); }
 .studio-security-item .evidence summary::marker { color: var(--accent); }
+.studio-security-item .repo-demo { margin: .75rem 0 .2rem; }
+.studio-security-item .repo-demo img {
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - .35rem);
+}
 .studio-report-link {
   align-self: start;
   display: inline-flex;
