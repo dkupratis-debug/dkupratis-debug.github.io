@@ -379,7 +379,8 @@ test("security variants surface the same cards, respect the filter and retain ac
   const cards = search("cybersecurity", "Defensive security");
   assert.equal(cards.length, 8);
   assert.ok(cards.includes("#mfa-coverage-review"));
-  assert.equal(new Set(all).size, cards.length + 1);
+  assert.equal(new Set(all).size, cards.length + 2);
+  assert.ok(all.includes("#project-http-security-auditor"));
   for (const word of ["security", "CYBER SECURITY", "cyber-security", "cybersecurity analyst"]) {
     assert.deepEqual(search(word), all, word);
   }
@@ -576,6 +577,7 @@ test("Workshop Booking is searchable by its booking contract without replacing p
   ]);
   assert.equal(projects[4], "#project-workshop-booking");
   assert.equal(projects[5], "#project-sla-breach-radar");
+  assert.equal(projects[6], "#project-http-security-auditor");
   assert.ok(projects.includes("/labs/json-echo/"));
   assert.equal(enter(), "#ticket-triage");
 });
@@ -592,4 +594,19 @@ test("SLA Breach Radar is searchable by its SLA contract without replacing prima
   assert.equal(search("support engineering")[0], "#status-monitor-project");
   assert.ok(search("support engineering").includes("#project-sla-breach-radar"));
   assert.ok(search("QA automation").includes("#project-sla-breach-radar"));
+});
+
+test("HTTP Security Auditor is searchable by its audit contract without replacing primary role recommendations", () => {
+  const { search, enter } = finder();
+  for (const term of ["HTTP Security Auditor", "http-security-auditor", "SARIF fail-under", "SSRF cookie flags"]) {
+    assert.deepEqual(search(term), ["#project-http-security-auditor"], term);
+    assert.equal(enter(), "#project-http-security-auditor");
+    assert.deepEqual(search(term, "Interactive labs"), []);
+  }
+  assert.equal(search("software engineering")[0], "#ticket-triage");
+  assert.equal(search("QA automation")[0], "#ci-regression-report");
+  assert.equal(search("Defensive security")[0], "#access-review-diff");
+  assert.ok(search("software engineering").includes("#project-http-security-auditor"));
+  assert.ok(search("QA automation").includes("#project-http-security-auditor"));
+  assert.ok(search("Defensive security").includes("#project-http-security-auditor"));
 });
