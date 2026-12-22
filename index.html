@@ -784,6 +784,13 @@
 <img src="/assets/img/workshop-booking.png" width="1280" height="720" alt="Workshop Booking's local demo, with a Durango-inspired workbench introduction and fictional actor controls." loading="lazy" decoding="async" fetchpriority="low">
 <figcaption>Local app screenshot &middot; fictional bookings</figcaption>
 </figure>
+<figure class="repo-demo">
+<picture>
+<source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/workshop-booking-poster.webp">
+<img src="/assets/img/demos/workshop-booking.webp" width="740" height="463" alt="Recorded Workshop Booking demo. Avery reserves a workbench hour with HTTP 201, retries the same request and receives the original reservation, cancels it, retries the cancelled booking, then Avery and Jordan send competing requests that return HTTP 201 and HTTP 409." loading="lazy" decoding="async" fetchpriority="low">
+</picture>
+<figcaption>Repository demo</figcaption>
+</figure>
 <div class="card-body">
 <h3 id="workshop-booking-heading">Workshop Booking</h3>
 <p>Two people ask for one workbench. SQLite protects the active reservation, and an explicit retry keeps the original request identity. A local demo of concurrency, cancellation, and API behavior.</p>
