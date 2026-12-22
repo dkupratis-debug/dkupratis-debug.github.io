@@ -186,13 +186,31 @@ test("Defensive security keeps local animated demos and reduced-motion posters",
   }
 });
 
-test("the homepage hosts fifteen local recorded demos", () => {
+test("Workshop Booking keeps the local screenshot, recorded demo, and reduced-motion poster", () => {
+  const home = readFileSync(new URL("index.html", root), "utf8");
+  const card = home.split('id="project-workshop-booking"')[1].split("</article>")[0];
+  const attrs = tag => Object.fromEntries(Array.from(tag.matchAll(/(\w+)="([^"]+)"/g), entry => [entry[1], entry[2]]));
+  assert.equal(card.includes('src="/assets/img/workshop-booking.png"'), true);
+  assert.equal(card.includes("Local app screenshot"), true);
+  const source = attrs(card.match(/<source\b[^>]*>/)[0]);
+  const images = [...card.matchAll(/<img\b[^>]*>/g)].map(match => attrs(match[0]));
+  const demo = images.find(image => image.src === "/assets/img/demos/workshop-booking.webp");
+  assert.equal(source.media, "(prefers-reduced-motion: reduce)");
+  assert.equal(source.type, "image/webp");
+  assert.equal(source.srcset, "/assets/img/demos/workshop-booking-poster.webp");
+  assert.equal(demo.alt.startsWith("Recorded Workshop Booking demo."), true);
+  assert.ok(readFileSync(new URL("./assets/img/demos/workshop-booking.webp", root)).length > 0);
+  assert.ok(readFileSync(new URL("./assets/img/demos/workshop-booking-poster.webp", root)).length > 0);
+});
+
+test("the homepage hosts sixteen local recorded demos", () => {
   const home = readFileSync(new URL("index.html", root), "utf8");
   const animated = [...home.matchAll(/<img\b[^>]*\ssrc="(\/assets\/img\/demos\/[^"]+\.webp)"/g)]
     .map(match => match[1])
     .filter(src => !src.endsWith("-poster.webp"));
-  assert.equal(animated.length, 15);
-  assert.equal(new Set(animated).size, 15);
+  assert.equal(animated.length, 16);
+  assert.equal(new Set(animated).size, 16);
+  assert.equal(animated.includes("/assets/img/demos/workshop-booking.webp"), true);
   for (const src of animated) {
     assert.ok(readFileSync(new URL("." + src, root)).length > 0, src);
     const poster = src.replace(/\.webp$/, "-poster.webp");
