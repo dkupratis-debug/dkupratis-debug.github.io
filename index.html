@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-RtLLWEoSvN7jcZX4s96zN7k2yduSbc45vZ3TRQsgfHM='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self' https://ticket-triage-service-9me2.onrender.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/style.css?v=75f8a64568c2" as="style" integrity="sha384-dfimRWjC8URwWecVhY2ShTAX/tZBQAUJZzcDvcaYqTIwtypgeooild3AjW7YW8jw" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" href="/style.css?v=ef3d131665e2" as="style" integrity="sha384-7z0TFmXi1swqNjXMsZebHQxzp5MbF999Is6P05qdNZSFLiNm70z5CLAGGs2Oh6yr" crossorigin="anonymous" fetchpriority="high">
 <title>David Kupratis | Software Engineer · Python, TypeScript &amp; QA Automation</title>
 <meta name="description" content="David Kupratis builds Python APIs and TypeScript tools for support and QA automation. Try a debugging walkthrough and follow the code to the test.">
 <meta name="author" content="David Kupratis">
@@ -53,7 +53,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=75f8a64568c2" integrity="sha384-dfimRWjC8URwWecVhY2ShTAX/tZBQAUJZzcDvcaYqTIwtypgeooild3AjW7YW8jw" crossorigin="anonymous" fetchpriority="high">
+<link rel="stylesheet" href="/style.css?v=ef3d131665e2" integrity="sha384-7z0TFmXi1swqNjXMsZebHQxzp5MbF999Is6P05qdNZSFLiNm70z5CLAGGs2Oh6yr" crossorigin="anonymous" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1265,6 +1265,13 @@
     <div class="studio-security-grid">
         <article class="studio-security-item reveal fade-rise" id="certificate-renewal-planner" tabindex="-1" aria-labelledby="renewal-heading">
           <h3 id="renewal-heading">Certificate Renewal Planner</h3>
+          <figure class="repo-demo">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/certificate-renewal-planner-poster.webp">
+              <img src="/assets/img/demos/certificate-renewal-planner.webp" width="920" height="466" alt="Recorded Certificate Renewal Planner demo. python planner.py examples/inventory.csv --as-of 2026-12-13T12:00:00Z prints Renewal plan at 2026-12-13T12:00:00Z with Expired 1, Renew now 2, Next 7 days 1, Later 1, and Missing owner 2. The worklist shows record 2 expired, records 6 and 3 due, record 4 upcoming, and record 5 later, with owners missing on records 6 and 4. echo $? prints 1." loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+            <figcaption>Repository demo of the sample renewal plan</figcaption>
+          </figure>
           <p>Sort an offline inventory by expiry date and identify renewals without owners.</p>
           <details class="evidence">
             <summary>Read the renewal plan</summary>
@@ -1274,6 +1281,13 @@
         </article>
         <article class="studio-security-item reveal fade-rise" id="mfa-coverage-review" tabindex="-1" aria-labelledby="mfa-heading">
           <h3 id="mfa-heading">MFA Coverage Review</h3>
+          <figure class="repo-demo">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/mfa-coverage-review-poster.webp">
+              <img src="/assets/img/demos/mfa-coverage-review.webp" width="920" height="510" alt="Recorded MFA Coverage Review demo. python3 review.py examples/review.csv --as-of 2026-12-13 prints MFA review on 2026-12-13 UTC, Covered 2/6 (33.33%), Disabled and excluded 1, Admins without confirmed coverage 1, Gap (1) at CSV records 3, Expired (1) at CSV records 5, Exception (1) at CSV records 6, Unknown (1) at CSV records 4, then Check enforcement (1), Check enrollment (1), Review exception (1), and Verify evidence (1). echo $? prints 1." loading="lazy" decoding="async" fetchpriority="low">
+            </picture>
+            <figcaption>Repository demo of the fictional coverage sample</figcaption>
+          </figure>
           <p>Compare enrollment with enforcement and check when an exception expires.</p>
           <details class="evidence">
             <summary>Inspect a coverage gap</summary>
@@ -1292,6 +1306,13 @@
       </article>
       <article class="studio-security-item reveal fade-rise" id="restore-drill" tabindex="-1" aria-labelledby="restore-drill-heading">
         <h3 id="restore-drill-heading">Restore Drill</h3>
+        <figure class="repo-demo">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/restore-drill-poster.webp">
+            <img src="/assets/img/demos/restore-drill.webp" width="920" height="816" alt="Recorded Restore Drill demo. python -m restore_drill snapshot examples/baseline manifest.json reports files 3 and status created. python -m restore_drill verify examples/baseline manifest.json reports status match with empty changed, missing, and unexpected lists. python -m restore_drill verify examples/altered manifest.json reports status different, changed config/service.conf, missing config/retention.conf, and unexpected notes/extra.txt. echo $? prints 1." loading="lazy" decoding="async" fetchpriority="low">
+          </picture>
+          <figcaption>Repository demo of the sample restore</figcaption>
+        </figure>
         <p>Three files went in and three came back. A SHA-256 comparison reveals a change to the read-only setting.</p>
         <details class="evidence">
           <summary>See what changed<span class="sr"> in Restore Drill</span></summary>
@@ -1307,6 +1328,13 @@
       </article>
       <article class="studio-security-item reveal fade-rise" id="access-review-diff" tabindex="-1" aria-labelledby="access-review-heading">
         <h3 id="access-review-heading">Access Review Diff</h3>
+        <figure class="repo-demo">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/access-review-diff-poster.webp">
+            <img src="/assets/img/demos/access-review-diff.webp" width="920" height="900" alt="Recorded Access Review Diff demo. python3 -m access_review_diff examples/approved.csv examples/current.csv prints unapproved_privileged_grants for builder-01 as owner on staging/payments, other_unapproved_grants for triager-01 as viewer on staging/support, and missing_approved_grants for builder-01 maintainer and operator-01 reader on staging/payments. echo $? prints 1. The recording then compares examples/approved.csv with itself, prints empty grant lists, and echo $? prints 0." loading="lazy" decoding="async" fetchpriority="low">
+          </picture>
+          <figcaption>Repository demo of the sample access review</figcaption>
+        </figure>
         <p>Three grants were approved and three are active. One account has owner access in place of its approved maintainer role.</p>
         <details class="evidence">
           <summary>See which access needs review<span class="sr"> in Access Review Diff</span></summary>
