@@ -88,9 +88,41 @@
 <li><a href="https://github.com/dkupratis-debug/restore-drill/blob/main/tests/test_published_example.py">Reproduce the restore drill →</a></li>
 <li><a href="https://github.com/dkupratis-debug/mfa-coverage-review/blob/main/test_review.py">Review MFA coverage decisions →</a></li>
 <li><a href="https://github.com/dkupratis-debug/certificate-renewal-planner">Check certificate renewal dates →</a></li>
+<li><a href="#http-security-auditor">Review HTTP Security Auditor →</a></li>
 </ul>
 </aside>
 </div>
+<section class="booking-workbench" id="http-security-auditor" aria-labelledby="auditor-title">
+<div class="booking-intro">
+<div>
+<p class="eyebrow">HTTP Security Auditor &middot; Headers, cookies, redirects, TLS</p>
+<h2 id="auditor-title">The response arrived.<br>Did the headers hold?</h2>
+<p>A standard-library Python CLI audits HTTP security headers, cookie flags, HTTPS redirect chains, and TLS certificate posture. Offline demo profiles use fictional <code>hardened</code>, <code>legacy</code>, and <code>misconfigured</code> sites and make no network calls.</p>
+<p class="booking-boundary">Live audits are for systems you own or are authorized to test. The repository does not publish a hosted demo, and this walkthrough is not a live scan result.</p>
+</div>
+<div class="booking-signal" aria-label="Documented scoring and grading">
+<svg class="booking-ridge" viewBox="0 0 260 70" fill="none" aria-hidden="true" focusable="false"><path d="M1 47 33 22l26 17L91 6l44 42 30-25 34 25 28-13 32 17"/><path class="booking-track" d="M1 63h258" pathLength="1"/></svg>
+<p>Documented score and grade</p>
+<dl><div><dt>Score</dt><dd>0–100</dd></div><div><dt>Grade</dt><dd>A–F</dd></div><div><dt>Demo profiles</dt><dd>hardened, legacy, misconfigured</dd></div></dl>
+<p>The score starts at 100. Critical, high, medium, and low findings subtract 25, 15, 8, and 3. Informational TLS notes do not change the score.</p>
+</div>
+</div>
+<div class="booking-steps">
+<details>
+<summary><span aria-hidden="true">01</span> Render an offline sample</summary>
+<div class="booking-detail"><p>The <code>demo</code> command loads a fictional profile and writes a report with no network calls. The hardened profile grades A. The misconfigured profile grades F. Repeating a profile returns the same score, grade, and finding IDs.</p><div class="resources"><a href="https://github.com/dkupratis-debug/http-security-auditor/blob/4af5d901bef5eb6840a719e06533fac1a8365c6d/http_security_auditor/demo.py">Read the demo profiles</a><a href="https://github.com/dkupratis-debug/http-security-auditor/blob/4af5d901bef5eb6840a719e06533fac1a8365c6d/tests/test_demo.py#L9-L23">Inspect the offline demo test</a></div></div>
+</details>
+<details>
+<summary><span aria-hidden="true">02</span> Block a private redirect</summary>
+<div class="booking-detail"><p>Live audits allow only <code>http</code> and <code>https</code>. By default the fetcher blocks loopback, private, link-local, and other non-public addresses, including on each redirect hop. <code>--allow-private-ips</code> is reserved for authorized local testing.</p><p>A public host that redirects to <code>127.0.0.1</code> is blocked unless that flag is set.</p><div class="resources"><a href="https://github.com/dkupratis-debug/http-security-auditor/blob/4af5d901bef5eb6840a719e06533fac1a8365c6d/http_security_auditor/fetcher.py#L315-L361">Read the redirect collector</a><a href="https://github.com/dkupratis-debug/http-security-auditor/blob/4af5d901bef5eb6840a719e06533fac1a8365c6d/tests/test_ssrf.py#L60-L101">Read the SSRF redirect test</a></div></div>
+</details>
+<details>
+<summary><span aria-hidden="true">03</span> Gate the score in CI</summary>
+<div class="booking-detail"><p>Reports can be written as text, JSON, Markdown, HTML, or SARIF 2.1.0. <code>--fail-under</code> accepts a score or a letter grade and exits 1 when the result is below the threshold. pytest covers headers, cookies, TLS, SSRF guards, reports, and CLI exit codes. GitHub Actions CI ran 45 passing tests on Python 3.11 and 3.12.</p><p>Ruff is part of the local check. The project uses the MIT License. Only audit systems you own or have explicit permission to test.</p><div class="resources"><a href="https://github.com/dkupratis-debug/http-security-auditor/blob/4af5d901bef5eb6840a719e06533fac1a8365c6d/http_security_auditor/cli.py#L23-L45">Read the fail-under check</a><a href="https://github.com/dkupratis-debug/http-security-auditor/blob/4af5d901bef5eb6840a719e06533fac1a8365c6d/tests/test_cli.py#L60-L104">Inspect the fail-under exit-code test</a></div></div>
+</details>
+</div>
+<div class="booking-foot"><a class="button" href="https://github.com/dkupratis-debug/http-security-auditor#quickstart">Run the local demo <span aria-hidden="true">&nearr;</span></a><a href="https://github.com/dkupratis-debug/http-security-auditor">Source and setup</a><a href="https://github.com/dkupratis-debug">Follow Dave on GitHub</a></div>
+</section>
 <nav class="roles" aria-label="Portfolio by focus">
 <a href="/software-engineer/">Software engineering</a>
 <a href="/qa-automation/">QA automation</a>
