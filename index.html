@@ -1170,6 +1170,13 @@
     </article>
     <article class="studio-archive-item reveal fade-rise" id="project-api-test-suite" tabindex="-1">
       <h3>API Test Suite</h3>
+      <figure class="repo-demo">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/api-test-suite-poster.webp">
+          <img src="/assets/img/demos/api-test-suite.webp" width="1004" height="720" alt="Recorded API Test Suite demo. python -m pytest in mocked mode reports Python 3.12.3 and pytest-9.2.0, collects 52 items, then prints tests/test_client.py with four passes and tests/test_comments.py, tests/test_posts.py, and tests/test_users.py with dots for mocked passes and s for skipped live copies. The short summary lists SKIPPED lines that say live checks are off unless --live or API_TEST_LIVE=1 is set. The run finishes with 28 passed, 24 skipped in 0.13s." loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
+        <figcaption>Repository demo of a mocked pytest run</figcaption>
+      </figure>
       <p>Contract tests for a JSONPlaceholder client. The tests run against mocked responses by default.</p>
       <ul class="tags" aria-label="Technologies">
         <li>pytest</li>
@@ -1197,6 +1204,13 @@
     </article>
     <article class="studio-archive-item reveal fade-rise" id="project-log-spike-action" tabindex="-1" aria-labelledby="building">
       <h3 id="building">Log Spike Action</h3>
+      <figure class="repo-demo">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/log-spike-action-poster.webp">
+          <img src="/assets/img/demos/log-spike-action.webp" width="920" height="656" alt="Recorded Log Spike Action demo. python -m log_spike --paths examples/logs/api-spike.log prints a Markdown report with 16 error lines, 2 error types, and 1 spike window from 2024-03-01T12:02:00+00:00 to 2024-03-01T12:03:00+00:00: count 12, baseline median 2, reason threshold+multiplier." loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
+        <figcaption>Repository demo of the spike scanner on a sample log</figcaption>
+      </figure>
       <p>A released GitHub Action that flags error spikes in CI logs.</p>
       <ul class="tags" aria-label="Technologies">
         <li>GitHub Actions</li>
@@ -1205,6 +1219,13 @@
     </article>
     <article class="studio-archive-item reveal fade-rise" id="project-junit-triage" tabindex="-1">
       <h3>JUnit Triage</h3>
+      <figure class="repo-demo">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/junit-triage-poster.webp">
+          <img src="/assets/img/demos/junit-triage.webp" width="1125" height="529" alt="Recorded JUnit Triage demo. junit-triage on the fictional fixtures/synthetic.xml report prints a Markdown summary of 1 report, 3 suites and 7 tests: 3 passed, 2 failures, 1 error, 1 skipped and 0 unknown. Failures and errors are grouped by exception type: Error TimeoutError lists Auth.test_login_timeout, and Failure AssertionError lists Tickets.test_reject_blank_title and Tickets.test_reject_invalid_priority. The same file is then summarized as JSON with those two groups, schema_version 1, and matching summary counts." loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
+        <figcaption>Repository demo of Markdown and JSON triage</figcaption>
+      </figure>
       <p>Summarizes one JUnit XML run as Markdown or JSON, grouping failures and errors by exception type while omitting raw diagnostic logs.</p>
       <ul class="tags" aria-label="Technologies">
         <li>Python</li>
