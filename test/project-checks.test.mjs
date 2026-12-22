@@ -13,8 +13,8 @@ test('each featured example links to a test in the matching repository at a fixe
     'project-playwright-qa-demo': 'playwright-qa-demo',
     'ci-regression-report': 'ci-regression-report',
     'project-workshop-booking': 'workshop-booking',
-    'project-sla-breach-radar': 'sla-breach-radar',
     'project-flaskappenhanced': 'FlaskAppEnhanced',
+    'project-sla-breach-radar': 'sla-breach-radar',
   };
   assert.deepEqual(cards.map(([, id]) => id), Object.keys(repos));
   for (const [, id, body] of cards) {
