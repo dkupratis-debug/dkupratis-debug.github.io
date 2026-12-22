@@ -108,7 +108,10 @@ test("More projects keeps local animated demos, reduced-motion posters, and JUni
   const attrs = tag => Object.fromEntries(Array.from(tag.matchAll(/(\w+)="([^"]+)"/g), entry => [entry[1], entry[2]]));
   for (const [id, animated, poster, alt] of [
     ["project-support-qa-toolkit", "/assets/img/demos/support-qa-toolkit.webp", "/assets/img/demos/support-qa-toolkit-poster.webp", "Recorded Support QA Toolkit demo."],
+    ["project-api-test-suite", "/assets/img/demos/api-test-suite.webp", "/assets/img/demos/api-test-suite-poster.webp", "Recorded API Test Suite demo."],
     ["project-log-watcher", "/assets/img/demos/log-watcher.webp", "/assets/img/demos/log-watcher-poster.webp", "Recorded Log Watcher demo."],
+    ["project-log-spike-action", "/assets/img/demos/log-spike-action.webp", "/assets/img/demos/log-spike-action-poster.webp", "Recorded Log Spike Action demo."],
+    ["project-junit-triage", "/assets/img/demos/junit-triage.webp", "/assets/img/demos/junit-triage-poster.webp", "Recorded JUnit Triage demo."],
   ]) {
     const card = archive.split(`id="${id}"`)[1].split("</article>")[0];
     const source = attrs(card.match(/<source\b[^>]*>/)[0]);
