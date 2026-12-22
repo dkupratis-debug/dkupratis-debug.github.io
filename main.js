@@ -378,6 +378,7 @@
       ["status-monitor-project", "backend uptime monitoring incident response"],
       ["project-flaskappenhanced", "backend JSON"],
       ["project-workshop-booking", "backend API SQLite concurrency reservation idempotency retry TypeScript Flask"],
+      ["project-sla-breach-radar", "backend API SQLite SLA webhook FastAPI pytest escalation handoff"],
       ["project-playwright-qa-demo", "browser testing"],
       ["ci-regression-report", "Playwright testing JSON"],
       ["name-ci-coverage", "Playwright testing"],
@@ -422,12 +423,12 @@
     // Each list starts with the example shown in the finder. Search stays local.
     var roles = [
       { name: "software engineering", hash: "#role-software", aliases: ["software engineer", "software developer"],
-        projects: ["ticket-triage", "invoice-reconciliation", "status-monitor-project", "project-flaskappenhanced", "project-workshop-booking", "name-json"] },
+        projects: ["ticket-triage", "invoice-reconciliation", "status-monitor-project", "project-flaskappenhanced", "project-workshop-booking", "project-sla-breach-radar", "name-json"] },
       { name: "qa automation", hash: "#role-qa",
         aliases: ["qa engineer", "quality assurance", "test automation", "sdet", "automated test", "automated testing", "automation testing", "automated qa"],
-        projects: ["ci-regression-report", "project-playwright-qa-demo", "project-api-test-suite", "project-support-qa-toolkit", "name-ci-coverage", "name-json"] },
+        projects: ["ci-regression-report", "project-playwright-qa-demo", "project-api-test-suite", "project-support-qa-toolkit", "project-sla-breach-radar", "name-ci-coverage", "name-json"] },
       { name: "support engineering", hash: "#role-support", aliases: ["support engineer", "technical support"],
-        projects: ["status-monitor-project", "ticket-triage", "project-log-watcher", "project-support-qa-toolkit", "name-signal-replay", "name-incident-timeline"] },
+        projects: ["status-monitor-project", "ticket-triage", "project-log-watcher", "project-support-qa-toolkit", "project-sla-breach-radar", "name-signal-replay", "name-incident-timeline"] },
       { name: "defensive security", hash: "#role-security", aliases: ["cybersecurity", "security", "security engineer", "cybersecurity analyst"],
         projects: ["access-review-diff", "name-recovery", ...index.filter(function (item) {
           return item.group === "Defensive security" && item.id !== "access-review-diff";
