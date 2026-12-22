@@ -1149,7 +1149,7 @@
 </section>
 
 <section class="section studio-archive" aria-labelledby="more-projects">
-  <div class="section-heading studio-heading reveal fade-rise"><h2 id="more-projects" tabindex="-1">More projects</h2><p class="section-intro">Smaller public tools for tickets, API checks, JUnit reports, and log spikes.</p></div>
+  <div class="section-heading studio-heading reveal fade-rise"><h2 id="more-projects" tabindex="-1">More projects</h2><p class="section-intro">Smaller public tools for tickets, API checks, JUnit reports, log spikes, and email headers.</p></div>
   <div class="studio-archive-grid">
     <article class="studio-archive-item reveal fade-rise" id="project-support-qa-toolkit" tabindex="-1">
       <h3>Support QA Toolkit</h3>
@@ -1233,6 +1233,22 @@
         <li>JUnit</li>
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/junit-triage">Code<span class="sr"> for junit-triage</span></a></p>
+    </article>
+    <article class="studio-archive-item reveal fade-rise" id="project-email-header-analyzer" tabindex="-1">
+      <h3>Email Header Analyzer</h3>
+      <figure class="repo-demo">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/email-header-analyzer-poster.webp">
+          <img src="/assets/img/demos/email-header-analyzer.webp" width="1080" height="700" alt="Recorded Email Header Analyzer demo. email-header-analyzer samples/spoofed_phish.eml prints Findings that include display_name_email_spoof, DKIM fail, DMARC fail, From and Return-Path mismatch, and SPF fail, then Verdict SUSPICIOUS — 5 high-severity finding(s) indicate spoofing or authentication failure. The recording then runs email-header-analyzer samples/delayed_relay.eml, which shows SPF, DKIM, and DMARC pass, five hops with total transit 14m 8s, a slow hop of 14m 3s, clock skew of -15s, and Verdict ATTENTION — 2 warning(s)." loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
+        <figcaption>Repository demo of spoofed and delayed sample messages</figcaption>
+      </figure>
+      <p>A stdlib-only Python CLI for SPF/DKIM/DMARC auth checks, chronological Received hop latency, and spoofing triage.</p>
+      <ul class="tags" aria-label="Technologies">
+        <li>Python</li>
+        <li>CLI</li>
+      </ul>
+      <p class="links"><a href="https://github.com/dkupratis-debug/email-header-analyzer">Code<span class="sr"> for email-header-analyzer</span></a></p>
     </article>
   </div>
 </section>

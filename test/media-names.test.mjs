@@ -112,6 +112,7 @@ test("More projects keeps local animated demos, reduced-motion posters, and JUni
     ["project-log-watcher", "/assets/img/demos/log-watcher.webp", "/assets/img/demos/log-watcher-poster.webp", "Recorded Log Watcher demo."],
     ["project-log-spike-action", "/assets/img/demos/log-spike-action.webp", "/assets/img/demos/log-spike-action-poster.webp", "Recorded Log Spike Action demo."],
     ["project-junit-triage", "/assets/img/demos/junit-triage.webp", "/assets/img/demos/junit-triage-poster.webp", "Recorded JUnit Triage demo."],
+    ["project-email-header-analyzer", "/assets/img/demos/email-header-analyzer.webp", "/assets/img/demos/email-header-analyzer-poster.webp", "Recorded Email Header Analyzer demo."],
   ]) {
     const card = archive.split(`id="${id}"`)[1].split("</article>")[0];
     const source = attrs(card.match(/<source\b[^>]*>/)[0]);
@@ -129,6 +130,12 @@ test("More projects keeps local animated demos, reduced-motion posters, and JUni
   assert.equal(junit.includes("Summarizes one JUnit XML run as Markdown or JSON, grouping failures and errors by exception type while omitting raw diagnostic logs."), true);
   assert.deepEqual([...junit.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(match => match[1]), [
     "https://github.com/dkupratis-debug/junit-triage",
+  ]);
+  const email = archive.split('id="project-email-header-analyzer"')[1].split("</article>")[0];
+  assert.equal(email.includes("<h3>Email Header Analyzer</h3>"), true);
+  assert.equal(email.includes("A stdlib-only Python CLI for SPF/DKIM/DMARC auth checks, chronological Received hop latency, and spoofing triage."), true);
+  assert.deepEqual([...email.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(match => match[1]), [
+    "https://github.com/dkupratis-debug/email-header-analyzer",
   ]);
   for (const tag of archive.match(/<(?:img|source)\b[^>]*>/g) || []) {
     const media = attrs(tag);
