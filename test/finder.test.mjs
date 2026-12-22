@@ -398,9 +398,10 @@ test("API testing, SDET and backend queries point to relevant work", () => {
   assert.ok(search("SDET Playwright").includes("#project-playwright-qa-demo"));
   for (const phrase of ["backend", "Back-End", "back end developer"]) {
     const matches = search(phrase);
-    assert.deepEqual(matches.filter(id => id !== "#project-workshop-booking"),
+    assert.deepEqual(matches.filter(id => id !== "#project-workshop-booking" && id !== "#project-sla-breach-radar"),
       ["#ticket-triage", "#status-monitor-project", "#project-flaskappenhanced"]);
     assert.ok(matches.includes("#project-workshop-booking"));
+    assert.ok(matches.includes("#project-sla-breach-radar"));
   }
   assert.deepEqual(search("backend", "Interactive labs"), []);
   assert.deepEqual(new Set(search("backend Flask")),
@@ -574,6 +575,21 @@ test("Workshop Booking is searchable by its booking contract without replacing p
     "#ticket-triage", "#invoice-reconciliation", "#status-monitor-project", "#project-flaskappenhanced",
   ]);
   assert.equal(projects[4], "#project-workshop-booking");
+  assert.equal(projects[5], "#project-sla-breach-radar");
   assert.ok(projects.includes("/labs/json-echo/"));
   assert.equal(enter(), "#ticket-triage");
+});
+
+test("SLA Breach Radar is searchable by its SLA contract without replacing primary role recommendations", () => {
+  const { search, enter } = finder();
+  for (const term of ["SLA Breach Radar", "sla-breach-radar", "SLA webhook", "escalation handoff"]) {
+    assert.deepEqual(search(term), ["#project-sla-breach-radar"], term);
+    assert.equal(enter(), "#project-sla-breach-radar");
+    assert.deepEqual(search(term, "Interactive labs"), []);
+  }
+  assert.equal(search("software engineering")[0], "#ticket-triage");
+  assert.equal(search("QA automation")[0], "#ci-regression-report");
+  assert.equal(search("support engineering")[0], "#status-monitor-project");
+  assert.ok(search("support engineering").includes("#project-sla-breach-radar"));
+  assert.ok(search("QA automation").includes("#project-sla-breach-radar"));
 });

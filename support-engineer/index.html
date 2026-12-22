@@ -91,9 +91,41 @@
 <li><a href="/labs/signal-replay/">Compare outage thresholds →</a></li>
 <li><a href="/labs/incident-timeline/?scenario=invoice-export">Trace a retry across time zones →</a></li>
 <li><a href="/journal/windows-log-rotation/">Investigate Windows log rotation →</a></li>
+<li><a href="#sla-breach-radar">Review SLA Breach Radar →</a></li>
 </ul>
 </aside>
 </div>
+<section class="booking-workbench" id="sla-breach-radar" aria-labelledby="sla-title">
+<div class="booking-intro">
+<div>
+<p class="eyebrow">SLA Breach Radar &middot; Escalation clocks</p>
+<h2 id="sla-title">The ticket is open.<br>Has the SLA slipped?</h2>
+<p>A FastAPI and SQLite tracker ingests ticket webhooks, applies deterministic P1–P4 rules, and keeps first-response and resolution clocks current at read time. Sample customers, assignees, and incidents are fictional.</p>
+<p class="booking-boundary">This is a local application with a self-contained HTML, CSS, and JavaScript dashboard. It is not a live customer queue, and the repository does not publish a hosted demo.</p>
+</div>
+<div class="booking-signal" aria-label="Documented P1 SLA targets">
+<svg class="booking-ridge" viewBox="0 0 260 70" fill="none" aria-hidden="true" focusable="false"><path d="M1 47 33 22l26 17L91 6l44 42 30-25 34 25 28-13 32 17"/><path class="booking-track" d="M1 63h258" pathLength="1"/></svg>
+<p>Documented P1 policy</p>
+<dl><div><dt>First response</dt><dd>15 minutes</dd></div><div><dt>Resolution</dt><dd>4 hours</dd></div><div><dt>Clock modes</dt><dd>24x7 and business hours</dd></div></dl>
+<p>Business hours run Monday–Friday, 09:00–17:00 UTC. Status is on track, at risk, breached, or met.</p>
+</div>
+</div>
+<div class="booking-steps">
+<details>
+<summary><span aria-hidden="true">01</span> Ingest the ticket once</summary>
+<div class="booking-detail"><p>Webhook ingestion is idempotent on <code>external_id</code>. A duplicate created delivery returns the existing ticket instead of opening a second record.</p><div class="resources"><a href="https://github.com/dkupratis-debug/sla-breach-radar/blob/467a699d9565a0bcfceff844cceb30155388a27b/sla_breach_radar/app.py">Read the FastAPI application</a><a href="https://github.com/dkupratis-debug/sla-breach-radar/blob/467a699d9565a0bcfceff844cceb30155388a27b/tests/test_api.py#L46-L60">Inspect the idempotency test</a></div></div>
+</details>
+<details>
+<summary><span aria-hidden="true">02</span> Apply the SLA clock</summary>
+<div class="booking-detail"><p>P1 through P4 each have a first-response target and a resolution target. The <code>24x7</code> clock uses wall-clock minutes in UTC. The <code>business_hours</code> clock counts Monday–Friday 09:00–17:00 UTC only.</p><p>A Friday 16:50 UTC P1 stays at risk at Monday 09:04 UTC and breaches at 09:06 UTC, because only business minutes count.</p><a href="https://github.com/dkupratis-debug/sla-breach-radar/blob/467a699d9565a0bcfceff844cceb30155388a27b/tests/test_sla.py#L170-L192">Read the business-hours SLA test</a></div>
+</details>
+<details>
+<summary><span aria-hidden="true">03</span> Hand off the shift</summary>
+<div class="booking-detail"><p>The REST API can filter tickets, record response and resolution, and summarize counts by status and priority. The Markdown export is a shift-handoff report. pytest covers the SLA math, webhook flow, optional HMAC verification, SQLite persistence, and a dashboard smoke test. GitHub Actions CI ran 27 passing tests on Python 3.11 and 3.12.</p><p>Ruff is part of the local check. The project uses the MIT License.</p><a href="https://github.com/dkupratis-debug/sla-breach-radar">Read the source and run instructions</a></div>
+</details>
+</div>
+<div class="booking-foot"><a class="button" href="https://github.com/dkupratis-debug/sla-breach-radar#quickstart">Run the local demo <span aria-hidden="true">&nearr;</span></a><a href="https://github.com/dkupratis-debug/sla-breach-radar">Source and setup</a><a href="https://github.com/dkupratis-debug">Follow Dave on GitHub</a></div>
+</section>
 <nav class="roles" aria-label="Portfolio by focus">
 <a href="/software-engineer/">Software engineering</a>
 <a href="/qa-automation/">QA automation</a>
