@@ -6,7 +6,14 @@
     <description>Demos and engineering notes from Dave Kupratis on test automation, incident response and defensive security.</description>
     <language>en-US</language>
     <atom:link href="https://dkupratis-debug.github.io/dave/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 19:17:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 15:21:00 GMT</lastBuildDate>
+    <item>
+      <title>Can a retry reserve the same slot twice?</title>
+      <link>https://dkupratis-debug.github.io/journal/booking-retries/</link>
+      <guid isPermaLink="true">https://dkupratis-debug.github.io/journal/booking-retries/</guid>
+      <pubDate>Wed, 23 Dec 2026 15:21:00 GMT</pubDate>
+      <description>Try Python and SQLite idempotency tests for booking retries: keep one reservation ID, reject changed-slot reuse and preserve cancellation.</description>
+    </item>
     <item>
       <title>What should survive a triage rerun?</title>
       <link>https://dkupratis-debug.github.io/journal/triage-rerun/</link>

@@ -5,21 +5,21 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Python, Playwright and Monitoring Tutorials · Dave Kupratis</title>
-<meta name="description" content="Try Python examples for catching missing Playwright tests, measuring gaps in uptime checks and reading rotating Windows logs. Follow each result back to the code.">
+<title>Python Debugging Lessons for Support and QA · Dave Kupratis</title>
+<meta name="description" content="Run small Python debugging lessons on booking retries, triage corrections, missing tests, uptime gaps and Windows log rotation. Follow each example to its code.">
 <link rel="canonical" href="https://dkupratis-debug.github.io/journal/">
 <link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/journal/journal.css">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dkupratis-debug.github.io/journal/">
-<meta property="og:title" content="Python, Playwright and Monitoring Tutorials · Dave Kupratis">
-<meta property="og:description" content="Try Python examples for catching missing Playwright tests, measuring gaps in uptime checks and reading rotating Windows logs. Follow each result back to the code.">
+<meta property="og:title" content="Python Debugging Lessons for Support and QA · Dave Kupratis">
+<meta property="og:description" content="Run small Python debugging lessons on booking retries, triage corrections, missing tests, uptime gaps and Windows log rotation. Follow each example to its code.">
 <meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
 <meta property="og:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Python, Playwright and Monitoring Tutorials · Dave Kupratis">
-<meta name="twitter:description" content="Try Python examples for catching missing Playwright tests, measuring gaps in uptime checks and reading rotating Windows logs. Follow each result back to the code.">
+<meta name="twitter:title" content="Python Debugging Lessons for Support and QA · Dave Kupratis">
+<meta name="twitter:description" content="Run small Python debugging lessons on booking retries, triage corrections, missing tests, uptime gaps and Windows log rotation. Follow each example to its code.">
 <meta name="twitter:image" content="https://dkupratis-debug.github.io/assets/og-image.png">
 <meta name="twitter:image:alt" content="David Kupratis · Software engineering, support, QA and automation">
 <meta name="author" content="David Kupratis">
@@ -34,8 +34,12 @@
 <div class="intro">
 <p class="eyebrow">Dave Kupratis &nbsp; / &nbsp; Durango, Colorado</p>
 <h1>Engineering <em>journal</em></h1>
-<p>I write about bugs I can reproduce. Each guide includes a Python example, the output to expect and a test you can change.</p>
+<p>Small debugging lessons with runnable Python examples. Each guide explains a failure or design pitfall, the output to expect and a test you can change.</p>
 </div>
+<article class="feature">
+<div class="chart" role="img" aria-label="The first request and its retry return the same booking ID. The database still contains one booking."><div aria-hidden="true"><div class="legend"><span>Same request key</span><span>SQLite model</span></div><div class="sequence"><span>Request</span> → <span>Retry</span> → <span>Same ID</span></div><div class="finding"><b>1</b> booking, two calls</div></div></div>
+<div><p class="tag">One Bug, One Test <span>·</span> 02 <span>·</span> <time datetime="2026-12-23">Dec 23, 2026</time></p><h2><a href="/journal/booking-retries/">Can a retry reserve the same slot twice?</a></h2>
+<p>Try Python and SQLite idempotency tests for booking retries: keep one reservation ID, reject changed-slot reuse and preserve cancellation.</p><span class="read" aria-hidden="true">Try the test →</span></div></article>
 <article class="feature">
 <div class="chart" role="img" aria-label="Customer requested Urgent. The rule suggested Low. An agent chose High. After a rerun the queue should still say High."><div aria-hidden="true"><div class="legend"><span>Ticket priority</span><span>Fictional example</span></div><div class="sequence"><span>Urgent</span> → <span>Low</span> → <span>High</span></div><div class="finding"><b>High</b> stays in the queue</div></div></div>
 <div><p class="tag">One Bug, One Test <span>·</span> 01 <span>·</span> <time datetime="2026-12-18">Dec 18, 2026</time></p><h2><a href="/journal/triage-rerun/">What should survive a triage rerun?</a></h2>

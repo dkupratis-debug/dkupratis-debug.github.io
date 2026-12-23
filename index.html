@@ -784,22 +784,27 @@
 <img src="/assets/img/workshop-booking.png" width="1280" height="720" alt="Workshop Booking's local demo, with a Durango-inspired workbench introduction and fictional actor controls." loading="lazy" decoding="async" fetchpriority="low">
 <figcaption>Local app screenshot &middot; fictional bookings</figcaption>
 </figure>
-<figure class="repo-demo">
+
+<div class="card-body">
+<h3 id="workshop-booking-heading">Workshop Booking</h3>
+<p>Two people ask for one workbench. SQLite protects the active reservation, and an explicit retry keeps the original request identity. A local demo of concurrency, cancellation, and API behavior.</p>
+<details class="walkthrough" id="booking-recording">
+<summary><span class="walkthrough-start">Watch the recorded demo</span><span class="walkthrough-stop">Close the recorded demo</span><span class="sr"> for Workshop Booking</span></summary>
+<template>
 <picture>
 <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/img/demos/workshop-booking-poster.webp">
 <img src="/assets/img/demos/workshop-booking.webp" width="740" height="463" alt="Recorded Workshop Booking demo. Avery reserves a workbench hour with HTTP 201, retries the same request and receives the original reservation, cancels it, retries the cancelled booking, then Avery and Jordan send competing requests that return HTTP 201 and HTTP 409." loading="lazy" decoding="async" fetchpriority="low">
 </picture>
-<figcaption>Repository demo</figcaption>
-</figure>
-<div class="card-body">
-<h3 id="workshop-booking-heading">Workshop Booking</h3>
-<p>Two people ask for one workbench. SQLite protects the active reservation, and an explicit retry keeps the original request identity. A local demo of concurrency, cancellation, and API behavior.</p>
+</template>
+<div class="walkthrough-preview repo-demo"></div>
+<a href="/assets/img/demos/workshop-booking.webp">Open full-size recording<span class="sr"> for Workshop Booking</span></a>
+</details>
 <p class="project-stack">Python &middot; Flask &middot; SQLite &middot; TypeScript</p>
 <div class="project-check">
 <a href="https://github.com/dkupratis-debug/workshop-booking/blob/7feddd2d61aefbbc1b4cf546b2bb45a9741f04d5/tests/test_concurrency.py#L93-L139"><span class="check-mark" aria-hidden="true">&#10003;</span>Concurrent HTTP tests<span class="sr"> for Workshop Booking</span> <span aria-hidden="true">&#8599;</span></a>
 <p>The two-request tests verify one saved reservation and replay of the same booking ID.</p>
 </div>
-<p class="links"><a href="/software-engineer/#workshop-booking">Read the booking walkthrough</a> <a href="https://github.com/dkupratis-debug/workshop-booking#run-locally">Run locally<span class="sr"> with fictional actors</span></a> <a href="https://github.com/dkupratis-debug/workshop-booking">Code<span class="sr"> for Workshop Booking</span></a></p>
+<p class="links"><a href="/journal/booking-retries/">Test booking retries in Python</a> <a href="/software-engineer/#workshop-booking">Read the booking walkthrough</a> <a href="https://github.com/dkupratis-debug/workshop-booking#run-locally">Run locally<span class="sr"> with fictional actors</span></a> <a href="https://github.com/dkupratis-debug/workshop-booking">Code<span class="sr"> for Workshop Booking</span></a></p>
 </div>
 </article>
 

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a retry reserve the same slot twice? · Dave Kupratis</title>
+<meta name="description" content="Try Python and SQLite idempotency tests for booking retries: keep one reservation ID, reject changed-slot reuse and preserve cancellation.">
+<link rel="canonical" href="https://dkupratis-debug.github.io/journal/booking-retries/">
+<link rel="alternate" type="application/rss+xml" title="Dave Kupratis · Articles and project updates" href="/dave/feed.xml">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/journal/journal.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dkupratis-debug.github.io/journal/booking-retries/">
+<meta property="og:title" content="Can a retry reserve the same slot twice? · Dave Kupratis">
+<meta property="og:description" content="Try Python and SQLite idempotency tests for booking retries: keep one reservation ID, reject changed-slot reuse and preserve cancellation.">
+<meta property="og:image" content="https://dkupratis-debug.github.io/assets/og-booking-retries.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One Bug, One Test 02. First request and retry both return booking 1. A retry is the same operation, not a second reservation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can a retry reserve the same slot twice? · Dave Kupratis">
+<meta name="twitter:description" content="Try Python and SQLite idempotency tests for booking retries: keep one reservation ID, reject changed-slot reuse and preserve cancellation.">
+<meta name="twitter:image" content="https://dkupratis-debug.github.io/assets/og-booking-retries.png">
+<meta name="twitter:image:alt" content="One Bug, One Test 02. First request and retry both return booking 1. A retry is the same operation, not a second reservation.">
+<meta name="author" content="David Kupratis">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="/"><span>DK</span> Dave Kupratis</a>
+<nav aria-label="Primary"><a href="/">Portfolio</a><a href="/journal/">Blog</a><a href="/dave/#rss">RSS</a><a class="follow" href="https://github.com/dkupratis-debug">Follow on GitHub ↗</a></nav>
+</div></header>
+<main id="content" class="wrap article">
+<article>
+<a class="back" href="/journal/">← Engineering journal</a>
+<p class="tag">One Bug, One Test <span>·</span> 02 <span>·</span> <time datetime="2026-12-23">Dec 23, 2026</time></p>
+<h1>Can a retry reserve the same slot twice?</h1>
+<p class="standfirst">Try Python and SQLite idempotency tests for booking retries: keep one reservation ID, reject changed-slot reuse and preserve cancellation.</p>
+<p class="byline">By <a href="/about-david-kupratis/">Dave Kupratis</a> <span aria-hidden="true">·</span> <a href="#example">Jump to the Python test ↓</a></p>
+<figure><div class="chart" role="img" aria-label="The first request and its retry return the same booking ID. The database still contains one booking."><div aria-hidden="true"><div class="legend"><span>Same request key</span><span>SQLite model</span></div><div class="sequence"><span>Request</span> → <span>Retry</span> → <span>Same ID</span></div><div class="finding"><b>1</b> booking, two calls</div></div></div><figcaption>A fictional workbench booking. Avery retries the same operation after losing its response.</figcaption></figure>
+<div class="body">
+<h2>The pitfall: “try again” is ambiguous</h2>
+<p>Avery reserves a workbench slot. The server saves it, but the response never reaches the browser. A retry must recover that booking, not insert another row or reject Avery as a new competitor for the occupied slot.</p>
+<p>This is a design pitfall illustrated by a teaching model, not a report of a production incident. The existing Workshop Booking project already handles these retries.</p>
+<h2>The decision: remember the operation</h2>
+<p>Idempotency means retrying the same successful operation does not create another reservation. The client reuses a request key for the same attempt. The database pairs it with the actor and stores it on the booking row. Before checking slot availability, look up that pair. Return its existing booking when the slot matches; reject the request when it names a different slot.</p>
+<p>Cancellation keeps the row and changes its status. Replaying its key returns the original ID with <code>cancelled</code> status. A new booking needs a new key. This is stable identity with current state, rather than a cached copy of the original response.</p>
+<section class="recipe" id="example" aria-labelledby="example-title">
+<p class="eyebrow">Python · Standard library · SQLite</p>
+<h2 id="example-title">The smallest useful retry test</h2>
+<p>Download <a href="/journal/booking-retries/booking_retries.py" download>booking_retries.py</a>. It includes the database setup, booking functions and three checks. This excerpt is the first check, exactly as it appears in the file.</p>
+<pre><code class="language-python">def test_retry_keeps_identity():
+    with closing(database()) as db:
+        first = reserve(db, "avery", "request-1", "bench-16")
+        retry = reserve(db, "avery", "request-1", "bench-16")
+        assert retry["id"] == first["id"]
+        assert retry["status"] == "active"
+        assert db.execute("SELECT count(*) FROM bookings").fetchone()[0] == 1</code></pre>
+<p>From the folder where you saved the file, run <code>python booking_retries.py</code> with Python 3. It uses an in-memory database, installs nothing and makes no network requests.</p>
+<pre class="output"><code>Passed: same ID, changed-slot conflict, cancelled replay.</code></pre>
+<p>To see the failure, move the occupied-slot check above the request-key lookup in <code>reserve</code>. The first booking still succeeds; its retry now raises <code>ValueError: slot already reserved</code>. The test catches a retry being treated as a new request.</p>
+</section>
+<h2>Two boundaries worth keeping</h2>
+<ul>
+<li><strong>A successful key cannot move slots.</strong> The second check reuses Avery’s key with <code>bench-17</code>, before and after cancellation. Both attempts conflict and the database still has one row.</li>
+<li><strong>A cancelled retry cannot take a slot back.</strong> The third check cancels Avery’s booking, gives the slot to Jordan, then retries Avery’s old key. Avery’s original ID stays cancelled and Jordan remains the only active holder.</li>
+</ul>
+<h2>Where this fits in the project</h2>
+<p>Workshop Booking uses <a href="https://github.com/dkupratis-debug/workshop-booking/blob/7feddd2d61aefbbc1b4cf546b2bb45a9741f04d5/src/workshop_booking/storage.py#L125-L155">the same replay-before-availability order</a>. Its <a href="https://github.com/dkupratis-debug/workshop-booking/blob/7feddd2d61aefbbc1b4cf546b2bb45a9741f04d5/tests/test_reservations.py#L45-L90">API tests</a> check HTTP 201 for creation, 200 for replay and 409 for mismatched keys, including cancellation. Those links pin the implementation being discussed.</p>
+<p>The project also uses <a href="https://github.com/dkupratis-debug/workshop-booking/blob/7feddd2d61aefbbc1b4cf546b2bb45a9741f04d5/src/workshop_booking/storage.py#L47-L81">separate connections, explicit write transactions and a unique index for active slots</a>. The short example here uses one connection and sequential calls; it does <strong>not</strong> establish behavior under simultaneous requests.</p>
+<h2>What this does not prove</h2>
+<p>The example has no HTTP layer, authentication, slot-time validation, persistent storage or load test. Avery and Jordan are fictional labels, not verified identities. Workshop Booking is a local demo developed with AI assistance, not a production booking service. See its <a href="https://github.com/dkupratis-debug/workshop-booking/blob/7feddd2d61aefbbc1b4cf546b2bb45a9741f04d5/README.md">setup, scope and limitations</a> before adapting the design.</p>
+</div>
+</article>
+<nav aria-label="More reading" class="next"><span class="eyebrow">Read next</span><a href="/journal/triage-rerun/">What should survive a triage rerun? →</a></nav>
+</main>
+<aside class="wrap subscribe" aria-label="Follow Dave">
+<div><h2>One Bug, One Test</h2><p>Follow the next small, runnable debugging lesson on GitHub, or subscribe to the journal by RSS.</p></div>
+<div class="actions"><a class="btn" href="https://github.com/dkupratis-debug">Follow Dave on GitHub ↗</a><a href="/dave/#rss">Subscribe by RSS</a></div>
+</aside>
+<footer class="wrap"><a href="/support-engineer/">Support engineering</a><a href="/">Portfolio</a><a href="/journal/">All articles</a><a href="/dave/feed.xml">RSS feed</a></footer>
+</body>
+</html>
