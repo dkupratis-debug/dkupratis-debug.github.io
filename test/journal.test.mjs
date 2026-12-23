@@ -33,6 +33,24 @@ test("the blog and each article are discoverable from the site and the same feed
   }
 });
 
+test("read-next navigation reaches every article from any starting article", () => {
+  const paths = posts.map(([, path]) => path);
+  const nextByPath = new Map(paths.map(path => {
+    const page = read(path.slice(1) + "index.html");
+    return [path, page.match(/class="next">.*?<a href="([^"]+)"/)?.[1]];
+  }));
+  for (const start of paths) {
+    const visited = new Set();
+    let current = start;
+    while (nextByPath.has(current) && !visited.has(current)) {
+      visited.add(current);
+      current = nextByPath.get(current);
+    }
+    assert.equal(visited.size, paths.length, `A reader starting at ${start} misses an article`);
+    assert.equal(current, start, `The reading sequence from ${start} should return to its start`);
+  }
+});
+
 test("share previews and RSS preserve the article names, summaries and reading order", () => {
   for (const [, path, title] of posts) {
     const page = read(path.slice(1) + "index.html");

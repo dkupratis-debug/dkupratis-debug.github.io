@@ -16,6 +16,7 @@ SITE_URL = "https://dkupratis-debug.github.io/"
 RSS_FEED = "/dave/feed.xml"
 JOURNAL_PAGES = (
     "journal/index.html",
+    "journal/booking-retries/index.html",
     "journal/triage-rerun/index.html",
     "journal/missing-tests/index.html",
     "journal/uptime-gaps/index.html",

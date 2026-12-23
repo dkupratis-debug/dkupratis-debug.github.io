@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Can a retry reserve the same slot twice?</title>
+  <desc id="desc">One Bug, One Test 02. A first request and its retry both return booking 1.</desc>
+  <rect width="1200" height="630" fill="#0c2034"/>
+  <path d="M0 575L105 507L195 545L310 453L408 516L502 480L601 539L723 443L840 516L940 477L1070 534L1200 451V630H0Z" fill="#213f58"/>
+  <g font-family="Arial, sans-serif">
+    <text x="72" y="76" fill="#95eed5" font-size="22" font-weight="700" letter-spacing="3">ONE BUG, ONE TEST · 02</text>
+    <text x="72" y="151" fill="#f5f3eb" font-size="49" font-weight="700">Can a retry reserve</text>
+    <text x="72" y="212" fill="#f5f3eb" font-size="49" font-weight="700">the same slot twice?</text>
+    <rect x="72" y="274" width="444" height="154" rx="20" fill="#142c42" stroke="#648392" stroke-width="2"/>
+    <rect x="684" y="274" width="444" height="154" rx="20" fill="#142c42" stroke="#648392" stroke-width="2"/>
+    <text x="105" y="324" fill="#becbda" font-size="24">First request</text>
+    <text x="105" y="387" fill="#ffd597" font-size="43" font-weight="700">Booking 1</text>
+    <text x="717" y="324" fill="#becbda" font-size="24">Same-key retry</text>
+    <text x="717" y="387" fill="#ffd597" font-size="43" font-weight="700">Booking 1</text>
+    <path d="M554 350H646M626 330L646 350L626 370" fill="none" stroke="#95eed5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="72" y="487" fill="#95eed5" font-size="25">One operation. One ID. Current status.</text>
+    <text x="72" y="584" fill="#f5f3eb" font-size="25" font-weight="700">Dave Kupratis</text>
+    <text x="1128" y="584" fill="#becbda" font-size="21" text-anchor="end">Python · SQLite · Runnable lesson</text>
+  </g>
+</svg>
