@@ -16,6 +16,7 @@ test('each featured example links to a test in the matching repository at a fixe
     'project-flaskappenhanced': 'FlaskAppEnhanced',
     'project-sla-breach-radar': 'sla-breach-radar',
     'project-http-security-auditor': 'http-security-auditor',
+    'project-webhook-replay-debugger': 'webhook-replay-debugger',
   };
   assert.deepEqual(cards.map(([, id]) => id), Object.keys(repos));
   for (const [, id, body] of cards) {
@@ -28,7 +29,7 @@ test('each featured example links to a test in the matching repository at a fixe
     assert.equal(project, repos[id]);
     assert.equal(type, 'blob');
     assert.match(sha, /^[0-9a-f]{40}$/);
-    assert.match(parts.at(-1), /^(test_\w+\.py|\w+\.test\.mjs)$/);
+    assert.match(parts.at(-1), /^(test_\w+\.py|\w+\.test\.(mjs|ts))$/);
     assert.match(test.hash, /^#L\d+-L\d+$/);
     assert.match(check, /<p>[^<>]+<\/p>/);
   }
