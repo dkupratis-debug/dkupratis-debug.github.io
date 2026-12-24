@@ -93,6 +93,7 @@
 <li><a href="/journal/missing-tests/">See how I check the test suite →</a></li>
 <li><a href="/support-engineer/#sla-breach-radar">Review SLA Breach Radar →</a></li>
 <li><a href="/cybersecurity/#http-security-auditor">Review HTTP Security Auditor →</a></li>
+<li><a href="#webhook-replay-debugger">Review Webhook Replay Debugger →</a></li>
 </ul>
 </aside>
 </div>
@@ -126,6 +127,37 @@
 </details>
 </div>
 <div class="booking-foot"><a class="button" href="https://github.com/dkupratis-debug/workshop-booking#run-locally">Run the local demo <span aria-hidden="true">&nearr;</span></a><a href="https://github.com/dkupratis-debug/workshop-booking">Source and setup</a><a href="/journal/booking-retries/#example">Try the Python retry test</a></div>
+</section>
+<section class="booking-workbench" id="webhook-replay-debugger" aria-labelledby="webhook-title">
+<div class="booking-intro">
+<div>
+<p class="eyebrow">Webhook Replay Debugger &middot; Signatures, retries, DLQ</p>
+<h2 id="webhook-title">The webhook arrived.<br>Was it replayed?</h2>
+<p>A strict TypeScript toolkit for Node.js 20+ signs and verifies HMAC-SHA256 webhook headers, enforces a replay window, and records idempotent deliveries. The CLI exposes <code>sign</code>, <code>verify</code>, <code>simulate</code>, and <code>serve</code>. Demo payloads and events are fictional.</p>
+<p class="booking-boundary">This is a local debugger bound to <code>127.0.0.1</code>, with zero third-party runtime dependencies. The repository does not publish a hosted demo, and this walkthrough is not a live receiver.</p>
+</div>
+<div class="booking-signal" aria-label="Documented webhook verification contract">
+<svg class="booking-ridge" viewBox="0 0 260 70" fill="none" aria-hidden="true" focusable="false"><path d="M1 47 33 22l26 17L91 6l44 42 30-25 34 25 28-13 32 17"/><path class="booking-track" d="M1 63h258" pathLength="1"/></svg>
+<p>Documented verification contract</p>
+<dl><div><dt>Replay window</dt><dd>300 seconds</dd></div><div><dt>Idempotency</dt><dd>accepted, duplicate, conflict</dd></div><div><dt>Bind address</dt><dd>127.0.0.1</dd></div></dl>
+<p>Verification uses crypto.timingSafeEqual. A retried delivery with the same event ID and the same bytes is a duplicate. The same event ID with different bytes is a conflict.</p>
+</div>
+</div>
+<div class="booking-steps">
+<details>
+<summary><span aria-hidden="true">01</span> Verify the signature and replay window</summary>
+<div class="booking-detail"><p>Headers use the Stripe-style form <code>t=&lt;unix_seconds&gt;,v1=&lt;hex_hmac_sha256&gt;</code> over the timestamp, a period, and the raw body. Comparison is constant-time, including length mismatches. After a signature match, a timestamp outside the default 300-second window is rejected as expired or future. Key rotation accepts an array of active and previous secrets.</p><div class="resources"><a href="https://github.com/dkupratis-debug/webhook-replay-debugger/blob/2ae7f59a656270c5c25f2b660a6b1241003fa1a3/src/signature.ts#L165-L221">Read the verifier</a><a href="https://github.com/dkupratis-debug/webhook-replay-debugger/blob/2ae7f59a656270c5c25f2b660a6b1241003fa1a3/test/signature.test.ts#L78-L92">Read the replay-window test</a></div></div>
+</details>
+<details>
+<summary><span aria-hidden="true">02</span> Record the delivery once</summary>
+<div class="booking-detail"><p>The store keys events by event ID or <code>Idempotency-Key</code> plus a SHA-256 payload fingerprint. A new event is <code>accepted</code>. The same ID and the same bytes are a <code>duplicate</code>. The same ID with different bytes is a <code>conflict</code> and does not overwrite the original record.</p><div class="resources"><a href="https://github.com/dkupratis-debug/webhook-replay-debugger/blob/2ae7f59a656270c5c25f2b660a6b1241003fa1a3/src/store.ts#L80-L119">Read the idempotency store</a><a href="https://github.com/dkupratis-debug/webhook-replay-debugger/blob/2ae7f59a656270c5c25f2b660a6b1241003fa1a3/test/store.test.ts#L18-L33">Inspect the duplicate and conflict tests</a></div></div>
+</details>
+<details>
+<summary><span aria-hidden="true">03</span> Retry, dead-letter, and inspect</summary>
+<div class="booking-detail"><p>Retry delays use deterministic exponential backoff with seeded, full, or decorrelated jitter. HTTP 2xx is delivered, 429/5xx/timeout is retryable, and other 4xx responses go to the DLQ. The workbench can inspect and replay DLQ entries. <code>node:test</code> covers signatures, idempotency, retries, CLI exit codes, and the loopback server. GitHub Actions CI ran 34 passing tests on Node 20 and 22.</p><p>The project uses the MIT License. This tool is a local debugger, not a production webhook gateway.</p><div class="resources"><a href="https://github.com/dkupratis-debug/webhook-replay-debugger/blob/2ae7f59a656270c5c25f2b660a6b1241003fa1a3/src/retry.ts#L60-L90">Read the backoff helper</a><a href="https://github.com/dkupratis-debug/webhook-replay-debugger/blob/2ae7f59a656270c5c25f2b660a6b1241003fa1a3/test/retry.test.ts#L30-L38">Inspect the seeded-jitter test</a></div></div>
+</details>
+</div>
+<div class="booking-foot"><a class="button" href="https://github.com/dkupratis-debug/webhook-replay-debugger#quickstart">Run the local demo <span aria-hidden="true">&nearr;</span></a><a href="https://github.com/dkupratis-debug/webhook-replay-debugger">Source and setup</a><a href="https://github.com/dkupratis-debug">Follow Dave on GitHub</a></div>
 </section>
 <nav class="roles" aria-label="Portfolio by focus">
 <a aria-current="page" href="/software-engineer/">Software engineering</a>

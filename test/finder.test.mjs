@@ -399,10 +399,11 @@ test("API testing, SDET and backend queries point to relevant work", () => {
   assert.ok(search("SDET Playwright").includes("#project-playwright-qa-demo"));
   for (const phrase of ["backend", "Back-End", "back end developer"]) {
     const matches = search(phrase);
-    assert.deepEqual(matches.filter(id => id !== "#project-workshop-booking" && id !== "#project-sla-breach-radar"),
+    assert.deepEqual(matches.filter(id => id !== "#project-workshop-booking" && id !== "#project-sla-breach-radar" && id !== "#project-webhook-replay-debugger"),
       ["#ticket-triage", "#status-monitor-project", "#project-flaskappenhanced"]);
     assert.ok(matches.includes("#project-workshop-booking"));
     assert.ok(matches.includes("#project-sla-breach-radar"));
+    assert.ok(matches.includes("#project-webhook-replay-debugger"));
   }
   assert.deepEqual(search("backend", "Interactive labs"), []);
   assert.deepEqual(new Set(search("backend Flask")),
@@ -578,6 +579,7 @@ test("Workshop Booking is searchable by its booking contract without replacing p
   assert.equal(projects[4], "#project-workshop-booking");
   assert.equal(projects[5], "#project-sla-breach-radar");
   assert.equal(projects[6], "#project-http-security-auditor");
+  assert.equal(projects[7], "#project-webhook-replay-debugger");
   assert.ok(projects.includes("/labs/json-echo/"));
   assert.equal(enter(), "#ticket-triage");
 });
@@ -609,4 +611,19 @@ test("HTTP Security Auditor is searchable by its audit contract without replacin
   assert.ok(search("software engineering").includes("#project-http-security-auditor"));
   assert.ok(search("QA automation").includes("#project-http-security-auditor"));
   assert.ok(search("Defensive security").includes("#project-http-security-auditor"));
+});
+
+test("Webhook Replay Debugger is searchable by its webhook contract without replacing primary role recommendations", () => {
+  const { search, enter } = finder();
+  for (const term of ["Webhook Replay Debugger", "webhook-replay-debugger", "HMAC replay window", "constant-time DLQ"]) {
+    assert.deepEqual(search(term), ["#project-webhook-replay-debugger"], term);
+    assert.equal(enter(), "#project-webhook-replay-debugger");
+    assert.deepEqual(search(term, "Interactive labs"), []);
+  }
+  assert.equal(search("software engineering")[0], "#ticket-triage");
+  assert.equal(search("QA automation")[0], "#ci-regression-report");
+  assert.equal(search("support engineering")[0], "#status-monitor-project");
+  assert.ok(search("software engineering").includes("#project-webhook-replay-debugger"));
+  assert.ok(search("support engineering").includes("#project-webhook-replay-debugger"));
+  assert.ok(search("QA automation").includes("#project-webhook-replay-debugger"));
 });
