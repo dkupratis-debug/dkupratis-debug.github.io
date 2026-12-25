@@ -134,7 +134,7 @@
 <p class="eyebrow">Webhook Replay Debugger &middot; Signatures, retries, DLQ</p>
 <h2 id="webhook-title">The webhook arrived.<br>Was it replayed?</h2>
 <p>A strict TypeScript toolkit for Node.js 20+ signs and verifies HMAC-SHA256 webhook headers, enforces a replay window, and records idempotent deliveries. The CLI exposes <code>sign</code>, <code>verify</code>, <code>simulate</code>, and <code>serve</code>. Demo payloads and events are fictional.</p>
-<p class="booking-boundary">This is a local debugger bound to <code>127.0.0.1</code>, with zero third-party runtime dependencies. The repository does not publish a hosted demo, and this walkthrough is not a live receiver.</p>
+<p class="booking-boundary">This is a local debugger bound to <code>127.0.0.1</code>, with zero third-party runtime dependencies. The repository does not publish a hosted demo, and this walkthrough is not a live receiver. The <a href="/playground/">browser playground</a> is a static client-side page: it signs fictional payloads locally with the Web Crypto API and is not a hosted backend.</p>
 </div>
 <div class="booking-signal" aria-label="Documented webhook verification contract">
 <svg class="booking-ridge" viewBox="0 0 260 70" fill="none" aria-hidden="true" focusable="false"><path d="M1 47 33 22l26 17L91 6l44 42 30-25 34 25 28-13 32 17"/><path class="booking-track" d="M1 63h258" pathLength="1"/></svg>
@@ -157,7 +157,7 @@
 <div class="booking-detail"><p>Retry delays use deterministic exponential backoff with seeded, full, or decorrelated jitter. HTTP 2xx is delivered, 429/5xx/timeout is retryable, and other 4xx responses go to the DLQ. The workbench can inspect and replay DLQ entries. <code>node:test</code> covers signatures, idempotency, retries, CLI exit codes, and the loopback server. GitHub Actions CI ran 39 passing tests on Node 20 and 22.</p><p>The project uses the MIT License. This tool is a local debugger, not a production webhook gateway.</p><div class="resources"><a href="https://github.com/dkupratis-debug/webhook-replay-debugger/blob/2ae7f59a656270c5c25f2b660a6b1241003fa1a3/src/retry.ts#L60-L90">Read the backoff helper</a><a href="https://github.com/dkupratis-debug/webhook-replay-debugger/blob/2ae7f59a656270c5c25f2b660a6b1241003fa1a3/test/retry.test.ts#L30-L38">Inspect the seeded-jitter test</a></div></div>
 </details>
 </div>
-<div class="booking-foot"><a class="button" href="https://github.com/dkupratis-debug/webhook-replay-debugger#quickstart">Run the local demo <span aria-hidden="true">&nearr;</span></a><a href="https://github.com/dkupratis-debug/webhook-replay-debugger">Source and setup</a><a href="https://github.com/dkupratis-debug">Follow Dave on GitHub</a></div>
+<div class="booking-foot"><a class="button" href="https://github.com/dkupratis-debug/webhook-replay-debugger#quickstart">Run the local demo <span aria-hidden="true">&nearr;</span></a><a href="/playground/">Try live browser playground</a><a href="https://github.com/dkupratis-debug/webhook-replay-debugger">Source and setup</a><a href="https://github.com/dkupratis-debug">Follow Dave on GitHub</a></div>
 </section>
 <nav class="roles" aria-label="Portfolio by focus">
 <a aria-current="page" href="/software-engineer/">Software engineering</a>

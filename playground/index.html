@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Sign and verify fictional webhook payloads in the browser with HMAC-SHA256, a replay window, tamper detection, and seeded backoff jitter. No backend.">
+  <title>Webhook Playground | David Kupratis</title>
+  <link rel="alternate" type="application/rss+xml" title="David Kupratis project notes" href="/dave/feed.xml">
+  <link rel="stylesheet" href="./playground.css">
+  <script type="module" src="/assets/js/webhook-playground.js"></script>
+</head>
+<body>
+  <main class="lab-shell">
+    <nav class="lab-nav" aria-label="Portfolio">
+      <a href="/software-engineer/#webhook-replay-debugger">← Webhook walkthrough</a>
+      <a class="lab-notes" href="/dave/">Project notes</a>
+      <a href="/#contact">Contact Dave</a>
+      <a class="lab-follow" href="https://github.com/dkupratis-debug">Follow Dave on GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <header>
+      <p class="lab-kicker">Webhook Replay Debugger &nbsp; / &nbsp; Fictional demo</p>
+      <h1>Webhook playground</h1>
+      <p>Sign a fictional payload, verify the Stripe-style header, then watch a retry schedule grow with exponential backoff and jitter. Everything on this page runs 100% locally in the browser with the Web Crypto API. The secrets and payloads are fictional demo values such as <code>whsec_demo_fictional_only</code>.</p>
+    </header>
+    <noscript>Enable JavaScript to sign and verify payloads in this browser. You can still read the <a href="/software-engineer/#webhook-replay-debugger">webhook walkthrough</a>.</noscript>
+    <p class="lab-meta">This is a static client-side playground on GitHub Pages. It is not a hosted webhook receiver and it does not send network requests. Source: <a href="https://github.com/dkupratis-debug/webhook-replay-debugger">webhook-replay-debugger</a> · Walkthrough: <a href="/software-engineer/#webhook-replay-debugger">software engineering notes</a>.</p>
+
+    <div class="tabs" role="tablist" aria-label="Playground panels">
+      <button type="button" role="tab" id="tab-sign" data-panel="sign" aria-controls="panel-sign" aria-selected="true">Sign &amp; Verify</button>
+      <button type="button" role="tab" id="tab-retry" data-panel="retry" aria-controls="panel-retry" aria-selected="false" tabindex="-1">Backoff &amp; Retry</button>
+    </div>
+
+    <section class="lab-panel" id="panel-sign" role="tabpanel" aria-labelledby="tab-sign">
+      <h2>Sign and verify</h2>
+      <p class="lab-meta">Headers use <code>t=&lt;unix_seconds&gt;,v1=&lt;hex_hmac_sha256&gt;</code> over the timestamp, a period, and the raw body. Comparison walks every byte. After a signature match, a timestamp outside the replay window is rejected.</p>
+      <div class="preset-row" role="group" aria-label="Scenario presets">
+        <button type="button" class="lab-button secondary" data-preset="valid">Valid delivery</button>
+        <button type="button" class="lab-button secondary" data-preset="tampered">Tampered body</button>
+        <button type="button" class="lab-button secondary" data-preset="expired">Expired timestamp (+600s)</button>
+        <button type="button" class="lab-button secondary" data-preset="rotation">Key rotation (previous secret)</button>
+      </div>
+      <div class="fields">
+        <label for="payload">Fictional JSON payload
+          <textarea id="payload" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off">{"event_id":"evt_demo_invoice_paid","type":"invoice.paid","fictional":true}</textarea>
+        </label>
+        <label for="secret">Signing secret
+          <input id="secret" type="text" spellcheck="false" autocomplete="off" value="whsec_demo_fictional_only">
+        </label>
+        <label for="previous-secret">Previous rotation secret <span class="optional">(optional)</span>
+          <input id="previous-secret" type="text" spellcheck="false" autocomplete="off" placeholder="whsec_demo_fictional_previous">
+        </label>
+        <div class="split">
+          <label for="timestamp">Timestamp (<code>t</code>)
+            <input id="timestamp" type="number" inputmode="numeric" min="0" step="1">
+          </label>
+          <label for="tolerance">Replay-window tolerance (seconds)
+            <input id="tolerance" type="number" inputmode="numeric" min="0" step="1" value="300">
+          </label>
+        </div>
+        <p><button type="button" class="lab-button secondary" id="use-now">Use current time</button></p>
+        <label for="header">Signature header
+          <input id="header" type="text" spellcheck="false" autocomplete="off" placeholder="t=&lt;unix&gt;,v1=&lt;hex&gt;">
+        </label>
+      </div>
+      <div class="lab-actions">
+        <button type="button" class="lab-button" id="sign">Sign payload</button>
+        <button type="button" class="lab-button" id="verify">Verify header</button>
+      </div>
+      <div class="result" role="status" aria-live="polite" aria-atomic="true">
+        <p class="lab-kicker">Verification result</p>
+        <p class="status-badge" id="verify-status" data-status="ready">ready</p>
+        <p id="verify-reason">Sign a fictional payload, then verify the header.</p>
+      </div>
+    </section>
+
+    <section class="lab-panel" id="panel-retry" role="tabpanel" aria-labelledby="tab-retry" hidden>
+      <h2>Backoff and retry simulator</h2>
+      <p class="lab-meta">Attempt 1 starts immediately. Later delays use exponential backoff capped at the max delay. Jitter is deterministic from the seed so the same inputs always rebuild the same table. The last attempt is shown as delivered after earlier retryable failures.</p>
+      <div class="fields retry-fields">
+        <label for="base-delay">Base delay (ms)
+          <input id="base-delay" type="number" inputmode="numeric" min="1" step="1" value="200">
+        </label>
+        <label for="max-delay">Max delay (ms)
+          <input id="max-delay" type="number" inputmode="numeric" min="1" step="1" value="5000">
+        </label>
+        <label for="max-attempts">Max attempts
+          <input id="max-attempts" type="number" inputmode="numeric" min="1" max="25" step="1" value="5">
+        </label>
+        <label for="jitter">Jitter
+          <select id="jitter">
+            <option value="full" selected>full</option>
+            <option value="equal">equal</option>
+            <option value="none">none</option>
+          </select>
+        </label>
+        <label for="seed">Seed
+          <input id="seed" type="number" inputmode="numeric" step="1" value="42">
+        </label>
+      </div>
+      <p id="retry-error" class="error" role="alert" hidden></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">attempt #</th>
+              <th scope="col">delay ms</th>
+              <th scope="col">cumulative ms</th>
+              <th scope="col">outcome</th>
+            </tr>
+          </thead>
+          <tbody id="retry-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <p>Fictional payloads only. Do not paste a real webhook secret into this page. The TypeScript CLI still runs locally from the public repository.</p>
+      <p><a href="https://github.com/dkupratis-debug/webhook-replay-debugger">Webhook Replay Debugger on GitHub</a> &nbsp; · &nbsp; <a href="/software-engineer/#webhook-replay-debugger">Back to the webhook walkthrough</a></p>
+    </footer>
+  </main>
+</body>
+</html>

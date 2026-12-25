@@ -58,6 +58,8 @@ The [guided invoice export walkthrough](labs/incident-timeline/?scenario=invoice
 
 Each lab has sample data and runs entirely in the browser without a backend. To try the site from a checkout, run `python -m http.server 8000` from the repository root and open `http://localhost:8000/#labs` in a browser. Run the project regression tests with `node --test test/*.test.mjs` (Node.js 22 or later).
 
+The [webhook playground](playground/) is a separate static page. It signs and verifies fictional payloads with HMAC-SHA256, checks a replay window, and rebuilds a seeded backoff schedule in the browser. It is not a hosted receiver.
+
 ## JUnit report walkthrough
 
 The additive example at `/qa-automation/#junit-triage` uses fictional JUnit XML to distinguish assertion failures, test errors, and skipped checks. Native disclosures work without JavaScript; the small reveal and ridge-line transitions run only when reduced motion is not requested. The homepage links to the example without replacing any existing lab or artwork.
