@@ -27,7 +27,7 @@ test("follow destinations require an exact anchor URL, not similar hosts, owners
 
 test("the live demos appear once in the sitemap", () => {
   const locations = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  for (const path of ["/ticket-triage-service/", "/status-monitor/", "/invoice-reconciliation/"]) {
+  for (const path of ["/ticket-triage-service/", "/status-monitor/", "/invoice-reconciliation/", "/playground/"]) {
     assert.equal(locations.filter(url => url === origin + path).length, 1, path);
   }
 });

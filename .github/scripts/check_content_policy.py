@@ -42,6 +42,7 @@ LAB_PAGES = (
     "labs/incident-timeline/index.html",
     "labs/release-readiness/index.html",
 )
+PLAYGROUND_PAGES = ("playground/index.html",)
 STATIC_DIRECTIVES = {
     "default-src": {"'none'"},
     "img-src": {"'self'"},
@@ -81,7 +82,7 @@ def check_inventory():
                 raise ValueError(f"unexpected symlink: {path.relative_to(SITE_ROOT)}")
             if path.suffix.lower() in {".html", ".htm", ".xhtml"} and path.is_file():
                 actual.add(path.relative_to(SITE_ROOT).as_posix())
-    expected = set(PAGES + LAB_PAGES)
+    expected = set(PAGES + LAB_PAGES + PLAYGROUND_PAGES)
     if actual != expected:
         raise ValueError(f"unlisted pages {sorted(actual - expected)}, missing pages {sorted(expected - actual)}")
 
@@ -264,7 +265,7 @@ def check_scriptless_resources(path, page, stylesheet):
             raise ValueError(f"unexpected asset on a scriptless page: {url}")
 
 
-def check_resources(path, page, lab, follow):
+def check_resources(path, page, lab, follow, playground=False):
     canonical = {SITE_ROOT / "index.html": SITE_URL, SITE_ROOT / FOLLOW_PAGE: SITE_URL + "dave/"}
     if page.canonical and (path not in canonical or page.canonical != [canonical[path]]):
         raise ValueError("unexpected canonical URL")
@@ -274,20 +275,29 @@ def check_resources(path, page, lab, follow):
         local_asset(path, page.feeds[0])
     if lab and not all(page.assets.values()):
         raise ValueError("lab pages must load a script and a stylesheet")
+    if playground and not all(page.assets.values()):
+        raise ValueError("playground pages must load a script and a stylesheet")
     for url in page.resource_urls:
         asset = local_asset(path, url)
         if follow and url not in {"./follow.js", "./follow.css", "/assets/favicon.svg"}:
             raise ValueError(f"unexpected resource on follow page: {url}")
         if lab and not (asset.is_relative_to(path.parent) or asset == SITE_ROOT / "labs/lab.css"):
             raise ValueError(f"lab asset must belong to its project or be the shared stylesheet: {url}")
+        if playground and not (
+            asset.is_relative_to(path.parent)
+            or asset.is_relative_to(SITE_ROOT / "assets" / "js")
+            or url in {RSS_FEED, "/assets/favicon.svg"}
+        ):
+            raise ValueError(f"playground asset must belong to the playground or /assets/js: {url}")
 
 
 def check(path, assets):
     path = path.resolve()
     lab = path in {SITE_ROOT / name for name in LAB_PAGES}
+    playground = path in {SITE_ROOT / name for name in PLAYGROUND_PAGES}
     follow = path == SITE_ROOT / FOLLOW_PAGE
     stylesheet = SCRIPTLESS_CSS.get(path.relative_to(SITE_ROOT).as_posix())
-    page = ScriptlessPage() if stylesheet else Page(lab=lab or follow)
+    page = ScriptlessPage() if stylesheet else Page(lab=lab or follow or playground)
     # read_text normalizes CRLF and CR to LF, as the browser does.
     page.feed(path.read_text(encoding="utf-8"))
     page.close()
@@ -307,7 +317,7 @@ def check(path, assets):
                 raise ValueError(f"duplicate CSP directive {name}")
             directives[name] = set(sources)
 
-    expected = LAB_DIRECTIVES if lab else STATIC_DIRECTIVES | page.hashes
+    expected = LAB_DIRECTIVES if lab or playground else STATIC_DIRECTIVES | page.hashes
     if stylesheet:
         expected = SCRIPTLESS_DIRECTIVES
     elif follow:
@@ -322,12 +332,12 @@ def check(path, assets):
     if stylesheet:
         check_scriptless_resources(path, page, stylesheet)
         return
-    check_resources(path, page, lab, follow)
+    check_resources(path, page, lab, follow, playground)
     if follow:
         if page.assets != {"script": [("./follow.js", None)], "link": [("./follow.css", None)]}:
             raise ValueError("expected local follow.js and follow.css")
         return
-    if lab:
+    if lab or playground:
         return
     for tag, (url, integrity) in assets.items():
         if page.assets[tag] != [(url, integrity)]:
@@ -348,7 +358,7 @@ def main():
         print(f"Site check failed: {error}")
         return 1
     failed = False
-    for path in args.pages or [SITE_ROOT / name for name in PAGES + LAB_PAGES]:
+    for path in args.pages or [SITE_ROOT / name for name in PAGES + LAB_PAGES + PLAYGROUND_PAGES]:
         resolved_path = path.resolve()
         label = (
             resolved_path.relative_to(SITE_ROOT).as_posix()

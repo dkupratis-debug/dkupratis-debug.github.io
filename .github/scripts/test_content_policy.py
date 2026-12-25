@@ -17,7 +17,7 @@ class ContentPolicyTests(unittest.TestCase):
         replace_root = patch.object(policy, "SITE_ROOT", self.root)
         replace_root.start()
         self.addCleanup(replace_root.stop)
-        for name in policy.PAGES + policy.LAB_PAGES:
+        for name in policy.PAGES + policy.LAB_PAGES + policy.PLAYGROUND_PAGES:
             self.write(name)
 
     def write(self, name, content=""):
@@ -28,11 +28,12 @@ class ContentPolicyTests(unittest.TestCase):
 
     def resources(self, markup, name="index.html"):
         lab = name in policy.LAB_PAGES
+        playground = name in policy.PLAYGROUND_PAGES
         follow = name == policy.FOLLOW_PAGE
-        page = policy.Page(lab=lab or follow)
+        page = policy.Page(lab=lab or follow or playground)
         page.feed(markup)
         page.close()
-        policy.check_resources(self.root / name, page, lab, follow)
+        policy.check_resources(self.root / name, page, lab, follow, playground)
 
     def test_inventory_detects_unlisted_and_missing_pages(self):
         self.write(".git/ignored.html")
@@ -126,6 +127,26 @@ class ContentPolicyTests(unittest.TestCase):
         feed.unlink()
         with self.assertRaisesRegex(ValueError, "missing"):
             self.resources(head + alternate + "</head>", name)
+
+    def test_playground_assets_stay_in_the_playground_or_local_js(self):
+        name = policy.PLAYGROUND_PAGES[0]
+        self.write("playground/playground.css")
+        self.write("assets/js/webhook-playground.js")
+        self.write("assets/js/webhook-playground.mjs")
+        self.write("labs/lab.css")
+        self.write("dave/feed.xml")
+        head = (
+            '<head><link rel="stylesheet" href="./playground.css">'
+            '<script type="module" src="/assets/js/webhook-playground.js"></script>'
+        )
+        self.resources(head + "</head>", name)
+        for tag in (
+            '<script src="/main.js"></script>',
+            '<link rel="stylesheet" href="/labs/lab.css">',
+            '<script src="https://cdn.example.org/app.js"></script>',
+        ):
+            with self.subTest(tag=tag), self.assertRaises(ValueError):
+                self.resources(head + tag + "</head>", name)
 
     def test_dynamic_tour_import_tracks_lf_version(self):
         version = hashlib.sha384(b"export {};\n").hexdigest()[:12]
