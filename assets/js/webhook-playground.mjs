@@ -5,6 +5,7 @@ export const DEMO_PREVIOUS_SECRET = "whsec_demo_fictional_previous";
 export const DEMO_PAYLOAD =
   '{"event_id":"evt_demo_invoice_paid","type":"invoice.paid","fictional":true}';
 export const DEFAULT_TOLERANCE_SECONDS = 300;
+export const MAX_ATTEMPTS = 25;
 
 const HEX_SHA256 = /^[0-9a-f]{64}$/i;
 const UNIX_SECONDS = /^(0|[1-9][0-9]*)$/;
@@ -318,6 +319,9 @@ export function buildRetrySchedule(policy) {
   requirePositiveInt(policy.baseDelayMs, "base delay");
   requirePositiveInt(policy.maxDelayMs, "max delay");
   requirePositiveInt(policy.maxAttempts, "max attempts");
+  if (policy.maxAttempts > MAX_ATTEMPTS) {
+    throw new RangeError(`max attempts must be at most ${MAX_ATTEMPTS}`);
+  }
   if (policy.maxDelayMs < policy.baseDelayMs) {
     throw new RangeError("max delay must be at least the base delay");
   }

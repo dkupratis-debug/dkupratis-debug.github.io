@@ -5,6 +5,7 @@ import {
   DEMO_PAYLOAD,
   DEMO_PREVIOUS_SECRET,
   DEMO_SECRET,
+  MAX_ATTEMPTS,
   buildRetrySchedule,
   parseSignatureHeader,
   signWebhook,
@@ -17,6 +18,17 @@ const html = readFileSync(new URL("../playground/index.html", import.meta.url), 
 const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const walkthrough = readFileSync(new URL("../software-engineer/index.html", import.meta.url), "utf8");
 const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
+const hrefs = markup => [...markup.matchAll(/<a\b[^>]*?\shref="([^"]+)"/gi)].map(match => match[1]);
+
+function isDebuggerRepoLink(href) {
+  try {
+    const url = new URL(href);
+    return url.origin === "https://github.com"
+      && url.pathname === "/dkupratis-debug/webhook-replay-debugger";
+  } catch {
+    return false;
+  }
+}
 
 test("the playground page is local, fictional, and linked from the portfolio", () => {
   assert.match(html, /script-src 'self'/);
@@ -25,8 +37,12 @@ test("the playground page is local, fictional, and linked from the portfolio", (
   assert.ok(html.includes('src="/assets/js/webhook-playground.js"'));
   assert.ok(html.includes("whsec_demo_fictional_only"));
   assert.ok(html.includes("100% locally"));
-  assert.ok(html.includes("https://github.com/dkupratis-debug/webhook-replay-debugger"));
+  assert.ok(hrefs(html).some(isDebuggerRepoLink));
+  assert.equal(isDebuggerRepoLink("https://github.com.example.org/dkupratis-debug/webhook-replay-debugger"), false);
+  assert.equal(isDebuggerRepoLink("https://evil.example/?next=https://github.com/dkupratis-debug/webhook-replay-debugger"), false);
   assert.ok(html.includes('href="/software-engineer/#webhook-replay-debugger"'));
+  assert.ok(html.includes('id="max-attempts"') && html.includes('max="25"'));
+  assert.equal(MAX_ATTEMPTS, 25);
   assert.ok(html.includes("Sign payload"));
   assert.ok(html.includes("Tampered body"));
   assert.ok(html.includes("Expired timestamp (+600s)"));
@@ -152,4 +168,12 @@ test("retry schedules are deterministic and honor jitter modes", () => {
   assert.throws(() => buildRetrySchedule({
     baseDelayMs: 0, maxDelayMs: 5000, maxAttempts: 3, jitter: "none", seed: 1,
   }), RangeError);
+  assert.equal(buildRetrySchedule({
+    baseDelayMs: 200, maxDelayMs: 5000, maxAttempts: 25, jitter: "none", seed: 1,
+  }).length, 25);
+  for (const maxAttempts of [26, 1_000_000]) {
+    assert.throws(() => buildRetrySchedule({
+      baseDelayMs: 200, maxDelayMs: 5000, maxAttempts, jitter: "none", seed: 1,
+    }), RangeError, String(maxAttempts));
+  }
 });
