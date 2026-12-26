@@ -26,7 +26,7 @@
       <p id="try-samples" hidden>Try <code>false</code> on its own, then try <code>{"ok":false}</code>. The old handler lost one of them. Can you see why?</p>
       <section id="worked-example" aria-label="Recorded example">
         <h3>Both requests succeeded</h3>
-        <p>For <code>false</code>, the old handler returned <code>{"received": {}}</code>. The proposed fix returns <code>{"received": false}</code>.</p>
+        <p>For <code>false</code>, the old handler returned <code>{"received": {}}</code>. The <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/pull/118" rel="noreferrer">merged fix</a> returns <code>{"received": false}</code>.</p>
         <p>For <code>{"ok":false}</code>, both versions kept the value. A nonempty object never triggered the fallback. Open the Python test below to reproduce the difference.</p>
       </section>
       <div class="work" id="interactive" hidden>
@@ -68,7 +68,7 @@
           <p>Paste the test and save it. Back in PowerShell, use the project’s <code>venv</code> to run it.
             <code class="command">.\venv\Scripts\python.exe -m pytest tests\test_my_echo.py</code></p>
         </details>
-        <p>Try <code>0.0</code> and <code>false</code>. Python treats them as equal, so the test compares JSON to catch a change in type. Inside an array or object, the preview may shorten <code>0.0</code> to <code>0</code>. The test uses the original JSON.</p>
+        <p>Try <code>[0.0,-0.0,1e0]</code>. The preview keeps numeric types and negative zero, including inside arrays and objects. Python may spell <code>1e0</code> as <code>1.0</code>; this is an illustrative response, not its exact wire formatting. The test parses the original JSON and compares typed values.</p>
         <pre id="snippet" tabindex="0" role="region" aria-label="Python regression test">import json
 
 from app import create_app
@@ -89,7 +89,7 @@ def test_my_echo():
         <summary>Why did a successful response lose data?</summary>
         <p>The old handler used <code>request.get_json(silent=True) or {}</code>. Python replaced valid values such as <code>false</code>, <code>0</code>, <code>null</code> and <code>[]</code> with an empty object. A nonempty object such as <code>{"ok":false}</code> kept its contents.</p>
         <p>The fix handles parsing errors separately. The test checks the response body too, so it catches a wrong value even when the server reports success. <a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/d340e7720edb21d273e60724b501c476736c379b/app/__init__.py#L197-L202" rel="noreferrer">Read the original six lines</a>. This page simulates both results. Running the test against the original handler reproduces the failure.</p>
-        <p><strong>What the tests caught</strong> · Five of nine generated tests failed with the original handler. All nine passed in a local copy with the proposed fix.</p>
+        <p><strong>Recorded local demonstration</strong> · Five of nine generated tests failed with the original handler. All nine passed in a local copy with the corrected handler. These are the original demonstration results, not a live CI count.</p>
       </details>
       <aside class="next-example" aria-labelledby="next-title">
         <h2 id="next-title">Which priority survives a rerun?</h2>
