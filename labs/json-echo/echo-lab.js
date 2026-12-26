@@ -10,6 +10,7 @@
   const initial = input.defaultValue;
   let copyAttempt = 0;
   let renderedInput = null;
+  const jsonTokens = /"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
 
   // The original Python handler used "or {}". Empty lists are falsy in Python.
   // An empty dictionary already equals the fallback.
@@ -33,8 +34,7 @@
   function checkNumbers(body) {
     // Syntax is already valid. Skip entire quoted strings, including escaped
     // quotes, so an ID in a string or key is never treated as a number.
-    const tokens = /"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
-    for (const [token] of body.matchAll(tokens)) {
+    for (const [token] of body.matchAll(jsonTokens)) {
       if (token.startsWith('"')) continue;
       const n = Number(token);
       if (!Number.isFinite(n) || (Number.isInteger(n) && !Number.isSafeInteger(n)) ||
@@ -42,6 +42,26 @@
         throw Error("This number may change when displayed. Use fewer digits or quote it as text.");
       }
     }
+  }
+
+  function expectedResponse(body) {
+    // Native parsing keeps duplicate keys' final values. Temporary strings let
+    // formatting preserve every numeric token without rounding floats to ints.
+    // Check decoded strings too: a Unicode escape must not collide with a marker.
+    const strings = new Set([...body.matchAll(jsonTokens)]
+      .map(([token]) => token).filter(token => token.startsWith('"')).map(token => JSON.parse(token)));
+    const numbers = new Map();
+    let counter = 0;
+    const tagged = body.replace(jsonTokens, token => {
+      if (token.startsWith('"')) return token;
+      let marker;
+      do { marker = "~json-echo-number-" + counter++; } while (strings.has(marker));
+      const quoted = JSON.stringify(marker);
+      numbers.set(quoted, token);
+      return quoted;
+    });
+    return JSON.stringify({received: JSON.parse(tagged)}, null, 2)
+      .replace(/"(?:[^"\\]|\\.)*"/g, token => numbers.get(token) ?? token);
   }
 
   function read() {
@@ -125,10 +145,7 @@
       button.setAttribute("aria-pressed", String(button.textContent === body));
     });
     const lost = losesValue(value);
-    // Preserve a top-level float's original digits, including the sign of -0.0.
-    const expected = typeof value === "number" && /[eE.]/.test(body)
-      ? '{\n  "received": ' + body + '\n}'
-      : JSON.stringify({received: value}, null, 2);
+    const expected = expectedResponse(body);
     result("#old", "Old logic", lost ? "Value lost" : "Unchanged",
       lost ? JSON.stringify({received: {}}, null, 2) : expected);
     result("#now", "Expected", "Value kept", expected);

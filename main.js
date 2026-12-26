@@ -1,6 +1,7 @@
 (function () {
   var KEY = "theme";
   var root = document.documentElement;
+  var chosenTheme = null;
 
   function storedTheme() {
     try {
@@ -26,6 +27,8 @@
   if (toggle) {
     toggle.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      // A manual choice still belongs to this visit when storage is unavailable.
+      chosenTheme = next;
       try {
         localStorage.setItem(KEY, next);
       } catch (err) {}
@@ -36,7 +39,7 @@
   var scheme = window.matchMedia("(prefers-color-scheme: light)");
   if (scheme.addEventListener) {
     scheme.addEventListener("change", function () {
-      if (!storedTheme()) applyTheme(systemTheme());
+      if (!chosenTheme && !storedTheme()) applyTheme(systemTheme());
     });
   }
 

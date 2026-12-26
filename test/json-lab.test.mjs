@@ -138,6 +138,30 @@ test('a standalone float keeps its spelling, even for negative zero', () => {
   }
 });
 
+test('nested numbers keep float type and negative zero in the displayed response', () => {
+  const { edit, get } = loadLab();
+  edit('[0.0,-0.0,1e0,{"amount":2.00,"plain":2}]');
+  const expected = '{\n  "received": [\n    0.0,\n    -0.0,\n    1e0,\n    {\n      "amount": 2.00,\n      "plain": 2\n    }\n  ]\n}';
+  assert.equal(get('#now pre').textContent, expected);
+  assert.equal(get('#old pre').textContent, expected);
+});
+
+test('duplicate decoded keys show only their final value with its numeric type', () => {
+  const { edit, get } = loadLab();
+  edit('{"x":0.0,"x":1,"y":2,"\\u0079":-0.0}');
+  assert.equal(get('#now pre').textContent, '{\n  "received": {\n    "x": 1,\n    "y": -0.0\n  }\n}');
+});
+
+test('numeric formatting cannot change marker-shaped strings, keys or prototype names', () => {
+  const { edit, get, response } = loadLab();
+  const body = '{"~json-echo-number-0":"\\u007ejson-echo-number-1","value":0.0,"__proto__":{"constructor":-0.0},"quoted":"a \\"1e0\\" b"}';
+  edit(body);
+  assert.deepEqual(response('#now'), { received: JSON.parse(body) });
+  assert.match(get('#now pre').textContent, /"value": 0\.0/);
+  assert.match(get('#now pre').textContent, /"constructor": -0\.0/);
+  assert.match(get('#now pre').textContent, /"~json-echo-number-0": "~json-echo-number-1"/);
+});
+
 test('equivalent decimal spellings and number-like strings keep the exact test body', () => {
   const { edit, get, response } = loadLab();
   for (const body of ['-0.0', '0.0e-400', '5e-324', '1.2300', '-1.2300E+05',
