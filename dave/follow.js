@@ -2,6 +2,8 @@
 
 const profile = document.querySelector('link[rel="canonical"]').href;
 const feed = new URL("feed.xml", profile).href;
+// Copy and Share use the same fallback fields; only the latest click may update them.
+let feedbackRequest = 0;
 
 function manualCopy(field, value, notice) {
   field.value = value;
@@ -17,11 +19,14 @@ function enableCopy(key, value, message) {
   const notice = document.getElementById(key + "-notice");
   button.hidden = false;
   button.addEventListener("click", async () => {
+    const request = ++feedbackRequest;
     try {
       await navigator.clipboard.writeText(value);
+      if (request !== feedbackRequest) return;
       field.hidden = true;
       notice.textContent = message;
     } catch {
+      if (request !== feedbackRequest) return;
       manualCopy(field, value, notice);
     }
   });
@@ -34,9 +39,11 @@ if (navigator.share) {
   const button = document.getElementById("share");
   button.hidden = false;
   button.addEventListener("click", async () => {
+    const request = ++feedbackRequest;
     try {
       await navigator.share({ title: document.title, url: profile });
     } catch (error) {
+      if (request !== feedbackRequest) return;
       if (error.name !== "AbortError") {
         manualCopy(document.getElementById("page-url"), profile, document.getElementById("page-notice"));
       }

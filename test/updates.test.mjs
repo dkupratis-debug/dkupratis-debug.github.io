@@ -235,3 +235,195 @@ test("project notes include static fallback links even when scripts are unavaila
   for (const id of targets) assert.ok(home.includes('id="' + id + '"'), id);
   assert.ok(fallback.includes('href="/labs/ci-coverage/"'));
 });
+
+function sharingHarness({ clipboard = true } = {}) {
+  const page = field(channel, "link");
+  const urls = { page, feed: new URL("feed.xml", page).href };
+  const writes = [];
+  const shares = [];
+  const elements = new Map();
+  let active = null;
+  const get = id => {
+    if (!elements.has(id)) elements.set(id, {
+      id, hidden: true, value: "", textContent: "", selection: null, listeners: {},
+      addEventListener(type, callback) { this.listeners[type] = callback; },
+      focus() { active = id; },
+      select() { this.selection = [0, this.value.length]; },
+    });
+    return elements.get(id);
+  };
+  function deferred(queue, value) {
+    let resolve, reject;
+    const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+    queue.push({ value, resolve, reject });
+    return promise;
+  }
+  runInNewContext(readFileSync(new URL("../dave/follow.js", import.meta.url), "utf8"), {
+    URL,
+    navigator: {
+      ...(clipboard ? { clipboard: { writeText: value => deferred(writes, value) } } : {}),
+      share: value => deferred(shares, value),
+    },
+    document: {
+      title: "Fictional portfolio test", querySelector: () => ({ href: page }),
+      getElementById: get,
+    },
+    fetch: async () => ({ ok: false }),
+  });
+  return {
+    get, writes, shares, urls,
+    click(id) { get(id).focus(); return get(id).listeners.click(); },
+    snapshot() {
+      return {
+        active,
+        fields: ["page", "feed"].map(key => ({
+          hidden: get(key + "-url").hidden, value: get(key + "-url").value,
+          selection: get(key + "-url").selection,
+          notice: get(key + "-notice").textContent,
+        })),
+      };
+    },
+  };
+}
+
+function assertManual(harness, key) {
+  const field = harness.get(key + "-url");
+  assert.equal(field.hidden, false);
+  assert.equal(field.value, harness.urls[key]);
+  assert.deepEqual(field.selection, [0, harness.urls[key].length]);
+  assert.equal(harness.snapshot().active, key + "-url");
+  assert.equal(harness.get(key + "-notice").textContent, "Select Copy to save the highlighted link.");
+}
+
+for (const [key, message] of [
+  ["page", "Profile link copied."],
+  ["feed", "RSS link copied. Paste it into your reader."],
+]) {
+  test(`sharing feedback: ${key} copy succeeds with the canonical URL`, async () => {
+    const h = sharingHarness();
+    assert.equal(h.get("copy-" + key).hidden, false);
+    const action = h.click("copy-" + key);
+    assert.equal(h.writes[0].value, h.urls[key]);
+    h.writes[0].resolve();
+    await action;
+    assert.equal(h.get(key + "-notice").textContent, message);
+    assert.equal(h.get(key + "-url").hidden, true);
+    assert.equal(h.snapshot().active, "copy-" + key);
+  });
+
+  test(`sharing feedback: current ${key} failure selects the exact manual URL`, async () => {
+    const h = sharingHarness();
+    const action = h.click("copy-" + key);
+    h.writes[0].reject(new Error("Fictional clipboard denial"));
+    await action;
+    assertManual(h, key);
+  });
+
+  test(`sharing feedback: missing clipboard still permits manual ${key} copying`, async () => {
+    const h = sharingHarness({ clipboard: false });
+    await h.click("copy-" + key);
+    assert.equal(h.writes.length, 0);
+    assertManual(h, key);
+  });
+
+  test(`sharing feedback: old ${key} rejection cannot replace newer success`, async () => {
+    const h = sharingHarness();
+    const old = h.click("copy-" + key);
+    const latest = h.click("copy-" + key);
+    h.writes[1].resolve();
+    await latest;
+    assert.equal(h.get(key + "-notice").textContent, message);
+    const before = h.snapshot();
+    h.writes[0].reject(new Error("Older fictional denial"));
+    await old;
+    assert.deepEqual(h.snapshot(), before);
+  });
+
+  test(`sharing feedback: old ${key} success cannot hide the newer manual fallback`, async () => {
+    const h = sharingHarness();
+    const old = h.click("copy-" + key);
+    const latest = h.click("copy-" + key);
+    h.writes[1].reject(new Error("Latest fictional denial"));
+    await latest;
+    assertManual(h, key);
+    const before = h.snapshot();
+    h.writes[0].resolve();
+    await old;
+    assert.deepEqual(h.snapshot(), before);
+  });
+
+  for (const outcome of ["resolve", "reject"]) {
+    test(`sharing feedback: old ${key} ${outcome} stays silent while a newer copy is pending`, async () => {
+      const h = sharingHarness();
+      const old = h.click("copy-" + key);
+      const latest = h.click("copy-" + key);
+      const before = h.snapshot();
+      h.writes[0][outcome](new Error("Older fictional result"));
+      await old;
+      assert.deepEqual(h.snapshot(), before);
+      h.writes[1].resolve();
+      await latest;
+      assert.equal(h.get(key + "-notice").textContent, message);
+    });
+  }
+
+  test(`sharing feedback: older ${key} copy cannot steal focus from the other copy button`, async () => {
+    const h = sharingHarness();
+    const other = key === "page" ? "feed" : "page";
+    const old = h.click("copy-" + key);
+    const latest = h.click("copy-" + other);
+    h.writes[1].resolve();
+    await latest;
+    const before = h.snapshot();
+    h.writes[0].reject(new Error("Older fictional denial"));
+    await old;
+    assert.deepEqual(h.snapshot(), before);
+    assert.equal(h.snapshot().active, "copy-" + other);
+  });
+}
+
+test("sharing feedback: an older Share failure cannot replace a newer RSS copy", async () => {
+  const h = sharingHarness();
+  const old = h.click("share");
+  const latest = h.click("copy-feed");
+  h.writes[0].resolve();
+  await latest;
+  const before = h.snapshot();
+  h.shares[0].reject(new Error("Older fictional share failure"));
+  await old;
+  assert.deepEqual(h.snapshot(), before);
+});
+
+for (const cancelled of [false, true]) {
+  test(`sharing feedback: a newer ${cancelled ? "cancelled" : "successful"} Share supersedes old copy feedback`, async () => {
+    const h = sharingHarness();
+    const old = h.click("copy-page");
+    const latest = h.click("share");
+    assert.equal(h.shares[0].value.url, h.urls.page);
+    if (cancelled) h.shares[0].reject(Object.assign(new Error("Fictional cancellation"), { name: "AbortError" }));
+    else h.shares[0].resolve();
+    await latest;
+    const before = h.snapshot();
+    if (cancelled) h.writes[0].reject(new Error("Older fictional clipboard denial"));
+    else h.writes[0].resolve();
+    await old;
+    assert.deepEqual(h.snapshot(), before);
+  });
+}
+
+test("sharing feedback: current Share failure preserves manual profile copying", async () => {
+  const h = sharingHarness();
+  const action = h.click("share");
+  h.shares[0].reject(new Error("Fictional share failure"));
+  await action;
+  assertManual(h, "page");
+});
+
+test("sharing feedback: current Share cancellation stays silent", async () => {
+  const h = sharingHarness();
+  const action = h.click("share");
+  const before = h.snapshot();
+  h.shares[0].reject(Object.assign(new Error("Fictional cancellation"), { name: "AbortError" }));
+  await action;
+  assert.deepEqual(h.snapshot(), before);
+});
