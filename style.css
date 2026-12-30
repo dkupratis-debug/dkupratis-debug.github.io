@@ -1914,6 +1914,7 @@ section.studio-about > .studio-about-copy { grid-column: 2; }
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) - .35rem);
 }
+.studio-archive-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .contact-panel.studio-contact {
   --line: #46576b;

@@ -137,6 +137,13 @@ test("More projects keeps local animated demos, reduced-motion posters, and JUni
   assert.deepEqual([...email.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(match => match[1]), [
     "https://github.com/dkupratis-debug/email-header-analyzer",
   ]);
+  const domain = archive.split('id="project-domain-exposure-review"')[1].split("</article>")[0];
+  assert.equal(domain.includes("<h3>Domain Exposure Review</h3>"), true);
+  assert.equal(domain.includes("An offline, standard-library Go CLI that reviews a fictional domain snapshot for lookalike domains, forgotten subdomains, dangling CNAME candidates, and weak email or certificate settings. Each finding includes evidence and a confidence level."), true);
+  assert.equal(domain.includes("<img"), false);
+  assert.deepEqual([...domain.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(match => match[1]), [
+    "https://github.com/dkupratis-debug/domain-exposure-review",
+  ]);
   for (const tag of archive.match(/<(?:img|source)\b[^>]*>/g) || []) {
     const media = attrs(tag);
     for (const url of [media.src, media.srcset].filter(Boolean)) {

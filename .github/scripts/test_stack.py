@@ -6,9 +6,9 @@ import unittest
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPECTED = set("python typescript javascript sql html5 css3 react fastapi flask "
+EXPECTED = set("python typescript javascript sql go html5 css3 react fastapi flask "
                "postgresql sqlalchemy pytest playwright githubactions docker linux".split())
-LANGUAGES = ["python", "typescript", "javascript", "sql"]
+LANGUAGES = ["python", "typescript", "javascript", "sql", "go"]
 
 
 class StackLinks(HTMLParser):
@@ -30,12 +30,12 @@ class StackLinks(HTMLParser):
 
 
 class StackTests(unittest.TestCase):
-    def test_all_sixteen_technologies_appear_once_with_code_links(self):
+    def test_all_seventeen_technologies_appear_once_with_code_links(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         links = StackLinks()
         links.feed(page)
         ids = [Path(src).stem for src, _, _ in links.items]
-        self.assertEqual(ids[:4], LANGUAGES)
+        self.assertEqual(ids[:5], LANGUAGES)
         self.assertEqual(len(ids), len(EXPECTED))
         self.assertEqual(set(ids), EXPECTED)
         self.assertIn('href="#skills"', page)
@@ -50,6 +50,9 @@ class StackTests(unittest.TestCase):
                 target = {"fastapi": "routes.py#L72-L109", "sqlalchemy": "db.py#L27-L44"}[ids[i]]
                 self.assertEqual(href, "https://github.com/dkupratis-debug/ticket-triage-service/blob/"
                                        "5a61969cb1eb6ef631dccbd27f8a20853c79fbdf/src/ticket_triage/" + target)
+            elif ids[i] == "go":
+                self.assertEqual(href, "https://github.com/dkupratis-debug/domain-exposure-review/blob/"
+                                       "897cad695cafe2108b7ccaa4d6e34d482120e9fc/internal/review/lookalike.go#L12-L36")
             else:
                 self.assertRegex(href, r"^https://github\.com/dkupratis-debug/[\w.-]+/blob/(?:main|[0-9a-f]{40})/")
             if '#L' in href:

@@ -342,7 +342,7 @@ test("technology searches use exact repository links in the developer stack", ()
 test("every developer stack technology has a match, including the portfolio itself", () => {
   const { search, enter } = finder();
   const technologies = [
-    "Python", "TypeScript", "JavaScript", "SQL", "HTML", "CSS", "React", "FastAPI",
+    "Python", "TypeScript", "JavaScript", "SQL", "Go", "HTML", "CSS", "React", "FastAPI",
     "Flask", "PostgreSQL", "SQLAlchemy", "pytest", "Playwright", "GitHub Actions", "Docker", "Linux",
   ];
   for (const name of technologies) {
@@ -379,13 +379,14 @@ test("security variants surface the same cards, respect the filter and retain ac
   const cards = search("cybersecurity", "Defensive security");
   assert.equal(cards.length, 8);
   assert.ok(cards.includes("#mfa-coverage-review"));
-  assert.equal(new Set(all).size, cards.length + 2);
+  assert.equal(new Set(all).size, cards.length + 3);
   assert.ok(all.includes("#project-http-security-auditor"));
+  assert.ok(all.includes("#project-domain-exposure-review"));
   for (const word of ["security", "CYBER SECURITY", "cyber-security", "cybersecurity analyst"]) {
     assert.deepEqual(search(word), all, word);
   }
   assert.deepEqual(search("cybersecurity access", "Interactive labs"), ["/labs/recovery-review/#access"]);
-  assert.deepEqual(search("cybersecurity", "More projects"), []);
+  assert.deepEqual(search("cybersecurity", "More projects"), ["#project-domain-exposure-review"]);
   assert.deepEqual(search("cybersecurity nonexistent"), []);
 });
 
@@ -626,4 +627,18 @@ test("Webhook Replay Debugger is searchable by its webhook contract without repl
   assert.ok(search("software engineering").includes("#project-webhook-replay-debugger"));
   assert.ok(search("support engineering").includes("#project-webhook-replay-debugger"));
   assert.ok(search("QA automation").includes("#project-webhook-replay-debugger"));
+});
+
+test("Domain Exposure Review is searchable by its snapshot contract without replacing primary role recommendations", () => {
+  const { search, enter } = finder();
+  for (const term of ["Domain Exposure Review", "domain-exposure-review", "dangling CNAME", "lookalike domains"]) {
+    assert.deepEqual(search(term), ["#project-domain-exposure-review"], term);
+    assert.equal(enter(), "#project-domain-exposure-review");
+    assert.deepEqual(search(term, "Interactive labs"), []);
+  }
+  assert.deepEqual(search("Go"), ["#project-domain-exposure-review"]);
+  assert.equal(search("software engineering")[0], "#ticket-triage");
+  assert.equal(search("QA automation")[0], "#ci-regression-report");
+  assert.equal(search("Defensive security")[0], "#access-review-diff");
+  assert.ok(search("Defensive security").includes("#project-domain-exposure-review"));
 });
