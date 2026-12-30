@@ -354,7 +354,7 @@
 
     function includesTerm(text, term) {
       // "incident" is not CI, and JSONL is a different format from JSON.
-      if (["ci", "qa", "ai", "json"].includes(term)) return text.split(/[^a-z0-9]+/).includes(term);
+      if (["ci", "qa", "ai", "json", "go"].includes(term)) return text.split(/[^a-z0-9]+/).includes(term);
       return text.includes(term);
     }
 
@@ -384,6 +384,7 @@
       ["project-sla-breach-radar", "backend API SQLite SLA webhook FastAPI pytest escalation handoff"],
       ["project-http-security-auditor", "HTTP security headers cookie flags HTTPS redirect TLS SARIF fail-under SSRF pytest"],
       ["project-webhook-replay-debugger", "backend HMAC SHA256 signature replay window constant-time idempotency DLQ backoff jitter Node webhook"],
+      ["project-domain-exposure-review", "lookalike domains forgotten subdomains dangling CNAME SPF DMARC CAA snapshot Go CLI"],
       ["project-playwright-qa-demo", "browser testing"],
       ["ci-regression-report", "Playwright testing JSON"],
       ["name-ci-coverage", "Playwright testing"],
@@ -437,7 +438,7 @@
       { name: "defensive security", hash: "#role-security", aliases: ["cybersecurity", "security", "security engineer", "cybersecurity analyst"],
         projects: ["access-review-diff", "name-recovery", ...index.filter(function (item) {
           return item.group === "Defensive security" && item.id !== "access-review-diff";
-        }).map(function (item) { return item.id; }), "project-http-security-auditor"] }
+        }).map(function (item) { return item.id; }), "project-http-security-auditor", "project-domain-exposure-review"] }
     ];
     var picks = Array.from(document.querySelectorAll("#finder [data-role-query]"));
     var examples = Array.from(document.querySelectorAll("#finder [data-focus-role]"));

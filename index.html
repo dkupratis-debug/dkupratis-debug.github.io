@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <!-- Update the policy hashes when editing an inline block. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-RtLLWEoSvN7jcZX4s96zN7k2yduSbc45vZ3TRQsgfHM='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self' https://ticket-triage-service-9me2.onrender.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-O1QZL+lFamPcULmN/a66QVKLQt2lAYSmYofZNIkPX7s=' 'sha256-23LO4u67rfg1xVynrtGI274O0BknaPbwNAK42gygqBE='; style-src 'self' 'sha256-WPCRYfcdQGuUXfRTiKp8u2Jxxq5Jq9sWweTiMGJvdsc='; img-src 'self'; media-src 'self'; connect-src 'self' https://ticket-triage-service-9me2.onrender.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/style.css?v=ef3d131665e2" as="style" integrity="sha384-7z0TFmXi1swqNjXMsZebHQxzp5MbF999Is6P05qdNZSFLiNm70z5CLAGGs2Oh6yr" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" href="/style.css?v=d15644b0aea0" as="style" integrity="sha384-0VZEsK6gMbdovJT8kx4qOe/r9zwoV0ofE6h2/d5v5oANLdRQnRvLjTf/K7aT+7hu" crossorigin="anonymous" fetchpriority="high">
 <title>David Kupratis | Software Engineer · Python, TypeScript &amp; QA Automation</title>
 <meta name="description" content="David Kupratis builds Python APIs and TypeScript tools for support and QA automation. Try a debugging walkthrough and follow the code to the test.">
 <meta name="author" content="David Kupratis">
@@ -53,7 +53,7 @@
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=ef3d131665e2" integrity="sha384-7z0TFmXi1swqNjXMsZebHQxzp5MbF999Is6P05qdNZSFLiNm70z5CLAGGs2Oh6yr" crossorigin="anonymous" fetchpriority="high">
+<link rel="stylesheet" href="/style.css?v=d15644b0aea0" integrity="sha384-0VZEsK6gMbdovJT8kx4qOe/r9zwoV0ofE6h2/d5v5oANLdRQnRvLjTf/K7aT+7hu" crossorigin="anonymous" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,7 +77,8 @@
     "QA automation",
     "Support engineering",
     "IT support",
-    "Cybersecurity"
+    "Cybersecurity",
+    "Go"
   ],
   "sameAs": [
     "https://github.com/dkupratis-debug",
@@ -1213,7 +1214,7 @@
 </section>
 
 <section class="section studio-archive" aria-labelledby="more-projects">
-  <div class="section-heading studio-heading reveal fade-rise"><h2 id="more-projects" tabindex="-1">More projects</h2><p class="section-intro">Smaller public tools for tickets, API checks, JUnit reports, log spikes, and email headers.</p></div>
+  <div class="section-heading studio-heading reveal fade-rise"><h2 id="more-projects" tabindex="-1">More projects</h2><p class="section-intro">Smaller public tools for tickets, API checks, JUnit reports, log spikes, email headers, and domain snapshots.</p></div>
   <div class="studio-archive-grid">
     <article class="studio-archive-item reveal fade-rise" id="project-support-qa-toolkit" tabindex="-1">
       <h3>Support QA Toolkit</h3>
@@ -1313,6 +1314,15 @@
         <li>CLI</li>
       </ul>
       <p class="links"><a href="https://github.com/dkupratis-debug/email-header-analyzer">Code<span class="sr"> for email-header-analyzer</span></a></p>
+    </article>
+    <article class="studio-archive-item reveal fade-rise" id="project-domain-exposure-review" tabindex="-1">
+      <h3>Domain Exposure Review</h3>
+      <p>An offline, standard-library Go CLI that reviews a fictional domain snapshot for lookalike domains, forgotten subdomains, dangling CNAME candidates, and weak email or certificate settings. Each finding includes evidence and a confidence level.</p>
+      <ul class="tags" aria-label="Technologies">
+        <li>Go</li>
+        <li>CLI</li>
+      </ul>
+      <p class="links"><a href="https://github.com/dkupratis-debug/domain-exposure-review">Code<span class="sr"> for domain-exposure-review</span></a></p>
     </article>
   </div>
 </section>
@@ -1515,6 +1525,7 @@
         <li><a href="https://github.com/dkupratis-debug/ticket-triage-service/blob/a5b5441d6e4551729dfb81bfcd142fd9b1379105/web/src/api.ts#L1-L20"><img src="/assets/stack/typescript.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>TypeScript<small>Typed API client</small></span></a></li>
         <li><a href="https://github.com/dkupratis-debug/invoice-reconciliation/blob/24fb6d14b839523af15625261333fbdae58037ac/reconcile.mjs#L66"><img src="/assets/stack/javascript.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>JavaScript<small>Invoice matching</small></span></a></li>
         <li><a href="https://github.com/dkupratis-debug/FlaskAppEnhanced/blob/1f1e237bdb597e185c7756484251f18bd6faf59c/tools/dashboard/collector.py#L270-L323"><img src="/assets/stack/sql.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>SQL<small>Dashboard queries</small></span></a></li>
+        <li><a href="https://github.com/dkupratis-debug/domain-exposure-review/blob/897cad695cafe2108b7ccaa4d6e34d482120e9fc/internal/review/lookalike.go#L12-L36"><img src="/assets/stack/go.svg" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span>Go<small>Lookalike matching</small></span></a></li>
       </ul>
     </div>
     <div class="stack-row">
@@ -1811,6 +1822,6 @@
 </dialog>
 
 <footer class="wrap"><p>&copy; David Kupratis. Source on <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io">GitHub</a>. <a href="https://github.com/dkupratis-debug/dkupratis-debug.github.io/blob/main/SECURITY.md#report-an-issue-privately">Report a security issue privately</a>.</p></footer>
-<script src="/main.js?v=79c058f1e575" integrity="sha384-ecBY8eV122SEo/IBJ/bOkZ02zNNRGkDLt2vG5a7uZjhuS7O/uVbBilum29t5rcDS" defer></script>
+<script src="/main.js?v=fc21b18a0546" integrity="sha384-/CGxigVGBXi1XdIBFgCd+cmNDvY+pKA9glSnDER2+usKX/Dj8sqFSp2WYy8vO28e" defer></script>
 </body>
 </html>

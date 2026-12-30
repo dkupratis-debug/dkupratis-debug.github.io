@@ -90,13 +90,13 @@ test("recorded gaps and five-minute coverage match the example data", () => {
   assert.equal(read("journal/uptime-gaps/index.html").match(/<i><\/i>/g).length, 24 * 60 / 5);
 });
 
-test("the hero points to one detailed stack with the four language examples", () => {
+test("the hero points to one detailed stack with the language examples", () => {
   const intro = home.split('id="tour-intro"')[1].split('id="run-card"')[0];
   assert.match(intro, /href="#skills">Developer stack/);
   assert.doesNotMatch(intro, /class="language-badges"|src="\/assets\/stack\//);
   const stack = home.split('class="section developer-stack"')[1].split("</section>")[0];
   const languages = stack.split("<h3>Languages</h3>")[1].split("</ul>")[0];
-  for (const [name, icon] of [["Python", "python"], ["TypeScript", "typescript"], ["JavaScript", "javascript"], ["SQL", "sql"]]) {
+  for (const [name, icon] of [["Python", "python"], ["TypeScript", "typescript"], ["JavaScript", "javascript"], ["SQL", "sql"], ["Go", "go"]]) {
     const image = 'src="/assets/stack/' + icon + '.svg"';
     assert.equal(home.split(image).length - 1, 1, name + " has one detailed example");
     assert.ok(languages.includes(image), name);
