@@ -265,9 +265,20 @@ def check_scriptless_resources(path, page, stylesheet):
             raise ValueError(f"unexpected asset on a scriptless page: {url}")
 
 
+def page_canonical_url(path):
+    relative = path.relative_to(SITE_ROOT).as_posix()
+    if relative == "index.html":
+        return SITE_URL
+    if relative == FOLLOW_PAGE:
+        return SITE_URL + "dave/"
+    if relative in LAB_PAGES or relative in PLAYGROUND_PAGES:
+        return SITE_URL + Path(relative).parent.as_posix() + "/"
+    return None
+
+
 def check_resources(path, page, lab, follow, playground=False):
-    canonical = {SITE_ROOT / "index.html": SITE_URL, SITE_ROOT / FOLLOW_PAGE: SITE_URL + "dave/"}
-    if page.canonical and (path not in canonical or page.canonical != [canonical[path]]):
+    expected = page_canonical_url(path)
+    if page.canonical and (expected is None or page.canonical != [expected]):
         raise ValueError("unexpected canonical URL")
     if page.feeds:
         if page.feeds != ["./feed.xml" if follow else RSS_FEED]:
